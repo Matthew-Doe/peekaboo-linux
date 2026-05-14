@@ -6,7 +6,7 @@
     "peekaboo-linux-mcp": "./peekaboo-mcp.js"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test tests/*.mjs"
   },
   "engines": {
     "node": ">=22"
@@ -15,4 +15,3 @@
     "@modelcontextprotocol/sdk": "^1.12.0"
   }
 }
-
