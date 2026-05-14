@@ -1,7 +1,7 @@
 import shutil
 import subprocess
 
-from peekaboo_linux.backends.capture import CaptureManager, CosmicScreenshotBackend, GrimBackend
+from peekaboo_linux.backends.capture import CaptureManager, CosmicScreenshotBackend, GrimBackend, X11CaptureBackend
 from peekaboo_linux.models import Bounds
 
 
@@ -38,6 +38,40 @@ def test_grim_area_capture_crops_geometry():
         "1,2 30x40",
         "/tmp/cap.png",
     ]
+
+
+def test_x11_capture_records_requested_area(monkeypatch, tmp_path):
+    calls = []
+
+    class FakeMSS:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, exc_type, exc, traceback):
+            return None
+
+        def grab(self, monitor):
+            calls.append(monitor)
+            return b"pixels"
+
+    monkeypatch.setattr("peekaboo_linux.backends.capture.mss", lambda: FakeMSS())
+    monkeypatch.setattr("peekaboo_linux.backends.capture.to_png", lambda pixels, size: b"png")
+
+    target = tmp_path / "area.png"
+    result = X11CaptureBackend().capture(str(target), area=Bounds(1, 2, 30, 40))
+
+    assert result.to_dict() == {"path": str(target), "backend": "x11", "mode": "area"}
+    assert calls == [{"left": 1, "top": 2, "width": 30, "height": 40}]
+    assert target.read_bytes() == b"png"
+
+
+def test_capture_manager_auto_uses_x11_backend_on_x11(monkeypatch):
+    monkeypatch.setenv("XDG_SESSION_TYPE", "x11")
+    monkeypatch.setattr(shutil, "which", lambda name: None)
+
+    manager = CaptureManager.auto()
+
+    assert manager.backends[0].name == "x11"
 
 
 def test_cosmic_screenshot_command_writes_path():
@@ -78,7 +112,7 @@ def test_capture_manager_skips_cosmic_for_stdout(monkeypatch):
         def __init__(self, name):
             self.name = name
 
-        def capture(self, path, area=None):
+        def capture(self, path, area=None, mode="screen", window_id=None):
             calls.append(self.name)
             return path
 

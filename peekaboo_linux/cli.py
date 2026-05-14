@@ -9,7 +9,9 @@ import tempfile
 from peekaboo_linux.backends.accessibility import snapshot_accessibility_tree
 from peekaboo_linux.backends.capture import CaptureManager
 from peekaboo_linux.backends.input import YdotoolInputBackend
+from peekaboo_linux.backends.screen import ScreenManager
 from peekaboo_linux.backends.windows import list_apps, list_windows
+from peekaboo_linux.models import Bounds, ScreenInfo
 from peekaboo_linux.permissions import collect_permissions
 from peekaboo_linux.result import error, ok
 from peekaboo_linux.snapshot import SnapshotStore, resolve_element
@@ -22,13 +24,22 @@ def _print(payload: dict[str, object], as_json: bool) -> None:
         print(payload)
 
 
+def _parse_bounds(value: str) -> Bounds:
+    parts = [int(part.strip()) for part in value.split(",")]
+    if len(parts) != 4:
+        raise ValueError("Bounds must be x,y,width,height")
+    return Bounds(parts[0], parts[1], parts[2], parts[3])
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="peekaboo")
     parser.add_argument("--backend", choices=["auto", "grim", "portal", "x11", "ydotool", "xdotool"], default="auto")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     image = subparsers.add_parser("image")
-    image.add_argument("--mode", default="screen", choices=["screen"])
+    image.add_argument("--mode", default="screen", choices=["screen", "area", "window"])
+    image.add_argument("--area")
+    image.add_argument("--window-id")
     image.add_argument("--path", required=True)
     image.add_argument("--json", action="store_true")
 
@@ -61,6 +72,8 @@ def build_parser() -> argparse.ArgumentParser:
     list_apps_parser.add_argument("--json", action="store_true")
     list_windows_parser = list_subparsers.add_parser("windows")
     list_windows_parser.add_argument("--json", action="store_true")
+    list_screens_parser = list_subparsers.add_parser("screens")
+    list_screens_parser.add_argument("--json", action="store_true")
 
     permissions = subparsers.add_parser("permissions")
     permissions_subparsers = permissions.add_subparsers(dest="permissions_command", required=True)
@@ -81,7 +94,8 @@ def main(argv: list[str] | None = None) -> int:
             capture_path = args.path
             if args.path == "-" and as_json:
                 capture_path = tempfile.NamedTemporaryFile(prefix="peekaboo-linux-", suffix=".png", delete=False).name
-            result = CaptureManager.auto().capture(capture_path)
+            area = _parse_bounds(args.area) if args.area else None
+            result = CaptureManager.auto().capture(capture_path, area=area, mode=args.mode, window_id=args.window_id)
             if args.path == "-" and not as_json:
                 return 0
             _print(ok(result.to_dict()), as_json)
@@ -133,6 +147,9 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "list" and args.list_command == "windows":
             _print(ok({"windows": [window.to_dict() for window in list_windows()]}), as_json)
+            return 0
+        if args.command == "list" and args.list_command == "screens":
+            _print(ok({"screens": [screen.to_dict() for screen in ScreenManager.auto().list_screens()]}), as_json)
             return 0
     except Exception as exc:  # noqa: BLE001
         _print(error("command_failed", str(exc)), as_json)

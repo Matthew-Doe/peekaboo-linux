@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -29,6 +30,26 @@ class SnapshotStore:
         path = self.root / snapshot_id / "snapshot.json"
         return Snapshot.from_dict(json.loads(path.read_text(encoding="utf-8")))
 
+    def save_image(self, snapshot: Snapshot, source: Path | str, name: str = "screen.png") -> Path:
+        directory = self.root / snapshot.id
+        directory.mkdir(parents=True, exist_ok=True)
+        target = directory / name
+        shutil.copyfile(source, target)
+        return target
+
+    def list(self) -> list[Snapshot]:
+        snapshots: list[Snapshot] = []
+        for path in self.root.glob("*/snapshot.json"):
+            try:
+                snapshots.append(Snapshot.from_dict(json.loads(path.read_text(encoding="utf-8"))))
+            except Exception:
+                continue
+        return sorted(snapshots, key=lambda snapshot: snapshot.created_at, reverse=True)
+
+    def latest(self) -> Snapshot | None:
+        snapshots = self.list()
+        return snapshots[0] if snapshots else None
+
 
 def _flatten(elements: list[UIElement]) -> list[UIElement]:
     flattened: list[UIElement] = []
@@ -45,4 +66,3 @@ def resolve_element(snapshot: Snapshot, target: str) -> UIElement | None:
             return element
     matches = [element for element in elements if element.label == target]
     return matches[0] if len(matches) == 1 else None
-

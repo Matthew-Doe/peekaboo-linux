@@ -23,6 +23,26 @@ def test_snapshot_store_round_trips_json(tmp_path):
     assert [element.label for element in loaded.elements] == ["Save", "Cancel"]
 
 
+def test_snapshot_store_saves_image_assets(tmp_path):
+    store = SnapshotStore(root=tmp_path)
+    source = tmp_path / "screen.png"
+    source.write_bytes(b"png")
+
+    path = store.save_image(_snapshot(), source, name="screen.png")
+
+    assert path == tmp_path / "snap-1" / "screen.png"
+    assert path.read_bytes() == b"png"
+
+
+def test_snapshot_store_lists_recent_snapshot_first(tmp_path):
+    store = SnapshotStore(root=tmp_path)
+    store.save(Snapshot(id="older", created_at=1.0, elements=[]))
+    store.save(Snapshot(id="newer", created_at=2.0, elements=[]))
+
+    assert [snapshot.id for snapshot in store.list()] == ["newer", "older"]
+    assert store.latest().id == "newer"
+
+
 def test_resolve_element_prefers_id_then_unique_label():
     snapshot = _snapshot()
 
@@ -41,4 +61,3 @@ def test_resolve_element_rejects_ambiguous_label():
     )
 
     assert resolve_element(snapshot, "Save") is None
-

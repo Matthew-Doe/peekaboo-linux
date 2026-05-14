@@ -15,8 +15,8 @@ class FakeCaptureManager:
     def auto(cls):
         return cls()
 
-    def capture(self, path):
-        return CaptureResult(path=path, backend="fake")
+    def capture(self, path, area=None, mode="screen", window_id=None):
+        return CaptureResult(path=path, backend="fake", mode=mode)
 
 
 def test_permissions_status_json_outputs_envelope(capsys):
@@ -85,6 +85,47 @@ def test_image_json_outputs_capture_envelope(monkeypatch, capsys):
         "success": True,
         "data": {"path": "/tmp/screen.png", "backend": "fake", "mode": "screen"},
         "error": None,
+    }
+
+
+def test_image_area_passes_bounds_to_capture_manager(monkeypatch, capsys):
+    calls = []
+
+    class AreaCaptureManager:
+        @classmethod
+        def auto(cls):
+            return cls()
+
+        def capture(self, path, area=None, mode="screen", window_id=None):
+            calls.append({"path": path, "area": area, "mode": mode, "window_id": window_id})
+            return CaptureResult(path=path, backend="fake", mode=mode)
+
+    monkeypatch.setattr(cli, "CaptureManager", AreaCaptureManager)
+
+    exit_code = cli.main(["image", "--mode", "area", "--area", "1,2,30,40", "--path", "/tmp/area.png", "--json"])
+
+    assert exit_code == 0
+    assert calls[0]["area"].to_dict() == {"x": 1, "y": 2, "width": 30, "height": 40}
+    assert read_json(capsys)["data"]["mode"] == "area"
+
+
+def test_list_screens_outputs_envelope(monkeypatch, capsys):
+    class FakeScreenManager:
+        @classmethod
+        def auto(cls):
+            return cls()
+
+        def list_screens(self):
+            return [cli.ScreenInfo(id="screen-1", name="Built-in", bounds=Bounds(0, 0, 100, 200))]
+
+    monkeypatch.setattr(cli, "ScreenManager", FakeScreenManager)
+
+    exit_code = cli.main(["list", "screens", "--json"])
+
+    payload = read_json(capsys)
+    assert exit_code == 0
+    assert payload["data"] == {
+        "screens": [{"id": "screen-1", "name": "Built-in", "bounds": {"x": 0, "y": 0, "width": 100, "height": 200}, "scale": 1.0}]
     }
 
 
