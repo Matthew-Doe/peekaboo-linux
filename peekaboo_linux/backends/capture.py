@@ -55,7 +55,7 @@ class CosmicScreenshotBackend(CaptureBackend):
     def capture(self, path: str, area: Bounds | None = None) -> CaptureResult:
         directory = Path(path).parent
         before = {candidate for candidate in directory.glob("*.png")}
-        subprocess.run(self.command_for(path, area), check=True)
+        subprocess.run(self.command_for(path, area), check=True, stdout=subprocess.DEVNULL)
         after = sorted(
             (candidate for candidate in directory.glob("*.png") if candidate not in before),
             key=lambda candidate: candidate.stat().st_mtime,

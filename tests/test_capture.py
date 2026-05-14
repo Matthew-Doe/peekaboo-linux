@@ -52,6 +52,25 @@ def test_cosmic_screenshot_command_writes_path():
     ]
 
 
+def test_cosmic_screenshot_suppresses_helper_stdout(monkeypatch, tmp_path):
+    target = tmp_path / "target.png"
+    helper_output = tmp_path / "Screenshot.png"
+    calls = []
+
+    def fake_run(command, check, stdout=None):
+        calls.append({"command": command, "stdout": stdout})
+        helper_output.write_bytes(b"png")
+        return subprocess.CompletedProcess(command, 0)
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+
+    result = CosmicScreenshotBackend(binary="/usr/bin/cosmic-screenshot").capture(str(target))
+
+    assert result.backend == "cosmic-screenshot"
+    assert target.read_bytes() == b"png"
+    assert calls[0]["stdout"] is subprocess.DEVNULL
+
+
 def test_capture_manager_skips_cosmic_for_stdout(monkeypatch):
     calls = []
 

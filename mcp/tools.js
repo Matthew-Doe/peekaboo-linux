@@ -127,6 +127,11 @@ export function buildPeekabooEnv(baseEnv = process.env, io = fs) {
     env.WAYLAND_DISPLAY ??= discoverWaylandDisplay(runtimeDir, io);
   }
 
+  if (env.WAYLAND_DISPLAY && !env.XDG_CURRENT_DESKTOP && !env.XDG_SESSION_DESKTOP) {
+    env.XDG_CURRENT_DESKTOP = "COSMIC";
+    env.XDG_SESSION_DESKTOP = "COSMIC";
+  }
+
   return env;
 }
 

@@ -59,4 +59,6 @@ test("MCP environment fills desktop session defaults", () => {
   assert.equal(env.XDG_RUNTIME_DIR, "/run/user/1000");
   assert.equal(env.DBUS_SESSION_BUS_ADDRESS, "unix:path=/run/user/1000/bus");
   assert.equal(env.WAYLAND_DISPLAY, "wayland-1");
+  assert.equal(env.XDG_CURRENT_DESKTOP, "COSMIC");
+  assert.equal(env.XDG_SESSION_DESKTOP, "COSMIC");
 });
