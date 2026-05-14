@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from contextlib import contextmanager
 import os
 import socket
 from pathlib import Path
@@ -7,6 +8,18 @@ import time
 import uuid
 
 from peekaboo_linux.models import Snapshot
+
+
+@contextmanager
+def suppress_native_stderr():
+    saved_stderr = os.dup(2)
+    try:
+        with open(os.devnull, "wb") as devnull:
+            os.dup2(devnull.fileno(), 2)
+            yield
+    finally:
+        os.dup2(saved_stderr, 2)
+        os.close(saved_stderr)
 
 
 def discover_atspi_bus_address(runtime_dir: str | Path | None = None) -> str | None:
@@ -46,7 +59,8 @@ def get_accessibility_desktop():
     try:
         import pyatspi  # type: ignore
 
-        return pyatspi.Registry.getDesktop(0)
+        with suppress_native_stderr():
+            return pyatspi.Registry.getDesktop(0)
     except Exception:
         pass
 
@@ -56,7 +70,8 @@ def get_accessibility_desktop():
         gi.require_version("Atspi", "2.0")
         from gi.repository import Atspi  # type: ignore
 
-        return Atspi.get_desktop(0)
+        with suppress_native_stderr():
+            return Atspi.get_desktop(0)
     except Exception as exc:  # noqa: BLE001
         raise RuntimeError("No AT-SPI Python binding is available; install pyatspi or PyGObject Atspi support") from exc
 
@@ -94,13 +109,14 @@ def _role(accessible) -> str:
 
 
 def snapshot_accessibility_tree() -> Snapshot:
-    desktop = get_accessibility_desktop()
     elements = []
-    for index in range(_child_count(desktop)):
-        app = _child_at(desktop, index)
-        if app is None:
-            continue
-        elements.append({"id": f"app-{index}", "role": _role(app), "label": _name(app), "bounds": {"x": 0, "y": 0, "width": 0, "height": 0}, "actions": [], "value": None, "children": []})
+    with suppress_native_stderr():
+        desktop = get_accessibility_desktop()
+        for index in range(_child_count(desktop)):
+            app = _child_at(desktop, index)
+            if app is None:
+                continue
+            elements.append({"id": f"app-{index}", "role": _role(app), "label": _name(app), "bounds": {"x": 0, "y": 0, "width": 0, "height": 0}, "actions": [], "value": None, "children": []})
     from peekaboo_linux.models import UIElement
 
     return Snapshot(

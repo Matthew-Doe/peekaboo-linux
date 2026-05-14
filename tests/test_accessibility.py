@@ -10,6 +10,7 @@ from peekaboo_linux.backends.accessibility import (
     discover_atspi_bus_address,
     ensure_atspi_bus_address,
     get_accessibility_desktop,
+    suppress_native_stderr,
 )
 
 
@@ -87,3 +88,11 @@ def test_assert_atspi_bus_connectable_reports_blocked_socket(monkeypatch):
 
     with pytest.raises(RuntimeError, match="Cannot connect to AT-SPI bus"):
         assert_atspi_bus_connectable("unix:path=/run/user/1000/at-spi/bus_1")
+
+
+def test_suppress_native_stderr_hides_fd_level_noise(capfd):
+    with suppress_native_stderr():
+        os.write(2, b"native warning\n")
+
+    captured = capfd.readouterr()
+    assert captured.err == ""
