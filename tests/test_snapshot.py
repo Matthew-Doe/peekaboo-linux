@@ -1,0 +1,44 @@
+from peekaboo_linux.models import Bounds, Snapshot, UIElement
+from peekaboo_linux.snapshot import SnapshotStore, resolve_element
+
+
+def _snapshot():
+    return Snapshot(
+        id="snap-1",
+        created_at=100.0,
+        elements=[
+            UIElement("save-1", "button", "Save", Bounds(0, 0, 10, 10), ["click"], None, []),
+            UIElement("cancel-1", "button", "Cancel", Bounds(20, 0, 10, 10), [], None, []),
+        ],
+    )
+
+
+def test_snapshot_store_round_trips_json(tmp_path):
+    store = SnapshotStore(root=tmp_path)
+    store.save(_snapshot())
+
+    loaded = store.load("snap-1")
+
+    assert loaded.id == "snap-1"
+    assert [element.label for element in loaded.elements] == ["Save", "Cancel"]
+
+
+def test_resolve_element_prefers_id_then_unique_label():
+    snapshot = _snapshot()
+
+    assert resolve_element(snapshot, "cancel-1").label == "Cancel"
+    assert resolve_element(snapshot, "Save").id == "save-1"
+
+
+def test_resolve_element_rejects_ambiguous_label():
+    snapshot = Snapshot(
+        id="snap-2",
+        created_at=100.0,
+        elements=[
+            UIElement("a", "button", "Save", Bounds(0, 0, 10, 10), [], None, []),
+            UIElement("b", "button", "Save", Bounds(20, 0, 10, 10), [], None, []),
+        ],
+    )
+
+    assert resolve_element(snapshot, "Save") is None
+

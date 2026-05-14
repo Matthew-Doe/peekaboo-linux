@@ -1,0 +1,19 @@
+[project]
+name = "peekaboo-linux"
+version = "0.1.0"
+description = "Linux automation CLI and MCP adapter inspired by Peekaboo."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+peekaboo = "peekaboo_linux.cli:main"
+
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+

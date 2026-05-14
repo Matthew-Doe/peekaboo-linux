@@ -1,0 +1,10 @@
+/peekaboo-linux-plan.md
+/.pytest_cache/
+/__pycache__/
+*.py[cod]
+/node_modules/
+/coverage/
+/dist/
+/build/
+*.egg-info/
+
