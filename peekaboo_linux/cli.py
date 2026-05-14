@@ -4,6 +4,7 @@ import argparse
 import json
 import subprocess
 import sys
+import tempfile
 
 from peekaboo_linux.backends.accessibility import snapshot_accessibility_tree
 from peekaboo_linux.backends.capture import CaptureManager
@@ -73,7 +74,12 @@ def main(argv: list[str] | None = None) -> int:
             _print(ok(collect_permissions()), as_json)
             return 0
         if args.command == "image":
-            result = CaptureManager.auto().capture(args.path)
+            capture_path = args.path
+            if args.path == "-" and as_json:
+                capture_path = tempfile.NamedTemporaryFile(prefix="peekaboo-linux-", suffix=".png", delete=False).name
+            result = CaptureManager.auto().capture(capture_path)
+            if args.path == "-" and not as_json:
+                return 0
             _print(ok(result.to_dict()), as_json)
             return 0
         if args.command == "see":

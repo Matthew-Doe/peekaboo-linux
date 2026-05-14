@@ -43,5 +43,26 @@ def test_grim_area_capture_crops_geometry():
 def test_cosmic_screenshot_command_writes_path():
     backend = CosmicScreenshotBackend(binary="/usr/bin/cosmic-screenshot")
 
-    assert backend.command_for(path="/tmp/cap.png") == ["/usr/bin/cosmic-screenshot", "--output", "/tmp/cap.png"]
+    assert backend.command_for(path="/tmp/cap.png") == [
+        "/usr/bin/cosmic-screenshot",
+        "--interactive=false",
+        "--notify=false",
+        "--save-dir",
+        "/tmp",
+    ]
 
+
+def test_capture_manager_skips_cosmic_for_stdout(monkeypatch):
+    calls = []
+
+    class FakeBackend:
+        def __init__(self, name):
+            self.name = name
+
+        def capture(self, path, area=None):
+            calls.append(self.name)
+            return path
+
+    CaptureManager([CosmicScreenshotBackend(binary="/usr/bin/cosmic-screenshot"), FakeBackend("grim")]).capture("-")
+
+    assert calls == ["grim"]
