@@ -52,6 +52,9 @@ class UIElement:
     actions: list[str] = field(default_factory=list)
     value: str | None = None
     children: list["UIElement"] = field(default_factory=list)
+    description: str = ""
+    states: list[str] = field(default_factory=list)
+    parent_path: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -62,6 +65,9 @@ class UIElement:
             "actions": self.actions,
             "value": self.value,
             "children": [child.to_dict() for child in self.children],
+            "description": self.description,
+            "states": self.states,
+            "parent_path": self.parent_path,
         }
 
     @classmethod
@@ -74,6 +80,9 @@ class UIElement:
             actions=list(data.get("actions", [])),
             value=data.get("value"),
             children=[cls.from_dict(child) for child in data.get("children", [])],
+            description=str(data.get("description", "")),
+            states=list(data.get("states", [])),
+            parent_path=list(data.get("parent_path", [])),
         )
 
 
@@ -114,4 +123,3 @@ class WindowInfo:
 
     def to_dict(self) -> dict[str, Any]:
         return {"id": self.id, "title": self.title, "app": self.app, "bounds": self.bounds.to_dict() if self.bounds else None}
-

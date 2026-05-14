@@ -16,6 +16,9 @@ test("tool definitions include MVP surface", () => {
     "peekaboo_drag",
     "peekaboo_swipe",
     "peekaboo_scroll",
+    "peekaboo_set_value",
+    "peekaboo_perform_action",
+    "peekaboo_clean",
     "peekaboo_list_apps",
     "peekaboo_list_windows",
     "peekaboo_permissions",
@@ -138,6 +141,34 @@ test("drag command maps points", () => {
     "1,2",
     "--to",
     "30,40",
+    "--json",
+  ]);
+});
+
+test("set value command maps element target", () => {
+  assert.deepEqual(buildPeekabooCommand("peekaboo_set_value", { on: "Name", value: "Matthew" }), [
+    "python3",
+    "-m",
+    "peekaboo_linux.cli",
+    "set-value",
+    "--on",
+    "Name",
+    "--value",
+    "Matthew",
+    "--json",
+  ]);
+});
+
+test("perform action command maps element action", () => {
+  assert.deepEqual(buildPeekabooCommand("peekaboo_perform_action", { on: "Save", action: "click" }), [
+    "python3",
+    "-m",
+    "peekaboo_linux.cli",
+    "perform-action",
+    "--on",
+    "Save",
+    "--action",
+    "click",
     "--json",
   ]);
 });

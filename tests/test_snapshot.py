@@ -43,6 +43,17 @@ def test_snapshot_store_lists_recent_snapshot_first(tmp_path):
     assert store.latest().id == "newer"
 
 
+def test_snapshot_store_clean_prunes_old_snapshots(tmp_path):
+    store = SnapshotStore(root=tmp_path)
+    store.save(Snapshot(id="older", created_at=1.0, elements=[]))
+    store.save(Snapshot(id="newer", created_at=10.0, elements=[]))
+
+    removed = store.clean(older_than=5.0)
+
+    assert removed == ["older"]
+    assert [snapshot.id for snapshot in store.list()] == ["newer"]
+
+
 def test_resolve_element_prefers_id_then_unique_label():
     snapshot = _snapshot()
 

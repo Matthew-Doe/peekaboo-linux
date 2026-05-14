@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -49,6 +50,19 @@ class SnapshotStore:
     def latest(self) -> Snapshot | None:
         snapshots = self.list()
         return snapshots[0] if snapshots else None
+
+    def clean(self, older_than: float | None = None, ttl_seconds: float | None = None) -> list[str]:
+        cutoff = older_than
+        if cutoff is None and ttl_seconds is not None:
+            cutoff = time.time() - ttl_seconds
+        removed: list[str] = []
+        for snapshot in self.list():
+            if cutoff is not None and snapshot.created_at >= cutoff:
+                continue
+            directory = self.root / snapshot.id
+            shutil.rmtree(directory, ignore_errors=True)
+            removed.append(snapshot.id)
+        return removed
 
 
 def _flatten(elements: list[UIElement]) -> list[UIElement]:

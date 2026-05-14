@@ -57,6 +57,9 @@ def test_stable_contract_model_serialization():
                 "actions": ["click"],
                 "value": "ready",
                 "children": [],
+                "description": "",
+                "states": [],
+                "parent_path": [],
             }
         ],
     }

@@ -74,6 +74,62 @@ def test_click_invokes_absolute_coordinates(monkeypatch, capsys):
     assert payload["data"] == {"clicked": {"x": 552, "y": 1410}}
 
 
+def test_type_on_resolves_latest_snapshot_element(monkeypatch, tmp_path, capsys):
+    calls = []
+    snapshot = Snapshot(
+        id="snapshot-1",
+        created_at=100.0,
+        elements=[UIElement(id="field-1", role="text", label="Name", bounds=Bounds(10, 20, 30, 40))],
+    )
+    store = SnapshotStore(tmp_path)
+    store.save(snapshot)
+
+    def fake_run(command, check):
+        calls.append(command)
+        return subprocess.CompletedProcess(command, 0)
+
+    monkeypatch.setattr(cli, "SnapshotStore", lambda: store)
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    monkeypatch.setattr("shutil.which", lambda name: "/usr/bin/ydotool")
+
+    exit_code = cli.main(["type", "Matthew", "--on", "Name", "--json"])
+
+    assert exit_code == 0
+    assert calls == [
+        ["/usr/bin/ydotool", "mousemove", "--absolute", "25", "40"],
+        ["/usr/bin/ydotool", "click", "1"],
+        ["/usr/bin/ydotool", "type", "Matthew"],
+    ]
+    assert read_json(capsys)["data"] == {"typed": "Matthew", "on": "Name"}
+
+
+def test_perform_action_returns_supported_action(monkeypatch, tmp_path, capsys):
+    snapshot = Snapshot(
+        id="snapshot-1",
+        created_at=100.0,
+        elements=[UIElement(id="button-1", role="button", label="Save", bounds=Bounds(0, 0, 10, 10), actions=["click"])],
+    )
+    store = SnapshotStore(tmp_path)
+    store.save(snapshot)
+    monkeypatch.setattr(cli, "SnapshotStore", lambda: store)
+
+    exit_code = cli.main(["perform-action", "--on", "Save", "--action", "click", "--json"])
+
+    assert exit_code == 0
+    assert read_json(capsys)["data"] == {"performed": "click", "on": "Save"}
+
+
+def test_clean_prunes_snapshots(monkeypatch, tmp_path, capsys):
+    store = SnapshotStore(tmp_path)
+    store.save(Snapshot(id="old", created_at=1.0, elements=[]))
+    monkeypatch.setattr(cli, "SnapshotStore", lambda: store)
+
+    exit_code = cli.main(["clean", "--older-than", "5", "--json"])
+
+    assert exit_code == 0
+    assert read_json(capsys)["data"] == {"removed": ["old"]}
+
+
 def test_image_json_outputs_capture_envelope(monkeypatch, capsys):
     monkeypatch.setattr(cli, "CaptureManager", FakeCaptureManager)
 

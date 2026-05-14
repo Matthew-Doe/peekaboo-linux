@@ -96,6 +96,29 @@ export const toolDefinitions = [
     },
   },
   {
+    name: "peekaboo_set_value",
+    description: "Set an element value by id or unique label.",
+    inputSchema: {
+      type: "object",
+      properties: { on: { type: "string" }, value: { type: "string" }, snapshot_id: { type: "string" } },
+      required: ["on", "value"],
+    },
+  },
+  {
+    name: "peekaboo_perform_action",
+    description: "Perform an advertised accessibility action on an element.",
+    inputSchema: {
+      type: "object",
+      properties: { on: { type: "string" }, action: { type: "string" }, snapshot_id: { type: "string" } },
+      required: ["on", "action"],
+    },
+  },
+  {
+    name: "peekaboo_clean",
+    description: "Prune stored Peekaboo snapshots.",
+    inputSchema: { type: "object", properties: { older_than: { type: "number" } } },
+  },
+  {
     name: "peekaboo_list_apps",
     description: "List visible applications.",
     inputSchema: { type: "object", properties: {} },
@@ -142,6 +165,20 @@ export function buildPeekabooCommand(name, args = {}) {
       return [...baseCommand, "swipe", "--dx", String(args.dx ?? 0), "--dy", String(args.dy ?? 0), "--json"];
     case "peekaboo_scroll":
       return [...baseCommand, "scroll", "--dx", String(args.dx ?? 0), "--dy", String(args.dy ?? 0), "--json"];
+    case "peekaboo_set_value": {
+      const command = [...baseCommand, "set-value", "--on", String(args.on), "--value", String(args.value), "--json"];
+      if (args.snapshot_id) command.splice(command.length - 1, 0, "--snapshot-id", String(args.snapshot_id));
+      return command;
+    }
+    case "peekaboo_perform_action": {
+      const command = [...baseCommand, "perform-action", "--on", String(args.on), "--action", String(args.action), "--json"];
+      if (args.snapshot_id) command.splice(command.length - 1, 0, "--snapshot-id", String(args.snapshot_id));
+      return command;
+    }
+    case "peekaboo_clean":
+      return args.older_than === undefined
+        ? [...baseCommand, "clean", "--json"]
+        : [...baseCommand, "clean", "--older-than", String(args.older_than), "--json"];
     case "peekaboo_list_apps":
       return [...baseCommand, "list", "apps", "--json"];
     case "peekaboo_list_windows":

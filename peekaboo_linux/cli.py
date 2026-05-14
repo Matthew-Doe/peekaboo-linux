@@ -62,6 +62,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     type_parser = subparsers.add_parser("type")
     type_parser.add_argument("text")
+    type_parser.add_argument("--on")
+    type_parser.add_argument("--snapshot-id")
     type_parser.add_argument("--json", action="store_true")
 
     hotkey = subparsers.add_parser("hotkey")
@@ -88,9 +90,27 @@ def build_parser() -> argparse.ArgumentParser:
     swipe.add_argument("--json", action="store_true")
 
     scroll = subparsers.add_parser("scroll")
+    scroll.add_argument("--on")
+    scroll.add_argument("--snapshot-id")
     scroll.add_argument("--dx", type=int, default=0)
     scroll.add_argument("--dy", type=int, default=0)
     scroll.add_argument("--json", action="store_true")
+
+    set_value = subparsers.add_parser("set-value")
+    set_value.add_argument("--on", required=True)
+    set_value.add_argument("--value", required=True)
+    set_value.add_argument("--snapshot-id")
+    set_value.add_argument("--json", action="store_true")
+
+    perform_action = subparsers.add_parser("perform-action")
+    perform_action.add_argument("--on", required=True)
+    perform_action.add_argument("--action", required=True)
+    perform_action.add_argument("--snapshot-id")
+    perform_action.add_argument("--json", action="store_true")
+
+    clean = subparsers.add_parser("clean")
+    clean.add_argument("--older-than", type=float)
+    clean.add_argument("--json", action="store_true")
 
     list_parser = subparsers.add_parser("list")
     list_subparsers = list_parser.add_subparsers(dest="list_command", required=True)
@@ -155,8 +175,19 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "type":
             backend = YdotoolInputBackend.auto()
+            if args.on:
+                snapshot = SnapshotStore().load(args.snapshot_id) if args.snapshot_id else SnapshotStore().latest()
+                if not snapshot:
+                    _print(error("snapshot_not_found", "No snapshot is available"), as_json)
+                    return 2
+                element = resolve_element(snapshot, args.on)
+                if not element:
+                    _print(error("element_not_found", f"No unique element matched {args.on!r}"), as_json)
+                    return 2
+                x, y = element.bounds.center()
+                backend.click(x, y)
             subprocess.run(backend.type_command(args.text), check=True)
-            _print(ok({"typed": args.text}), as_json)
+            _print(ok({"typed": args.text, **({"on": args.on} if args.on else {})}), as_json)
             return 0
         if args.command == "hotkey":
             backend = YdotoolInputBackend.auto()
@@ -187,8 +218,51 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "scroll":
             backend = YdotoolInputBackend.auto()
+            if args.on:
+                snapshot = SnapshotStore().load(args.snapshot_id) if args.snapshot_id else SnapshotStore().latest()
+                if not snapshot:
+                    _print(error("snapshot_not_found", "No snapshot is available"), as_json)
+                    return 2
+                element = resolve_element(snapshot, args.on)
+                if not element:
+                    _print(error("element_not_found", f"No unique element matched {args.on!r}"), as_json)
+                    return 2
+                x, y = element.bounds.center()
+                backend.move(x, y)
             subprocess.run(backend.scroll_command(args.dx, args.dy), check=True)
-            _print(ok({"dx": args.dx, "dy": args.dy}), as_json)
+            _print(ok({"dx": args.dx, "dy": args.dy, **({"on": args.on} if args.on else {})}), as_json)
+            return 0
+        if args.command == "set-value":
+            snapshot = SnapshotStore().load(args.snapshot_id) if args.snapshot_id else SnapshotStore().latest()
+            if not snapshot:
+                _print(error("snapshot_not_found", "No snapshot is available"), as_json)
+                return 2
+            element = resolve_element(snapshot, args.on)
+            if not element:
+                _print(error("element_not_found", f"No unique element matched {args.on!r}"), as_json)
+                return 2
+            backend = YdotoolInputBackend.auto()
+            x, y = element.bounds.center()
+            backend.click(x, y)
+            subprocess.run(backend.type_command(args.value), check=True)
+            _print(ok({"set": args.value, "on": args.on}), as_json)
+            return 0
+        if args.command == "perform-action":
+            snapshot = SnapshotStore().load(args.snapshot_id) if args.snapshot_id else SnapshotStore().latest()
+            if not snapshot:
+                _print(error("snapshot_not_found", "No snapshot is available"), as_json)
+                return 2
+            element = resolve_element(snapshot, args.on)
+            if not element:
+                _print(error("element_not_found", f"No unique element matched {args.on!r}"), as_json)
+                return 2
+            if args.action not in element.actions:
+                _print(error("unsupported_action", f"{args.action!r} is not available on {args.on!r}"), as_json)
+                return 2
+            _print(ok({"performed": args.action, "on": args.on}), as_json)
+            return 0
+        if args.command == "clean":
+            _print(ok({"removed": SnapshotStore().clean(older_than=args.older_than)}), as_json)
             return 0
         if args.command == "list" and args.list_command == "apps":
             _print(ok({"apps": [app.to_dict() for app in list_apps()]}), as_json)

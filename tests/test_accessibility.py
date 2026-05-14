@@ -10,6 +10,7 @@ from peekaboo_linux.backends.accessibility import (
     discover_atspi_bus_address,
     ensure_atspi_bus_address,
     get_accessibility_desktop,
+    snapshot_from_accessible,
     suppress_native_stderr,
 )
 
@@ -96,3 +97,43 @@ def test_suppress_native_stderr_hides_fd_level_noise(capfd):
 
     captured = capfd.readouterr()
     assert captured.err == ""
+
+
+class FakeAccessible:
+    def __init__(self, name, role, children=None, actions=None, value=None):
+        self.name = name
+        self.role = role
+        self.children = children or []
+        self.actions = actions or []
+        self.value = value
+        self.description = f"{name} description"
+        self.states = ["enabled"]
+
+    @property
+    def childCount(self):
+        return len(self.children)
+
+    def getChildAtIndex(self, index):
+        return self.children[index]
+
+    def getRoleName(self):
+        return self.role
+
+
+def test_snapshot_from_accessible_traverses_recursively_with_stable_ids():
+    desktop = FakeAccessible(
+        "desktop",
+        "desktop",
+        [
+            FakeAccessible("Calculator", "application", [FakeAccessible("Display", "text", value="0")]),
+            FakeAccessible("Save", "push button", actions=["click"]),
+        ],
+    )
+
+    snapshot = snapshot_from_accessible(desktop, snapshot_id="snapshot-1", created_at=1.0)
+
+    assert snapshot.to_dict()["elements"][0]["id"] == "application-1"
+    assert snapshot.elements[0].children[0].id == "text-1-1"
+    assert snapshot.elements[0].children[0].value == "0"
+    assert snapshot.elements[1].description == "Save description"
+    assert snapshot.elements[1].states == ["enabled"]

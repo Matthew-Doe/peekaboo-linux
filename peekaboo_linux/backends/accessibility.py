@@ -7,7 +7,7 @@ from pathlib import Path
 import time
 import uuid
 
-from peekaboo_linux.models import Snapshot
+from peekaboo_linux.models import Bounds, Snapshot, UIElement
 
 
 @contextmanager
@@ -108,19 +108,80 @@ def _role(accessible) -> str:
     return "application"
 
 
+def _description(accessible) -> str:
+    if hasattr(accessible, "description"):
+        return getattr(accessible, "description") or ""
+    if hasattr(accessible, "get_description"):
+        return accessible.get_description() or ""
+    return ""
+
+
+def _actions(accessible) -> list[str]:
+    actions = getattr(accessible, "actions", None)
+    if isinstance(actions, list):
+        return [str(action) for action in actions]
+    return []
+
+
+def _value(accessible) -> str | None:
+    value = getattr(accessible, "value", None)
+    return None if value is None else str(value)
+
+
+def _states(accessible) -> list[str]:
+    states = getattr(accessible, "states", None)
+    if isinstance(states, list):
+        return [str(state) for state in states]
+    return []
+
+
+def _bounds(accessible) -> Bounds:
+    bounds = getattr(accessible, "bounds", None)
+    if isinstance(bounds, Bounds):
+        return bounds
+    if isinstance(bounds, dict):
+        return Bounds.from_dict(bounds)
+    return Bounds(0, 0, 0, 0)
+
+
+def _role_prefix(role: str) -> str:
+    return "-".join(role.lower().replace("_", " ").split()) or "element"
+
+
+def _snapshot_element(accessible, index_path: list[int], parent_path: list[str]) -> UIElement:
+    element_id = f"{_role_prefix(_role(accessible))}-{'-'.join(str(index) for index in index_path)}"
+    children = [
+        _snapshot_element(child, [*index_path, child_index + 1], [*parent_path, element_id])
+        for child_index in range(_child_count(accessible))
+        if (child := _child_at(accessible, child_index)) is not None
+    ]
+    return UIElement(
+        id=element_id,
+        role=_role(accessible),
+        label=_name(accessible),
+        bounds=_bounds(accessible),
+        actions=_actions(accessible),
+        value=_value(accessible),
+        children=children,
+        description=_description(accessible),
+        states=_states(accessible),
+        parent_path=parent_path,
+    )
+
+
+def snapshot_from_accessible(desktop, snapshot_id: str | None = None, created_at: float | None = None) -> Snapshot:
+    return Snapshot(
+        id=snapshot_id or f"snapshot-{uuid.uuid4().hex}",
+        created_at=time.time() if created_at is None else created_at,
+        elements=[
+            _snapshot_element(app, [index + 1], [])
+            for index in range(_child_count(desktop))
+            if (app := _child_at(desktop, index)) is not None
+        ],
+    )
+
+
 def snapshot_accessibility_tree() -> Snapshot:
-    elements = []
     with suppress_native_stderr():
         desktop = get_accessibility_desktop()
-        for index in range(_child_count(desktop)):
-            app = _child_at(desktop, index)
-            if app is None:
-                continue
-            elements.append({"id": f"app-{index}", "role": _role(app), "label": _name(app), "bounds": {"x": 0, "y": 0, "width": 0, "height": 0}, "actions": [], "value": None, "children": []})
-    from peekaboo_linux.models import UIElement
-
-    return Snapshot(
-        id=f"snapshot-{uuid.uuid4().hex}",
-        created_at=time.time(),
-        elements=[UIElement.from_dict(element) for element in elements],
-    )
+        return snapshot_from_accessible(desktop)
