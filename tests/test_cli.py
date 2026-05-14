@@ -45,7 +45,7 @@ def test_click_invokes_absolute_coordinates(monkeypatch, capsys):
     payload = json.loads(capsys.readouterr().out)
     assert exit_code == 0
     assert calls == [
-        ["/usr/bin/ydotool", "mousemove", "552", "1410"],
+        ["/usr/bin/ydotool", "mousemove", "--absolute", "552", "1410"],
         ["/usr/bin/ydotool", "click", "1"],
     ]
     assert payload["data"] == {"clicked": {"x": 552, "y": 1410}}

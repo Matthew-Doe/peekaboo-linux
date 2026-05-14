@@ -1,3 +1,4 @@
+import shutil
 import subprocess
 
 import pytest
@@ -9,7 +10,7 @@ def test_ydotool_click_command():
     backend = YdotoolInputBackend(binary="/usr/bin/ydotool")
 
     assert backend.click_commands(10, 20) == [
-        ["/usr/bin/ydotool", "mousemove", "10", "20"],
+        ["/usr/bin/ydotool", "mousemove", "--absolute", "10", "20"],
         ["/usr/bin/ydotool", "click", "1"],
     ]
 
@@ -26,7 +27,7 @@ def test_ydotool_click_runs_move_then_click(monkeypatch):
     backend.click(10, 20)
 
     assert calls == [
-        ["/usr/bin/ydotool", "mousemove", "10", "20"],
+        ["/usr/bin/ydotool", "mousemove", "--absolute", "10", "20"],
         ["/usr/bin/ydotool", "click", "1"],
     ]
 
@@ -55,10 +56,30 @@ def test_ydotool_hotkey_normalizes_return_to_enter():
     assert backend.hotkey_command(["return"]) == ["/usr/bin/ydotool", "key", "enter"]
 
 
+def test_ydotool_hotkey_invalid_key_raises_error():
+    backend = YdotoolInputBackend(binary="/usr/bin/ydotool")
+
+    with pytest.raises(ValueError, match="Unknown key: 'invalid'"):
+        backend.hotkey_command(["ctrl", "invalid"])
+
+
 def test_ydotool_scroll_command():
     backend = YdotoolInputBackend(binary="/usr/bin/ydotool")
 
     assert backend.scroll_command(dx=0, dy=-3) == ["/usr/bin/ydotool", "click", "0x05", "click", "0x05", "click", "0x05"]
+
+
+@pytest.mark.skipif(shutil.which("ydotool") is None, reason="ydotool not installed")
+def test_ydotool_click_smoke():
+    backend = YdotoolInputBackend()
+    # Move to a safe corner — won't interact with anything
+    # We use a try-except because ydotoold might not be running in all environments
+    try:
+        backend.click(0, 0)
+    except subprocess.CalledProcessError as e:
+        if "ydotoold" in str(e) or "backend unavailable" in str(e):
+            pytest.skip("ydotoold not running")
+        raise
 
 
 def test_input_readiness_reports_missing_binary(monkeypatch):

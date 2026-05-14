@@ -41,7 +41,7 @@ class YdotoolInputBackend:
 
     def click_commands(self, x: int, y: int) -> list[list[str]]:
         return [
-            [self.binary or "ydotool", "mousemove", str(x), str(y)],
+            [self.binary or "ydotool", "mousemove", "--absolute", str(x), str(y)],
             [self.binary or "ydotool", "click", "1"],
         ]
 
@@ -53,7 +53,13 @@ class YdotoolInputBackend:
         return [self.binary or "ydotool", "type", text]
 
     def hotkey_command(self, keys: list[str]) -> list[str]:
-        normalized = [KEY_NAMES.get(key.lower(), key.lower()) for key in keys]
+        known_keys = set(KEY_NAMES) | set("abcdefghijklmnopqrstuvwxyz0123456789")
+        normalized = []
+        for key in keys:
+            k = KEY_NAMES.get(key.lower(), key.lower())
+            if k not in known_keys:
+                raise ValueError(f"Unknown key: {key!r}")
+            normalized.append(k)
         return [self.binary or "ydotool", "key", "+".join(normalized)]
 
     def scroll_command(self, dx: int = 0, dy: int = 0) -> list[str]:
