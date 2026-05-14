@@ -95,7 +95,7 @@ def main(argv: list[str] | None = None) -> int:
                 if args.x is None or args.y is None:
                     _print(error("invalid_arguments", "Both --x and --y are required for coordinate clicks"), as_json)
                     return 2
-                backend.run(backend.click_command(args.x, args.y))
+                backend.click(args.x, args.y)
                 _print(ok({"clicked": {"x": args.x, "y": args.y}}), as_json)
                 return 0
             if args.snapshot_id and args.on:
@@ -104,7 +104,7 @@ def main(argv: list[str] | None = None) -> int:
                     _print(error("element_not_found", f"No unique element matched {args.on!r}"), as_json)
                     return 2
                 x, y = element.bounds.center()
-                backend.run(backend.click_command(x, y))
+                backend.click(x, y)
             _print(ok({"clicked": args.on}), as_json)
             return 0
         if args.command == "type":

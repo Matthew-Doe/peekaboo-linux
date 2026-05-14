@@ -5,20 +5,18 @@ import subprocess
 from dataclasses import dataclass
 
 
-KEY_CODES = {
-    "ctrl": 29,
-    "control": 29,
-    "alt": 56,
-    "shift": 42,
-    "super": 125,
-    "meta": 125,
-    "enter": 28,
-    "return": 28,
-    "esc": 1,
-    "escape": 1,
-    "tab": 15,
-    "t": 20,
-    "l": 38,
+KEY_NAMES = {
+    "control": "ctrl",
+    "ctrl": "ctrl",
+    "alt": "alt",
+    "shift": "shift",
+    "super": "super",
+    "meta": "super",
+    "enter": "enter",
+    "return": "enter",
+    "esc": "esc",
+    "escape": "esc",
+    "tab": "tab",
 }
 
 
@@ -41,17 +39,22 @@ class YdotoolInputBackend:
             return Readiness(False, "ydotool binary was not found")
         return Readiness(True, "ydotool binary is available")
 
-    def click_command(self, x: int, y: int) -> list[str]:
-        return [self.binary or "ydotool", "mousemove", "--absolute", str(x), str(y), "click", "0xC0"]
+    def click_commands(self, x: int, y: int) -> list[list[str]]:
+        return [
+            [self.binary or "ydotool", "mousemove", str(x), str(y)],
+            [self.binary or "ydotool", "click", "1"],
+        ]
+
+    def click(self, x: int, y: int) -> None:
+        for command in self.click_commands(x, y):
+            subprocess.run(command, check=True)
 
     def type_command(self, text: str) -> list[str]:
         return [self.binary or "ydotool", "type", text]
 
     def hotkey_command(self, keys: list[str]) -> list[str]:
-        codes = [KEY_CODES[key.lower()] for key in keys]
-        down = [f"{code}:1" for code in codes]
-        up = [f"{code}:0" for code in reversed(codes)]
-        return [self.binary or "ydotool", "key", *down, *up]
+        normalized = [KEY_NAMES.get(key.lower(), key.lower()) for key in keys]
+        return [self.binary or "ydotool", "key", "+".join(normalized)]
 
     def scroll_command(self, dx: int = 0, dy: int = 0) -> list[str]:
         clicks: list[str] = []
