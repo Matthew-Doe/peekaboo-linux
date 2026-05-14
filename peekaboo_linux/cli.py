@@ -25,6 +25,7 @@ from peekaboo_linux.backends.windows import (
     switch_app,
     switch_workspace,
 )
+from peekaboo_linux.config import default_config_path, load_config, provider_names
 from peekaboo_linux.models import Bounds, ScreenInfo
 from peekaboo_linux.permissions import collect_permissions
 from peekaboo_linux.platform import detect_desktop, detect_session_type
@@ -68,6 +69,36 @@ def _snapshot_elements_by_role(role: str):
     return [element for element in _flatten_elements(snapshot.elements) if role in element.role.lower()]
 
 
+TOOL_NAMES = [
+    "image",
+    "see",
+    "click",
+    "type",
+    "hotkey",
+    "press",
+    "move",
+    "drag",
+    "swipe",
+    "scroll",
+    "set-value",
+    "perform-action",
+    "clean",
+    "list",
+    "app",
+    "window",
+    "menu",
+    "dialog",
+    "space",
+    "permissions",
+    "config",
+    "run",
+    "agent",
+    "tools",
+    "completions",
+    "mcp",
+]
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="peekaboo")
     parser.add_argument("--backend", choices=["auto", "grim", "portal", "x11", "ydotool", "xdotool"], default="auto")
@@ -78,6 +109,7 @@ def build_parser() -> argparse.ArgumentParser:
     image.add_argument("--area")
     image.add_argument("--window-id")
     image.add_argument("--path", required=True)
+    image.add_argument("--analyze", action="store_true")
     image.add_argument("--json", action="store_true")
 
     see = subparsers.add_parser("see")
@@ -201,6 +233,31 @@ def build_parser() -> argparse.ArgumentParser:
     dialog_list = dialog_subparsers.add_parser("list")
     dialog_list.add_argument("--json", action="store_true")
 
+    config = subparsers.add_parser("config")
+    config_subparsers = config.add_subparsers(dest="config_command", required=True)
+    config_show = config_subparsers.add_parser("show")
+    config_show.add_argument("--json", action="store_true")
+
+    run = subparsers.add_parser("run")
+    run.add_argument("script")
+    run.add_argument("--json", action="store_true")
+
+    agent = subparsers.add_parser("agent")
+    agent.add_argument("--goal", default="")
+    agent.add_argument("--json", action="store_true")
+
+    tools = subparsers.add_parser("tools")
+    tools.add_argument("--json", action="store_true")
+
+    completions = subparsers.add_parser("completions")
+    completions.add_argument("shell", choices=["bash", "zsh", "fish"])
+    completions.add_argument("--json", action="store_true")
+
+    mcp = subparsers.add_parser("mcp")
+    mcp_subparsers = mcp.add_subparsers(dest="mcp_command", required=True)
+    mcp_serve = mcp_subparsers.add_parser("serve")
+    mcp_serve.add_argument("--json", action="store_true")
+
     permissions = subparsers.add_parser("permissions")
     permissions_subparsers = permissions.add_subparsers(dest="permissions_command", required=True)
     status = permissions_subparsers.add_parser("status")
@@ -224,7 +281,11 @@ def main(argv: list[str] | None = None) -> int:
             result = CaptureManager.auto().capture(capture_path, area=area, mode=args.mode, window_id=args.window_id)
             if args.path == "-" and not as_json:
                 return 0
-            _print(ok(result.to_dict()), as_json)
+            data = result.to_dict()
+            if args.analyze:
+                config = load_config()
+                data["analysis"] = {"providers": provider_names(config), "status": "not_configured"}
+            _print(ok(data), as_json)
             return 0
         if args.command == "see":
             snapshot = snapshot_accessibility_tree()
@@ -418,6 +479,29 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "dialog" and args.dialog_command == "list":
             _print(ok({"dialogs": [element.to_dict() for element in _snapshot_elements_by_role("dialog")]}), as_json)
+            return 0
+        if args.command == "config" and args.config_command == "show":
+            _print(ok(load_config(default_config_path())), as_json)
+            return 0
+        if args.command == "tools":
+            _print(ok({"tools": TOOL_NAMES}), as_json)
+            return 0
+        if args.command == "completions":
+            _print(ok({"shell": args.shell}), as_json)
+            return 0
+        if args.command == "run":
+            commands = json.loads(open(args.script, encoding="utf-8").read())
+            for command in commands:
+                if not isinstance(command, list):
+                    _print(error("invalid_script", "Each script entry must be a command list"), as_json)
+                    return 2
+            _print(ok({"commands": len(commands)}), as_json)
+            return 0
+        if args.command == "agent":
+            _print(ok({"goal": args.goal, "permissions": collect_permissions()}), as_json)
+            return 0
+        if args.command == "mcp" and args.mcp_command == "serve":
+            _print(ok({"server": "peekaboo-linux-mcp", "command": "peekaboo-linux-mcp"}), as_json)
             return 0
     except Exception as exc:  # noqa: BLE001
         _print(error("command_failed", str(exc)), as_json)

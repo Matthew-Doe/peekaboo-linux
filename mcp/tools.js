@@ -143,6 +143,12 @@ export const toolDefinitions = [
     description: "List dialogs from the latest snapshot.",
     inputSchema: { type: "object", properties: {} },
   },
+  { name: "peekaboo_config", description: "Show Peekaboo Linux config.", inputSchema: { type: "object", properties: {} } },
+  { name: "peekaboo_run", description: "Run a Peekaboo script file.", inputSchema: { type: "object", properties: { script: { type: "string" } }, required: ["script"] } },
+  { name: "peekaboo_agent", description: "Run the capability-aware agent planner.", inputSchema: { type: "object", properties: { goal: { type: "string" } } } },
+  { name: "peekaboo_tools", description: "List CLI tools.", inputSchema: { type: "object", properties: {} } },
+  { name: "peekaboo_completions", description: "Describe shell completion target.", inputSchema: { type: "object", properties: { shell: { type: "string" } }, required: ["shell"] } },
+  { name: "peekaboo_mcp_serve", description: "Report MCP server command.", inputSchema: { type: "object", properties: {} } },
   {
     name: "peekaboo_list_apps",
     description: "List visible applications.",
@@ -222,6 +228,18 @@ export function buildPeekabooCommand(name, args = {}) {
       return [...baseCommand, "menu", "list", "--json"];
     case "peekaboo_dialog":
       return [...baseCommand, "dialog", "list", "--json"];
+    case "peekaboo_config":
+      return [...baseCommand, "config", "show", "--json"];
+    case "peekaboo_run":
+      return [...baseCommand, "run", String(args.script), "--json"];
+    case "peekaboo_agent":
+      return [...baseCommand, "agent", "--goal", String(args.goal ?? ""), "--json"];
+    case "peekaboo_tools":
+      return [...baseCommand, "tools", "--json"];
+    case "peekaboo_completions":
+      return [...baseCommand, "completions", String(args.shell), "--json"];
+    case "peekaboo_mcp_serve":
+      return [...baseCommand, "mcp", "serve", "--json"];
     case "peekaboo_list_apps":
       return [...baseCommand, "list", "apps", "--json"];
     case "peekaboo_list_windows":

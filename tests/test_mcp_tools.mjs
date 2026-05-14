@@ -24,6 +24,12 @@ test("tool definitions include MVP surface", () => {
     "peekaboo_space",
     "peekaboo_menu",
     "peekaboo_dialog",
+    "peekaboo_config",
+    "peekaboo_run",
+    "peekaboo_agent",
+    "peekaboo_tools",
+    "peekaboo_completions",
+    "peekaboo_mcp_serve",
     "peekaboo_list_apps",
     "peekaboo_list_windows",
     "peekaboo_permissions",
@@ -202,6 +208,18 @@ test("window command maps move arguments", () => {
     "10",
     "--y",
     "20",
+    "--json",
+  ]);
+});
+
+test("agent command maps goal", () => {
+  assert.deepEqual(buildPeekabooCommand("peekaboo_agent", { goal: "inspect desktop" }), [
+    "python3",
+    "-m",
+    "peekaboo_linux.cli",
+    "agent",
+    "--goal",
+    "inspect desktop",
     "--json",
   ]);
 });

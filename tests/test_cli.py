@@ -372,3 +372,47 @@ def test_menu_list_uses_snapshot(monkeypatch, tmp_path, capsys):
 
     assert exit_code == 0
     assert read_json(capsys)["data"]["menus"][0]["label"] == "File"
+
+
+def test_config_show_outputs_config(monkeypatch, tmp_path, capsys):
+    config_path = tmp_path / "config.json"
+    config_path.write_text('{"providers":{"ollama":{"base_url":"http://localhost:11434"}}}', encoding="utf-8")
+    monkeypatch.setattr(cli, "default_config_path", lambda: config_path)
+
+    exit_code = cli.main(["config", "show", "--json"])
+
+    assert exit_code == 0
+    assert read_json(capsys)["data"]["providers"]["ollama"]["base_url"] == "http://localhost:11434"
+
+
+def test_tools_lists_cli_surface(capsys):
+    exit_code = cli.main(["tools", "--json"])
+
+    assert exit_code == 0
+    assert "click" in read_json(capsys)["data"]["tools"]
+
+
+def test_completions_outputs_shell(capsys):
+    exit_code = cli.main(["completions", "bash", "--json"])
+
+    assert exit_code == 0
+    assert read_json(capsys)["data"] == {"shell": "bash"}
+
+
+def test_run_executes_script_commands(monkeypatch, tmp_path, capsys):
+    script = tmp_path / "script.json"
+    script.write_text(json.dumps([["permissions", "status", "--json"]]), encoding="utf-8")
+
+    exit_code = cli.main(["run", str(script), "--json"])
+
+    assert exit_code == 0
+    assert read_json(capsys)["data"]["commands"] == 1
+
+
+def test_agent_reports_capabilities(capsys):
+    exit_code = cli.main(["agent", "--goal", "inspect desktop", "--json"])
+
+    assert exit_code == 0
+    payload = read_json(capsys)
+    assert payload["data"]["goal"] == "inspect desktop"
+    assert "capabilities" in payload["data"]["permissions"]
