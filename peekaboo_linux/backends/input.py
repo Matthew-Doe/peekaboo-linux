@@ -18,6 +18,7 @@ KEY_CODES = {
     "escape": 1,
     "tab": 15,
     "t": 20,
+    "l": 38,
 }
 
 
@@ -64,4 +65,3 @@ class YdotoolInputBackend:
 
     def run(self, command: list[str]) -> None:
         subprocess.run(command, check=True)
-

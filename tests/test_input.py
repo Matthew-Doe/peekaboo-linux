@@ -23,6 +23,12 @@ def test_ydotool_hotkey_command_uses_legacy_key_surface():
     assert backend.hotkey_command(["ctrl", "alt", "t"]) == ["/usr/bin/ydotool", "key", "29:1", "56:1", "20:1", "20:0", "56:0", "29:0"]
 
 
+def test_ydotool_hotkey_supports_browser_address_shortcut():
+    backend = YdotoolInputBackend(binary="/usr/bin/ydotool")
+
+    assert backend.hotkey_command(["ctrl", "l"]) == ["/usr/bin/ydotool", "key", "29:1", "38:1", "38:0", "29:0"]
+
+
 def test_ydotool_scroll_command():
     backend = YdotoolInputBackend(binary="/usr/bin/ydotool")
 
@@ -33,4 +39,3 @@ def test_input_readiness_reports_missing_binary(monkeypatch):
     monkeypatch.setattr("shutil.which", lambda name: None)
 
     assert YdotoolInputBackend.auto().ready().ok is False
-
