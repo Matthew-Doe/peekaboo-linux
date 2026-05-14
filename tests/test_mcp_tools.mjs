@@ -58,6 +58,94 @@ test("click command maps absolute coordinates", () => {
   ]);
 });
 
+test("see command maps to CLI see", () => {
+  assert.deepEqual(buildPeekabooCommand("peekaboo_see"), ["python3", "-m", "peekaboo_linux.cli", "see", "--json"]);
+});
+
+test("click command maps snapshot id before json flag", () => {
+  assert.deepEqual(buildPeekabooCommand("peekaboo_click", { on: "Save", snapshot_id: "snapshot-1" }), [
+    "python3",
+    "-m",
+    "peekaboo_linux.cli",
+    "click",
+    "--on",
+    "Save",
+    "--snapshot-id",
+    "snapshot-1",
+    "--json",
+  ]);
+});
+
+test("type command maps text argument", () => {
+  assert.deepEqual(buildPeekabooCommand("peekaboo_type", { text: "hello" }), [
+    "python3",
+    "-m",
+    "peekaboo_linux.cli",
+    "type",
+    "hello",
+    "--json",
+  ]);
+});
+
+test("hotkey command maps key list", () => {
+  assert.deepEqual(buildPeekabooCommand("peekaboo_hotkey", { keys: ["ctrl", "l"] }), [
+    "python3",
+    "-m",
+    "peekaboo_linux.cli",
+    "hotkey",
+    "ctrl",
+    "l",
+    "--json",
+  ]);
+});
+
+test("scroll command maps deltas with defaults", () => {
+  assert.deepEqual(buildPeekabooCommand("peekaboo_scroll", { dy: -3 }), [
+    "python3",
+    "-m",
+    "peekaboo_linux.cli",
+    "scroll",
+    "--dx",
+    "0",
+    "--dy",
+    "-3",
+    "--json",
+  ]);
+});
+
+test("list apps command maps to CLI list apps", () => {
+  assert.deepEqual(buildPeekabooCommand("peekaboo_list_apps"), [
+    "python3",
+    "-m",
+    "peekaboo_linux.cli",
+    "list",
+    "apps",
+    "--json",
+  ]);
+});
+
+test("list windows command maps to CLI list windows", () => {
+  assert.deepEqual(buildPeekabooCommand("peekaboo_list_windows"), [
+    "python3",
+    "-m",
+    "peekaboo_linux.cli",
+    "list",
+    "windows",
+    "--json",
+  ]);
+});
+
+test("permissions command maps to CLI permissions status", () => {
+  assert.deepEqual(buildPeekabooCommand("peekaboo_permissions"), [
+    "python3",
+    "-m",
+    "peekaboo_linux.cli",
+    "permissions",
+    "status",
+    "--json",
+  ]);
+});
+
 test("MCP environment fills desktop session defaults", () => {
   const env = buildPeekabooEnv(
     { PYTHONPATH: "/repo" },

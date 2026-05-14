@@ -90,20 +90,24 @@ def main(argv: list[str] | None = None) -> int:
             _print(ok(snapshot.to_dict()), as_json)
             return 0
         if args.command == "click":
-            backend = YdotoolInputBackend.auto()
             if args.x is not None or args.y is not None:
                 if args.x is None or args.y is None:
                     _print(error("invalid_arguments", "Both --x and --y are required for coordinate clicks"), as_json)
                     return 2
+                backend = YdotoolInputBackend.auto()
                 backend.click(args.x, args.y)
                 _print(ok({"clicked": {"x": args.x, "y": args.y}}), as_json)
                 return 0
+            if not args.on:
+                _print(error("invalid_arguments", "Click requires --on or both --x and --y"), as_json)
+                return 2
             if args.snapshot_id and args.on:
                 element = resolve_element(SnapshotStore().load(args.snapshot_id), args.on)
                 if not element:
                     _print(error("element_not_found", f"No unique element matched {args.on!r}"), as_json)
                     return 2
                 x, y = element.bounds.center()
+                backend = YdotoolInputBackend.auto()
                 backend.click(x, y)
             _print(ok({"clicked": args.on}), as_json)
             return 0

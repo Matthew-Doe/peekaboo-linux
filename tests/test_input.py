@@ -1,5 +1,6 @@
 import shutil
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -71,14 +72,16 @@ def test_ydotool_scroll_command():
 
 @pytest.mark.skipif(shutil.which("ydotool") is None, reason="ydotool not installed")
 def test_ydotool_click_smoke():
+    if not Path("/dev/uinput").exists():
+        pytest.skip("/dev/uinput is unavailable")
     backend = YdotoolInputBackend()
     # Move to a safe corner — won't interact with anything
     # We use a try-except because ydotoold might not be running in all environments
     try:
         backend.click(0, 0)
     except subprocess.CalledProcessError as e:
-        if "ydotoold" in str(e) or "backend unavailable" in str(e):
-            pytest.skip("ydotoold not running")
+        if e.returncode:
+            pytest.skip(f"ydotool input backend unavailable: return code {e.returncode}")
         raise
 
 

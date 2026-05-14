@@ -1,13 +1,28 @@
 import json
 import subprocess
 
+from peekaboo_linux.models import AppInfo, Bounds, CaptureResult, Snapshot, UIElement, WindowInfo
 from peekaboo_linux import cli
+from peekaboo_linux.snapshot import SnapshotStore
+
+
+def read_json(capsys):
+    return json.loads(capsys.readouterr().out)
+
+
+class FakeCaptureManager:
+    @classmethod
+    def auto(cls):
+        return cls()
+
+    def capture(self, path):
+        return CaptureResult(path=path, backend="fake")
 
 
 def test_permissions_status_json_outputs_envelope(capsys):
     exit_code = cli.main(["permissions", "status", "--json"])
 
-    payload = json.loads(capsys.readouterr().out)
+    payload = read_json(capsys)
     assert exit_code == 0
     assert payload["success"] is True
     assert "checks" in payload["data"]
@@ -27,7 +42,7 @@ def test_type_invokes_input_backend(monkeypatch, capsys):
 
     assert exit_code == 0
     assert calls == [["/usr/bin/ydotool", "type", "hello"]]
-    assert json.loads(capsys.readouterr().out)["success"] is True
+    assert read_json(capsys)["success"] is True
 
 
 def test_click_invokes_absolute_coordinates(monkeypatch, capsys):
@@ -42,10 +57,106 @@ def test_click_invokes_absolute_coordinates(monkeypatch, capsys):
 
     exit_code = cli.main(["click", "--x", "552", "--y", "1410", "--json"])
 
-    payload = json.loads(capsys.readouterr().out)
+    payload = read_json(capsys)
     assert exit_code == 0
     assert calls == [
         ["/usr/bin/ydotool", "mousemove", "--absolute", "552", "1410"],
         ["/usr/bin/ydotool", "click", "1"],
     ]
     assert payload["data"] == {"clicked": {"x": 552, "y": 1410}}
+
+
+def test_image_json_outputs_capture_envelope(monkeypatch, capsys):
+    monkeypatch.setattr(cli, "CaptureManager", FakeCaptureManager)
+
+    exit_code = cli.main(["image", "--mode", "screen", "--path", "/tmp/screen.png", "--json"])
+
+    payload = read_json(capsys)
+    assert exit_code == 0
+    assert payload == {
+        "success": True,
+        "data": {"path": "/tmp/screen.png", "backend": "fake", "mode": "screen"},
+        "error": None,
+    }
+
+
+def test_see_json_outputs_snapshot_envelope(monkeypatch, tmp_path, capsys):
+    snapshot = Snapshot(
+        id="snapshot-1",
+        created_at=100.0,
+        elements=[UIElement(id="app-1", role="application", label="Calculator", bounds=Bounds(0, 0, 10, 10))],
+    )
+
+    monkeypatch.setattr(cli, "snapshot_accessibility_tree", lambda: snapshot)
+    monkeypatch.setattr(cli, "SnapshotStore", lambda: SnapshotStore(tmp_path))
+
+    exit_code = cli.main(["see", "--json"])
+
+    payload = read_json(capsys)
+    assert exit_code == 0
+    assert payload["success"] is True
+    assert payload["data"]["id"] == "snapshot-1"
+    assert payload["data"]["elements"][0]["label"] == "Calculator"
+
+
+def test_click_requires_target_or_coordinates(capsys):
+    exit_code = cli.main(["click", "--json"])
+
+    payload = read_json(capsys)
+    assert exit_code == 2
+    assert payload["success"] is False
+    assert payload["error"]["code"] == "invalid_arguments"
+
+
+def test_hotkey_invokes_input_backend(monkeypatch, capsys):
+    calls = []
+
+    def fake_run(command, check):
+        calls.append(command)
+        return subprocess.CompletedProcess(command, 0)
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    monkeypatch.setattr("shutil.which", lambda name: "/usr/bin/ydotool")
+
+    exit_code = cli.main(["hotkey", "ctrl", "l", "--json"])
+
+    assert exit_code == 0
+    assert calls == [["/usr/bin/ydotool", "key", "ctrl+l"]]
+    assert read_json(capsys)["data"] == {"keys": ["ctrl", "l"]}
+
+
+def test_scroll_invokes_input_backend(monkeypatch, capsys):
+    calls = []
+
+    def fake_run(command, check):
+        calls.append(command)
+        return subprocess.CompletedProcess(command, 0)
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    monkeypatch.setattr("shutil.which", lambda name: "/usr/bin/ydotool")
+
+    exit_code = cli.main(["scroll", "--dy", "-2", "--json"])
+
+    assert exit_code == 0
+    assert calls == [["/usr/bin/ydotool", "click", "0x05", "click", "0x05"]]
+    assert read_json(capsys)["data"] == {"dx": 0, "dy": -2}
+
+
+def test_list_apps_outputs_envelope(monkeypatch, capsys):
+    monkeypatch.setattr(cli, "list_apps", lambda: [AppInfo(id="org.example.App", name="Example", pid=42)])
+
+    exit_code = cli.main(["list", "apps", "--json"])
+
+    payload = read_json(capsys)
+    assert exit_code == 0
+    assert payload["data"] == {"apps": [{"id": "org.example.App", "name": "Example", "pid": 42}]}
+
+
+def test_list_windows_outputs_envelope(monkeypatch, capsys):
+    monkeypatch.setattr(cli, "list_windows", lambda: [WindowInfo(id="0x1", title="Example", app="Example")])
+
+    exit_code = cli.main(["list", "windows", "--json"])
+
+    payload = read_json(capsys)
+    assert exit_code == 0
+    assert payload["data"] == {"windows": [{"id": "0x1", "title": "Example", "app": "Example", "bounds": None}]}

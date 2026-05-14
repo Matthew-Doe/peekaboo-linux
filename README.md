@@ -17,7 +17,6 @@ Peekaboo Linux is a Python 3.12 CLI and Node 22 MCP adapter for desktop automati
 ## Development
 
 ```bash
-rtk pytest -q
+rtk python3 -m pytest -q
 rtk npm test
 ```
-
