@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import fs from "node:fs";
 
 const baseCommand = ["python3", "-m", "peekaboo_linux.cli"];
 
@@ -104,10 +105,35 @@ export function buildPeekabooCommand(name, args = {}) {
   }
 }
 
+function discoverWaylandDisplay(runtimeDir, io) {
+  try {
+    return io
+      .readdirSync(runtimeDir)
+      .filter((entry) => entry.startsWith("wayland-") && !entry.endsWith(".lock"))
+      .find((entry) => io.statSync(`${runtimeDir}/${entry}`).isSocket());
+  } catch {
+    return undefined;
+  }
+}
+
+export function buildPeekabooEnv(baseEnv = process.env, io = fs) {
+  const env = { ...baseEnv };
+  const uid = typeof io.uid === "number" ? io.uid : typeof process.getuid === "function" ? process.getuid() : undefined;
+  const runtimeDir = env.XDG_RUNTIME_DIR ?? (uid !== undefined ? `/run/user/${uid}` : undefined);
+
+  if (runtimeDir && io.existsSync(runtimeDir)) {
+    env.XDG_RUNTIME_DIR ??= runtimeDir;
+    env.DBUS_SESSION_BUS_ADDRESS ??= `unix:path=${runtimeDir}/bus`;
+    env.WAYLAND_DISPLAY ??= discoverWaylandDisplay(runtimeDir, io);
+  }
+
+  return env;
+}
+
 export function runPeekabooTool(name, args = {}) {
   const [command, ...commandArgs] = buildPeekabooCommand(name, args);
   return new Promise((resolve, reject) => {
-    const child = spawn(command, commandArgs, { stdio: ["ignore", "pipe", "pipe"] });
+    const child = spawn(command, commandArgs, { stdio: ["ignore", "pipe", "pipe"], env: buildPeekabooEnv() });
     let stdout = "";
     let stderr = "";
     child.stdout.on("data", (chunk) => {
@@ -117,13 +143,12 @@ export function runPeekabooTool(name, args = {}) {
       stderr += chunk;
     });
     child.on("error", reject);
-    child.on("close", (code) => {
+    child.on("close", (code, signal) => {
       if (code === 0) {
         resolve(stdout.trim());
       } else {
-        reject(new Error(stderr.trim() || `peekaboo exited with code ${code}`));
+        reject(new Error(stderr.trim() || `peekaboo exited with ${signal ? `signal ${signal}` : `code ${code}`}`));
       }
     });
   });
 }
-

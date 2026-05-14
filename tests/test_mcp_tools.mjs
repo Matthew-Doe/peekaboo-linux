@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildPeekabooCommand, toolDefinitions } from "../mcp/tools.js";
+import { buildPeekabooCommand, buildPeekabooEnv, toolDefinitions } from "../mcp/tools.js";
 
 test("tool definitions include MVP surface", () => {
   const names = toolDefinitions.map((tool) => tool.name);
@@ -42,4 +42,21 @@ test("click command maps element target", () => {
     "Save",
     "--json",
   ]);
+});
+
+test("MCP environment fills desktop session defaults", () => {
+  const env = buildPeekabooEnv(
+    { PYTHONPATH: "/repo" },
+    {
+      uid: 1000,
+      existsSync: (path) => path === "/run/user/1000",
+      readdirSync: (path) => (path === "/run/user/1000" ? ["wayland-1", "wayland-1.lock"] : []),
+      statSync: () => ({ isSocket: () => true }),
+    },
+  );
+
+  assert.equal(env.PYTHONPATH, "/repo");
+  assert.equal(env.XDG_RUNTIME_DIR, "/run/user/1000");
+  assert.equal(env.DBUS_SESSION_BUS_ADDRESS, "unix:path=/run/user/1000/bus");
+  assert.equal(env.WAYLAND_DISPLAY, "wayland-1");
 });
