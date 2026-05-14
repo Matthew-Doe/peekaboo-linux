@@ -1,0 +1,123 @@
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+
+from peekaboo_linux.backends.accessibility import snapshot_accessibility_tree
+from peekaboo_linux.backends.capture import CaptureManager
+from peekaboo_linux.backends.input import YdotoolInputBackend
+from peekaboo_linux.backends.windows import list_apps, list_windows
+from peekaboo_linux.permissions import collect_permissions
+from peekaboo_linux.result import error, ok
+from peekaboo_linux.snapshot import SnapshotStore, resolve_element
+
+
+def _print(payload: dict[str, object], as_json: bool) -> None:
+    if as_json:
+        print(json.dumps(payload))
+    else:
+        print(payload)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="peekaboo")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    image = subparsers.add_parser("image")
+    image.add_argument("--mode", default="screen", choices=["screen"])
+    image.add_argument("--path", required=True)
+    image.add_argument("--json", action="store_true")
+
+    see = subparsers.add_parser("see")
+    see.add_argument("--json", action="store_true")
+
+    click = subparsers.add_parser("click")
+    click.add_argument("--on")
+    click.add_argument("--snapshot-id")
+    click.add_argument("--json", action="store_true")
+
+    type_parser = subparsers.add_parser("type")
+    type_parser.add_argument("text")
+    type_parser.add_argument("--json", action="store_true")
+
+    hotkey = subparsers.add_parser("hotkey")
+    hotkey.add_argument("keys", nargs="+")
+    hotkey.add_argument("--json", action="store_true")
+
+    scroll = subparsers.add_parser("scroll")
+    scroll.add_argument("--dx", type=int, default=0)
+    scroll.add_argument("--dy", type=int, default=0)
+    scroll.add_argument("--json", action="store_true")
+
+    list_parser = subparsers.add_parser("list")
+    list_subparsers = list_parser.add_subparsers(dest="list_command", required=True)
+    list_apps_parser = list_subparsers.add_parser("apps")
+    list_apps_parser.add_argument("--json", action="store_true")
+    list_windows_parser = list_subparsers.add_parser("windows")
+    list_windows_parser.add_argument("--json", action="store_true")
+
+    permissions = subparsers.add_parser("permissions")
+    permissions_subparsers = permissions.add_subparsers(dest="permissions_command", required=True)
+    status = permissions_subparsers.add_parser("status")
+    status.add_argument("--json", action="store_true")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    as_json = bool(getattr(args, "json", False))
+    try:
+        if args.command == "permissions":
+            _print(ok(collect_permissions()), as_json)
+            return 0
+        if args.command == "image":
+            result = CaptureManager.auto().capture(args.path)
+            _print(ok(result.to_dict()), as_json)
+            return 0
+        if args.command == "see":
+            snapshot = snapshot_accessibility_tree()
+            SnapshotStore().save(snapshot)
+            _print(ok(snapshot.to_dict()), as_json)
+            return 0
+        if args.command == "click":
+            backend = YdotoolInputBackend.auto()
+            if args.snapshot_id and args.on:
+                element = resolve_element(SnapshotStore().load(args.snapshot_id), args.on)
+                if not element:
+                    _print(error("element_not_found", f"No unique element matched {args.on!r}"), as_json)
+                    return 2
+                x, y = element.bounds.center()
+                backend.run(backend.click_command(x, y))
+            _print(ok({"clicked": args.on}), as_json)
+            return 0
+        if args.command == "type":
+            backend = YdotoolInputBackend.auto()
+            subprocess.run(backend.type_command(args.text), check=True)
+            _print(ok({"typed": args.text}), as_json)
+            return 0
+        if args.command == "hotkey":
+            backend = YdotoolInputBackend.auto()
+            subprocess.run(backend.hotkey_command(args.keys), check=True)
+            _print(ok({"keys": args.keys}), as_json)
+            return 0
+        if args.command == "scroll":
+            backend = YdotoolInputBackend.auto()
+            subprocess.run(backend.scroll_command(args.dx, args.dy), check=True)
+            _print(ok({"dx": args.dx, "dy": args.dy}), as_json)
+            return 0
+        if args.command == "list" and args.list_command == "apps":
+            _print(ok({"apps": [app.to_dict() for app in list_apps()]}), as_json)
+            return 0
+        if args.command == "list" and args.list_command == "windows":
+            _print(ok({"windows": [window.to_dict() for window in list_windows()]}), as_json)
+            return 0
+    except Exception as exc:  # noqa: BLE001
+        _print(error("command_failed", str(exc)), as_json)
+        return 1
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
