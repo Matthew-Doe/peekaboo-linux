@@ -149,6 +149,7 @@ export const toolDefinitions = [
   { name: "peekaboo_tools", description: "List CLI tools.", inputSchema: { type: "object", properties: {} } },
   { name: "peekaboo_completions", description: "Describe shell completion target.", inputSchema: { type: "object", properties: { shell: { type: "string" } }, required: ["shell"] } },
   { name: "peekaboo_mcp_serve", description: "Report MCP server command.", inputSchema: { type: "object", properties: {} } },
+  { name: "peekaboo_gnome_extension", description: "Report optional GNOME extension integration status.", inputSchema: { type: "object", properties: {} } },
   {
     name: "peekaboo_list_apps",
     description: "List visible applications.",
@@ -240,6 +241,8 @@ export function buildPeekabooCommand(name, args = {}) {
       return [...baseCommand, "completions", String(args.shell), "--json"];
     case "peekaboo_mcp_serve":
       return [...baseCommand, "mcp", "serve", "--json"];
+    case "peekaboo_gnome_extension":
+      return [...baseCommand, "gnome-extension", "status", "--json"];
     case "peekaboo_list_apps":
       return [...baseCommand, "list", "apps", "--json"];
     case "peekaboo_list_windows":

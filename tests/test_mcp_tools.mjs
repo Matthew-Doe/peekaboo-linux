@@ -30,6 +30,7 @@ test("tool definitions include MVP surface", () => {
     "peekaboo_tools",
     "peekaboo_completions",
     "peekaboo_mcp_serve",
+    "peekaboo_gnome_extension",
     "peekaboo_list_apps",
     "peekaboo_list_windows",
     "peekaboo_permissions",

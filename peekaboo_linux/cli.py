@@ -96,6 +96,7 @@ TOOL_NAMES = [
     "tools",
     "completions",
     "mcp",
+    "gnome-extension",
 ]
 
 
@@ -257,6 +258,11 @@ def build_parser() -> argparse.ArgumentParser:
     mcp_subparsers = mcp.add_subparsers(dest="mcp_command", required=True)
     mcp_serve = mcp_subparsers.add_parser("serve")
     mcp_serve.add_argument("--json", action="store_true")
+
+    gnome_extension = subparsers.add_parser("gnome-extension")
+    gnome_extension_subparsers = gnome_extension.add_subparsers(dest="gnome_extension_command", required=True)
+    gnome_extension_status = gnome_extension_subparsers.add_parser("status")
+    gnome_extension_status.add_argument("--json", action="store_true")
 
     permissions = subparsers.add_parser("permissions")
     permissions_subparsers = permissions.add_subparsers(dest="permissions_command", required=True)
@@ -502,6 +508,9 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "mcp" and args.mcp_command == "serve":
             _print(ok({"server": "peekaboo-linux-mcp", "command": "peekaboo-linux-mcp"}), as_json)
+            return 0
+        if args.command == "gnome-extension" and args.gnome_extension_command == "status":
+            _print(ok({"available": False, "enabled": False, "required": False}), as_json)
             return 0
     except Exception as exc:  # noqa: BLE001
         _print(error("command_failed", str(exc)), as_json)

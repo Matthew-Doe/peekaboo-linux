@@ -416,3 +416,10 @@ def test_agent_reports_capabilities(capsys):
     payload = read_json(capsys)
     assert payload["data"]["goal"] == "inspect desktop"
     assert "capabilities" in payload["data"]["permissions"]
+
+
+def test_gnome_extension_status_is_optional_disabled(capsys):
+    exit_code = cli.main(["gnome-extension", "status", "--json"])
+
+    assert exit_code == 0
+    assert read_json(capsys)["data"] == {"available": False, "enabled": False, "required": False}
