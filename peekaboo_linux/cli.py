@@ -37,6 +37,8 @@ def build_parser() -> argparse.ArgumentParser:
     click = subparsers.add_parser("click")
     click.add_argument("--on")
     click.add_argument("--snapshot-id")
+    click.add_argument("--x", type=int)
+    click.add_argument("--y", type=int)
     click.add_argument("--json", action="store_true")
 
     type_parser = subparsers.add_parser("type")
@@ -89,6 +91,13 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "click":
             backend = YdotoolInputBackend.auto()
+            if args.x is not None or args.y is not None:
+                if args.x is None or args.y is None:
+                    _print(error("invalid_arguments", "Both --x and --y are required for coordinate clicks"), as_json)
+                    return 2
+                backend.run(backend.click_command(args.x, args.y))
+                _print(ok({"clicked": {"x": args.x, "y": args.y}}), as_json)
+                return 0
             if args.snapshot_id and args.on:
                 element = resolve_element(SnapshotStore().load(args.snapshot_id), args.on)
                 if not element:

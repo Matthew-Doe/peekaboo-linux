@@ -44,6 +44,20 @@ test("click command maps element target", () => {
   ]);
 });
 
+test("click command maps absolute coordinates", () => {
+  assert.deepEqual(buildPeekabooCommand("peekaboo_click", { x: 552, y: 1410 }), [
+    "python3",
+    "-m",
+    "peekaboo_linux.cli",
+    "click",
+    "--x",
+    "552",
+    "--y",
+    "1410",
+    "--json",
+  ]);
+});
+
 test("MCP environment fills desktop session defaults", () => {
   const env = buildPeekabooEnv(
     { PYTHONPATH: "/repo" },

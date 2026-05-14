@@ -25,8 +25,10 @@ export const toolDefinitions = [
       properties: {
         on: { type: "string" },
         snapshot_id: { type: "string" },
+        x: { type: "number" },
+        y: { type: "number" },
       },
-      required: ["on"],
+      anyOf: [{ required: ["on"] }, { required: ["x", "y"] }],
     },
   },
   {
@@ -82,6 +84,9 @@ export function buildPeekabooCommand(name, args = {}) {
     case "peekaboo_see":
       return [...baseCommand, "see", "--json"];
     case "peekaboo_click": {
+      if (args.x !== undefined || args.y !== undefined) {
+        return [...baseCommand, "click", "--x", String(args.x), "--y", String(args.y), "--json"];
+      }
       const command = [...baseCommand, "click", "--on", String(args.on), "--json"];
       if (args.snapshot_id) {
         command.splice(command.length - 1, 0, "--snapshot-id", String(args.snapshot_id));
