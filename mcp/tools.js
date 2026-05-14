@@ -119,6 +119,31 @@ export const toolDefinitions = [
     inputSchema: { type: "object", properties: { older_than: { type: "number" } } },
   },
   {
+    name: "peekaboo_app",
+    description: "Run an app command: list, launch, switch, quit, or relaunch.",
+    inputSchema: { type: "object", properties: { command: { type: "string" }, app_id: { type: "string" } }, required: ["command"] },
+  },
+  {
+    name: "peekaboo_window",
+    description: "Run a window command: list, focus, close, move, resize, or set-bounds.",
+    inputSchema: { type: "object", properties: { command: { type: "string" }, window_id: { type: "string" }, x: { type: "number" }, y: { type: "number" }, width: { type: "number" }, height: { type: "number" }, bounds: { type: "string" } }, required: ["command"] },
+  },
+  {
+    name: "peekaboo_space",
+    description: "Run a workspace command: list or switch.",
+    inputSchema: { type: "object", properties: { command: { type: "string" }, workspace_id: { type: "string" } }, required: ["command"] },
+  },
+  {
+    name: "peekaboo_menu",
+    description: "List menus from the latest snapshot.",
+    inputSchema: { type: "object", properties: {} },
+  },
+  {
+    name: "peekaboo_dialog",
+    description: "List dialogs from the latest snapshot.",
+    inputSchema: { type: "object", properties: {} },
+  },
+  {
     name: "peekaboo_list_apps",
     description: "List visible applications.",
     inputSchema: { type: "object", properties: {} },
@@ -179,6 +204,24 @@ export function buildPeekabooCommand(name, args = {}) {
       return args.older_than === undefined
         ? [...baseCommand, "clean", "--json"]
         : [...baseCommand, "clean", "--older-than", String(args.older_than), "--json"];
+    case "peekaboo_app":
+      return args.command === "list"
+        ? [...baseCommand, "app", "list", "--json"]
+        : [...baseCommand, "app", String(args.command), String(args.app_id), "--json"];
+    case "peekaboo_window":
+      if (args.command === "list") return [...baseCommand, "window", "list", "--json"];
+      if (["focus", "close"].includes(args.command)) return [...baseCommand, "window", String(args.command), String(args.window_id), "--json"];
+      if (args.command === "move") return [...baseCommand, "window", "move", String(args.window_id), "--x", String(args.x), "--y", String(args.y), "--json"];
+      if (args.command === "resize") return [...baseCommand, "window", "resize", String(args.window_id), "--width", String(args.width), "--height", String(args.height), "--json"];
+      return [...baseCommand, "window", "set-bounds", String(args.window_id), "--bounds", String(args.bounds), "--json"];
+    case "peekaboo_space":
+      return args.command === "list"
+        ? [...baseCommand, "space", "list", "--json"]
+        : [...baseCommand, "space", "switch", String(args.workspace_id), "--json"];
+    case "peekaboo_menu":
+      return [...baseCommand, "menu", "list", "--json"];
+    case "peekaboo_dialog":
+      return [...baseCommand, "dialog", "list", "--json"];
     case "peekaboo_list_apps":
       return [...baseCommand, "list", "apps", "--json"];
     case "peekaboo_list_windows":

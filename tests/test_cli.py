@@ -317,3 +317,58 @@ def test_list_windows_outputs_envelope(monkeypatch, capsys):
     payload = read_json(capsys)
     assert exit_code == 0
     assert payload["data"] == {"windows": [{"id": "0x1", "title": "Example", "app": "Example", "bounds": None}]}
+
+
+def test_app_launch_invokes_backend(monkeypatch, capsys):
+    calls = []
+    monkeypatch.setattr(cli, "launch_app", lambda app_id: calls.append(app_id))
+
+    exit_code = cli.main(["app", "launch", "org.example.App", "--json"])
+
+    assert exit_code == 0
+    assert calls == ["org.example.App"]
+    assert read_json(capsys)["data"] == {"launched": "org.example.App"}
+
+
+def test_window_focus_invokes_backend(monkeypatch, capsys):
+    calls = []
+    monkeypatch.setattr(cli, "focus_window", lambda window_id: calls.append(window_id))
+
+    exit_code = cli.main(["window", "focus", "0x1", "--json"])
+
+    assert exit_code == 0
+    assert calls == ["0x1"]
+    assert read_json(capsys)["data"] == {"focused": "0x1"}
+
+
+def test_window_move_wayland_returns_unsupported(monkeypatch, capsys):
+    monkeypatch.setattr(cli, "detect_session_type", lambda: "wayland")
+    monkeypatch.setattr(cli, "detect_desktop", lambda: "gnome")
+
+    exit_code = cli.main(["window", "move", "0x1", "--x", "10", "--y", "20", "--json"])
+
+    payload = read_json(capsys)
+    assert exit_code == 2
+    assert payload["error"]["code"] == "unsupported_capability"
+    assert payload["error"]["details"]["feature"] == "window_control"
+
+
+def test_space_list_outputs_workspaces(monkeypatch, capsys):
+    monkeypatch.setattr(cli, "detect_session_type", lambda: "x11")
+    monkeypatch.setattr(cli, "list_workspaces", lambda: [{"id": "0", "name": "Desktop 1", "current": True}])
+
+    exit_code = cli.main(["space", "list", "--json"])
+
+    assert exit_code == 0
+    assert read_json(capsys)["data"] == {"spaces": [{"id": "0", "name": "Desktop 1", "current": True}]}
+
+
+def test_menu_list_uses_snapshot(monkeypatch, tmp_path, capsys):
+    store = SnapshotStore(tmp_path)
+    store.save(Snapshot(id="snapshot-1", created_at=1.0, elements=[UIElement(id="menu-1", role="menu", label="File", bounds=Bounds(0, 0, 1, 1))]))
+    monkeypatch.setattr(cli, "SnapshotStore", lambda: store)
+
+    exit_code = cli.main(["menu", "list", "--json"])
+
+    assert exit_code == 0
+    assert read_json(capsys)["data"]["menus"][0]["label"] == "File"

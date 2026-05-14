@@ -9,10 +9,25 @@ import tempfile
 from peekaboo_linux.backends.accessibility import snapshot_accessibility_tree
 from peekaboo_linux.backends.capture import CaptureManager
 from peekaboo_linux.backends.input import YdotoolInputBackend
+from peekaboo_linux.backends.registry import capability_error
 from peekaboo_linux.backends.screen import ScreenManager
-from peekaboo_linux.backends.windows import list_apps, list_windows
+from peekaboo_linux.backends.windows import (
+    close_window,
+    focus_window,
+    launch_app,
+    list_apps,
+    list_windows,
+    list_workspaces,
+    move_window,
+    quit_app,
+    resize_window,
+    set_window_bounds,
+    switch_app,
+    switch_workspace,
+)
 from peekaboo_linux.models import Bounds, ScreenInfo
 from peekaboo_linux.permissions import collect_permissions
+from peekaboo_linux.platform import detect_desktop, detect_session_type
 from peekaboo_linux.result import error, ok
 from peekaboo_linux.snapshot import SnapshotStore, resolve_element
 
@@ -36,6 +51,21 @@ def _parse_point(value: str) -> tuple[int, int]:
     if len(parts) != 2:
         raise ValueError("Point must be x,y")
     return parts[0], parts[1]
+
+
+def _flatten_elements(elements):
+    flattened = []
+    for element in elements:
+        flattened.append(element)
+        flattened.extend(_flatten_elements(element.children))
+    return flattened
+
+
+def _snapshot_elements_by_role(role: str):
+    snapshot = SnapshotStore().latest()
+    if not snapshot:
+        return []
+    return [element for element in _flatten_elements(snapshot.elements) if role in element.role.lower()]
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -120,6 +150,56 @@ def build_parser() -> argparse.ArgumentParser:
     list_windows_parser.add_argument("--json", action="store_true")
     list_screens_parser = list_subparsers.add_parser("screens")
     list_screens_parser.add_argument("--json", action="store_true")
+
+    app = subparsers.add_parser("app")
+    app_subparsers = app.add_subparsers(dest="app_command", required=True)
+    for command in ("launch", "switch", "quit", "relaunch"):
+        parser_for_command = app_subparsers.add_parser(command)
+        parser_for_command.add_argument("app_id")
+        parser_for_command.add_argument("--json", action="store_true")
+    app_list = app_subparsers.add_parser("list")
+    app_list.add_argument("--json", action="store_true")
+
+    window = subparsers.add_parser("window")
+    window_subparsers = window.add_subparsers(dest="window_command", required=True)
+    for command in ("focus", "close"):
+        parser_for_command = window_subparsers.add_parser(command)
+        parser_for_command.add_argument("window_id")
+        parser_for_command.add_argument("--json", action="store_true")
+    window_move = window_subparsers.add_parser("move")
+    window_move.add_argument("window_id")
+    window_move.add_argument("--x", type=int, required=True)
+    window_move.add_argument("--y", type=int, required=True)
+    window_move.add_argument("--json", action="store_true")
+    window_resize = window_subparsers.add_parser("resize")
+    window_resize.add_argument("window_id")
+    window_resize.add_argument("--width", type=int, required=True)
+    window_resize.add_argument("--height", type=int, required=True)
+    window_resize.add_argument("--json", action="store_true")
+    window_bounds = window_subparsers.add_parser("set-bounds")
+    window_bounds.add_argument("window_id")
+    window_bounds.add_argument("--bounds", required=True)
+    window_bounds.add_argument("--json", action="store_true")
+    window_list = window_subparsers.add_parser("list")
+    window_list.add_argument("--json", action="store_true")
+
+    space = subparsers.add_parser("space")
+    space_subparsers = space.add_subparsers(dest="space_command", required=True)
+    space_list = space_subparsers.add_parser("list")
+    space_list.add_argument("--json", action="store_true")
+    space_switch = space_subparsers.add_parser("switch")
+    space_switch.add_argument("workspace_id")
+    space_switch.add_argument("--json", action="store_true")
+
+    menu = subparsers.add_parser("menu")
+    menu_subparsers = menu.add_subparsers(dest="menu_command", required=True)
+    menu_list = menu_subparsers.add_parser("list")
+    menu_list.add_argument("--json", action="store_true")
+
+    dialog = subparsers.add_parser("dialog")
+    dialog_subparsers = dialog.add_subparsers(dest="dialog_command", required=True)
+    dialog_list = dialog_subparsers.add_parser("list")
+    dialog_list.add_argument("--json", action="store_true")
 
     permissions = subparsers.add_parser("permissions")
     permissions_subparsers = permissions.add_subparsers(dest="permissions_command", required=True)
@@ -272,6 +352,72 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "list" and args.list_command == "screens":
             _print(ok({"screens": [screen.to_dict() for screen in ScreenManager.auto().list_screens()]}), as_json)
+            return 0
+        if args.command == "app":
+            if args.app_command == "list":
+                _print(ok({"apps": [app.to_dict() for app in list_apps()]}), as_json)
+                return 0
+            if args.app_command == "launch":
+                launch_app(args.app_id)
+                _print(ok({"launched": args.app_id}), as_json)
+                return 0
+            if args.app_command == "switch":
+                switch_app(args.app_id)
+                _print(ok({"switched": args.app_id}), as_json)
+                return 0
+            if args.app_command == "quit":
+                quit_app(args.app_id)
+                _print(ok({"quit": args.app_id}), as_json)
+                return 0
+            if args.app_command == "relaunch":
+                quit_app(args.app_id)
+                launch_app(args.app_id)
+                _print(ok({"relaunched": args.app_id}), as_json)
+                return 0
+        if args.command == "window":
+            if args.window_command == "list":
+                _print(ok({"windows": [window.to_dict() for window in list_windows()]}), as_json)
+                return 0
+            if args.window_command == "focus":
+                focus_window(args.window_id)
+                _print(ok({"focused": args.window_id}), as_json)
+                return 0
+            if args.window_command == "close":
+                close_window(args.window_id)
+                _print(ok({"closed": args.window_id}), as_json)
+                return 0
+            if detect_session_type() != "x11":
+                _print(capability_error("window_control", detect_desktop(), detect_session_type(), None), as_json)
+                return 2
+            if args.window_command == "move":
+                move_window(args.window_id, args.x, args.y)
+                _print(ok({"moved": args.window_id, "x": args.x, "y": args.y}), as_json)
+                return 0
+            if args.window_command == "resize":
+                resize_window(args.window_id, args.width, args.height)
+                _print(ok({"resized": args.window_id, "width": args.width, "height": args.height}), as_json)
+                return 0
+            if args.window_command == "set-bounds":
+                bounds = _parse_bounds(args.bounds)
+                set_window_bounds(args.window_id, bounds.x, bounds.y, bounds.width, bounds.height)
+                _print(ok({"bounds": bounds.to_dict(), "window_id": args.window_id}), as_json)
+                return 0
+        if args.command == "space":
+            if detect_session_type() != "x11":
+                _print(capability_error("workspaces", detect_desktop(), detect_session_type(), None), as_json)
+                return 2
+            if args.space_command == "list":
+                _print(ok({"spaces": list_workspaces()}), as_json)
+                return 0
+            if args.space_command == "switch":
+                switch_workspace(args.workspace_id)
+                _print(ok({"switched": args.workspace_id}), as_json)
+                return 0
+        if args.command == "menu" and args.menu_command == "list":
+            _print(ok({"menus": [element.to_dict() for element in _snapshot_elements_by_role("menu")]}), as_json)
+            return 0
+        if args.command == "dialog" and args.dialog_command == "list":
+            _print(ok({"dialogs": [element.to_dict() for element in _snapshot_elements_by_role("dialog")]}), as_json)
             return 0
     except Exception as exc:  # noqa: BLE001
         _print(error("command_failed", str(exc)), as_json)

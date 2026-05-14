@@ -19,6 +19,11 @@ test("tool definitions include MVP surface", () => {
     "peekaboo_set_value",
     "peekaboo_perform_action",
     "peekaboo_clean",
+    "peekaboo_app",
+    "peekaboo_window",
+    "peekaboo_space",
+    "peekaboo_menu",
+    "peekaboo_dialog",
     "peekaboo_list_apps",
     "peekaboo_list_windows",
     "peekaboo_permissions",
@@ -169,6 +174,34 @@ test("perform action command maps element action", () => {
     "Save",
     "--action",
     "click",
+    "--json",
+  ]);
+});
+
+test("app command maps subcommand and id", () => {
+  assert.deepEqual(buildPeekabooCommand("peekaboo_app", { command: "launch", app_id: "org.example.App" }), [
+    "python3",
+    "-m",
+    "peekaboo_linux.cli",
+    "app",
+    "launch",
+    "org.example.App",
+    "--json",
+  ]);
+});
+
+test("window command maps move arguments", () => {
+  assert.deepEqual(buildPeekabooCommand("peekaboo_window", { command: "move", window_id: "0x1", x: 10, y: 20 }), [
+    "python3",
+    "-m",
+    "peekaboo_linux.cli",
+    "window",
+    "move",
+    "0x1",
+    "--x",
+    "10",
+    "--y",
+    "20",
     "--json",
   ]);
 });
