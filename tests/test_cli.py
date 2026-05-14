@@ -174,6 +174,58 @@ def test_hotkey_invokes_input_backend(monkeypatch, capsys):
     assert read_json(capsys)["data"] == {"keys": ["ctrl", "l"]}
 
 
+def test_press_alias_invokes_input_backend(monkeypatch, capsys):
+    calls = []
+
+    def fake_run(command, check):
+        calls.append(command)
+        return subprocess.CompletedProcess(command, 0)
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    monkeypatch.setattr("shutil.which", lambda name: "/usr/bin/ydotool")
+
+    exit_code = cli.main(["press", "enter", "--json"])
+
+    assert exit_code == 0
+    assert calls == [["/usr/bin/ydotool", "key", "enter"]]
+    assert read_json(capsys)["data"] == {"keys": ["enter"]}
+
+
+def test_move_invokes_input_backend(monkeypatch, capsys):
+    calls = []
+
+    def fake_run(command, check):
+        calls.append(command)
+        return subprocess.CompletedProcess(command, 0)
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    monkeypatch.setattr("shutil.which", lambda name: "/usr/bin/ydotool")
+
+    exit_code = cli.main(["move", "--x", "10", "--y", "20", "--json"])
+
+    assert exit_code == 0
+    assert calls == [["/usr/bin/ydotool", "mousemove", "--absolute", "10", "20"]]
+    assert read_json(capsys)["data"] == {"moved": {"x": 10, "y": 20}}
+
+
+def test_drag_invokes_input_backend(monkeypatch, capsys):
+    calls = []
+
+    def fake_run(command, check):
+        calls.append(command)
+        return subprocess.CompletedProcess(command, 0)
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    monkeypatch.setattr("shutil.which", lambda name: "/usr/bin/ydotool")
+
+    exit_code = cli.main(["drag", "--from", "1,2", "--to", "30,40", "--json"])
+
+    assert exit_code == 0
+    assert calls[0] == ["/usr/bin/ydotool", "mousemove", "--absolute", "1", "2"]
+    assert calls[-1] == ["/usr/bin/ydotool", "mouseup", "0x01"]
+    assert read_json(capsys)["data"] == {"from": {"x": 1, "y": 2}, "to": {"x": 30, "y": 40}}
+
+
 def test_scroll_invokes_input_backend(monkeypatch, capsys):
     calls = []
 

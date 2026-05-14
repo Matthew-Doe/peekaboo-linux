@@ -11,6 +11,10 @@ test("tool definitions include MVP surface", () => {
     "peekaboo_click",
     "peekaboo_type",
     "peekaboo_hotkey",
+    "peekaboo_press",
+    "peekaboo_move",
+    "peekaboo_drag",
+    "peekaboo_swipe",
     "peekaboo_scroll",
     "peekaboo_list_apps",
     "peekaboo_list_windows",
@@ -95,6 +99,45 @@ test("hotkey command maps key list", () => {
     "hotkey",
     "ctrl",
     "l",
+    "--json",
+  ]);
+});
+
+test("press command maps key list", () => {
+  assert.deepEqual(buildPeekabooCommand("peekaboo_press", { keys: ["enter"] }), [
+    "python3",
+    "-m",
+    "peekaboo_linux.cli",
+    "press",
+    "enter",
+    "--json",
+  ]);
+});
+
+test("move command maps coordinates", () => {
+  assert.deepEqual(buildPeekabooCommand("peekaboo_move", { x: 10, y: 20 }), [
+    "python3",
+    "-m",
+    "peekaboo_linux.cli",
+    "move",
+    "--x",
+    "10",
+    "--y",
+    "20",
+    "--json",
+  ]);
+});
+
+test("drag command maps points", () => {
+  assert.deepEqual(buildPeekabooCommand("peekaboo_drag", { from: "1,2", to: "30,40" }), [
+    "python3",
+    "-m",
+    "peekaboo_linux.cli",
+    "drag",
+    "--from",
+    "1,2",
+    "--to",
+    "30,40",
     "--json",
   ]);
 });

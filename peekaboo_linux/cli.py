@@ -31,6 +31,13 @@ def _parse_bounds(value: str) -> Bounds:
     return Bounds(parts[0], parts[1], parts[2], parts[3])
 
 
+def _parse_point(value: str) -> tuple[int, int]:
+    parts = [int(part.strip()) for part in value.split(",")]
+    if len(parts) != 2:
+        raise ValueError("Point must be x,y")
+    return parts[0], parts[1]
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="peekaboo")
     parser.add_argument("--backend", choices=["auto", "grim", "portal", "x11", "ydotool", "xdotool"], default="auto")
@@ -60,6 +67,25 @@ def build_parser() -> argparse.ArgumentParser:
     hotkey = subparsers.add_parser("hotkey")
     hotkey.add_argument("keys", nargs="+")
     hotkey.add_argument("--json", action="store_true")
+
+    press = subparsers.add_parser("press")
+    press.add_argument("keys", nargs="+")
+    press.add_argument("--json", action="store_true")
+
+    move = subparsers.add_parser("move")
+    move.add_argument("--x", type=int, required=True)
+    move.add_argument("--y", type=int, required=True)
+    move.add_argument("--json", action="store_true")
+
+    drag = subparsers.add_parser("drag")
+    drag.add_argument("--from", dest="from_point", required=True)
+    drag.add_argument("--to", dest="to_point", required=True)
+    drag.add_argument("--json", action="store_true")
+
+    swipe = subparsers.add_parser("swipe")
+    swipe.add_argument("--dx", type=int, default=0)
+    swipe.add_argument("--dy", type=int, default=0)
+    swipe.add_argument("--json", action="store_true")
 
     scroll = subparsers.add_parser("scroll")
     scroll.add_argument("--dx", type=int, default=0)
@@ -136,6 +162,28 @@ def main(argv: list[str] | None = None) -> int:
             backend = YdotoolInputBackend.auto()
             subprocess.run(backend.hotkey_command(args.keys), check=True)
             _print(ok({"keys": args.keys}), as_json)
+            return 0
+        if args.command == "press":
+            backend = YdotoolInputBackend.auto()
+            subprocess.run(backend.press_command(args.keys), check=True)
+            _print(ok({"keys": args.keys}), as_json)
+            return 0
+        if args.command == "move":
+            backend = YdotoolInputBackend.auto()
+            backend.move(args.x, args.y)
+            _print(ok({"moved": {"x": args.x, "y": args.y}}), as_json)
+            return 0
+        if args.command == "drag":
+            from_x, from_y = _parse_point(args.from_point)
+            to_x, to_y = _parse_point(args.to_point)
+            backend = YdotoolInputBackend.auto()
+            backend.drag(from_x, from_y, to_x, to_y)
+            _print(ok({"from": {"x": from_x, "y": from_y}, "to": {"x": to_x, "y": to_y}}), as_json)
+            return 0
+        if args.command == "swipe":
+            backend = YdotoolInputBackend.auto()
+            subprocess.run(backend.swipe_command(args.dx, args.dy), check=True)
+            _print(ok({"dx": args.dx, "dy": args.dy}), as_json)
             return 0
         if args.command == "scroll":
             backend = YdotoolInputBackend.auto()

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from peekaboo_linux.backends.input import YdotoolInputBackend
+from peekaboo_linux.backends.input import XdotoolInputBackend, YdotoolInputBackend
 
 
 def test_ydotool_click_command():
@@ -68,6 +68,41 @@ def test_ydotool_scroll_command():
     backend = YdotoolInputBackend(binary="/usr/bin/ydotool")
 
     assert backend.scroll_command(dx=0, dy=-3) == ["/usr/bin/ydotool", "click", "0x05", "click", "0x05", "click", "0x05"]
+
+
+def test_ydotool_press_command_aliases_hotkey():
+    backend = YdotoolInputBackend(binary="/usr/bin/ydotool")
+
+    assert backend.press_command(["ctrl", "l"]) == ["/usr/bin/ydotool", "key", "ctrl+l"]
+
+
+def test_ydotool_move_and_drag_commands():
+    backend = YdotoolInputBackend(binary="/usr/bin/ydotool")
+
+    assert backend.move_commands(10, 20) == [["/usr/bin/ydotool", "mousemove", "--absolute", "10", "20"]]
+    assert backend.drag_commands(1, 2, 30, 40) == [
+        ["/usr/bin/ydotool", "mousemove", "--absolute", "1", "2"],
+        ["/usr/bin/ydotool", "mousedown", "0x01"],
+        ["/usr/bin/ydotool", "mousemove", "--absolute", "30", "40"],
+        ["/usr/bin/ydotool", "mouseup", "0x01"],
+    ]
+
+
+def test_ydotool_swipe_command_uses_scroll_axis():
+    backend = YdotoolInputBackend(binary="/usr/bin/ydotool")
+
+    assert backend.swipe_command(dx=0, dy=-2) == ["/usr/bin/ydotool", "click", "0x05", "click", "0x05"]
+
+
+def test_xdotool_commands_use_x11_surface():
+    backend = XdotoolInputBackend(binary="/usr/bin/xdotool")
+
+    assert backend.click_commands(10, 20) == [
+        ["/usr/bin/xdotool", "mousemove", "10", "20"],
+        ["/usr/bin/xdotool", "click", "1"],
+    ]
+    assert backend.type_command("hello") == ["/usr/bin/xdotool", "type", "--clearmodifiers", "hello"]
+    assert backend.hotkey_command(["ctrl", "l"]) == ["/usr/bin/xdotool", "key", "ctrl+l"]
 
 
 @pytest.mark.skipif(shutil.which("ydotool") is None, reason="ydotool not installed")

@@ -50,6 +50,41 @@ export const toolDefinitions = [
     },
   },
   {
+    name: "peekaboo_press",
+    description: "Press a key or key combination.",
+    inputSchema: {
+      type: "object",
+      properties: { keys: { type: "array", items: { type: "string" } } },
+      required: ["keys"],
+    },
+  },
+  {
+    name: "peekaboo_move",
+    description: "Move the pointer to absolute coordinates.",
+    inputSchema: {
+      type: "object",
+      properties: { x: { type: "number" }, y: { type: "number" } },
+      required: ["x", "y"],
+    },
+  },
+  {
+    name: "peekaboo_drag",
+    description: "Drag from one coordinate to another.",
+    inputSchema: {
+      type: "object",
+      properties: { from: { type: "string" }, to: { type: "string" } },
+      required: ["from", "to"],
+    },
+  },
+  {
+    name: "peekaboo_swipe",
+    description: "Swipe using wheel-style deltas.",
+    inputSchema: {
+      type: "object",
+      properties: { dx: { type: "number", default: 0 }, dy: { type: "number", default: 0 } },
+    },
+  },
+  {
     name: "peekaboo_scroll",
     description: "Scroll using ydotool wheel events.",
     inputSchema: {
@@ -97,6 +132,14 @@ export function buildPeekabooCommand(name, args = {}) {
       return [...baseCommand, "type", String(args.text ?? ""), "--json"];
     case "peekaboo_hotkey":
       return [...baseCommand, "hotkey", ...(args.keys ?? []).map(String), "--json"];
+    case "peekaboo_press":
+      return [...baseCommand, "press", ...(args.keys ?? []).map(String), "--json"];
+    case "peekaboo_move":
+      return [...baseCommand, "move", "--x", String(args.x), "--y", String(args.y), "--json"];
+    case "peekaboo_drag":
+      return [...baseCommand, "drag", "--from", String(args.from), "--to", String(args.to), "--json"];
+    case "peekaboo_swipe":
+      return [...baseCommand, "swipe", "--dx", String(args.dx ?? 0), "--dy", String(args.dy ?? 0), "--json"];
     case "peekaboo_scroll":
       return [...baseCommand, "scroll", "--dx", String(args.dx ?? 0), "--dy", String(args.dy ?? 0), "--json"];
     case "peekaboo_list_apps":
