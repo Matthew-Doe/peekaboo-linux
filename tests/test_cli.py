@@ -28,6 +28,14 @@ def test_permissions_status_json_outputs_envelope(capsys):
     assert "checks" in payload["data"]
 
 
+def test_permissions_status_accepts_backend_override(capsys):
+    exit_code = cli.main(["--backend", "x11", "permissions", "status", "--json"])
+
+    payload = read_json(capsys)
+    assert exit_code == 0
+    assert payload["data"]["override"] == "x11"
+
+
 def test_type_invokes_input_backend(monkeypatch, capsys):
     calls = []
 

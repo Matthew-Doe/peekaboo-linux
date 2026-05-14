@@ -4,6 +4,9 @@ import importlib.util
 import shutil
 import sys
 
+from peekaboo_linux.backends.registry import select_backends
+from peekaboo_linux.platform import detect_desktop, detect_session_type
+
 
 def _check(name: str, ok: bool, message: str) -> dict[str, object]:
     return {"name": name, "ok": ok, "message": message}
@@ -28,7 +31,7 @@ def detect_atspi_binding() -> dict[str, object]:
     return {"ok": False, "binding": None, "message": "no AT-SPI Python binding importable"}
 
 
-def collect_permissions() -> dict[str, object]:
+def collect_permissions(backend_override: str | None = None) -> dict[str, object]:
     grim = shutil.which("grim")
     cosmic_screenshot = shutil.which("cosmic-screenshot")
     cosmic_randr = shutil.which("cosmic-randr")
@@ -44,4 +47,7 @@ def collect_permissions() -> dict[str, object]:
         _check("ydotool", bool(ydotool), ydotool or "ydotool not found"),
         _check("input_ready", bool(ydotool), "ydotool command ready" if ydotool else "install ydotool and run ydotoold"),
     ]
-    return {"checks": checks}
+    desktop = detect_desktop()
+    session_type = detect_session_type()
+    selection = select_backends(desktop=desktop, session_type=session_type, override=backend_override)
+    return {"checks": checks, **selection.to_dict()}

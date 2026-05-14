@@ -10,6 +10,10 @@ def test_permissions_status_contains_required_checks(monkeypatch):
 
     names = {check["name"] for check in status["checks"]}
     assert {"python", "at_spi", "screenshot_backend", "screen_backend", "portal", "ydotool", "input_ready"} <= names
+    assert status["session_type"] in {"wayland", "x11", "unknown"}
+    assert status["desktop"] in {"cosmic", "gnome", "generic"}
+    assert "backends" in status
+    assert "capabilities" in status
 
 
 def test_detect_atspi_binding_accepts_gi_fallback(monkeypatch):
@@ -39,3 +43,12 @@ def test_permissions_reports_gi_atspi_when_pyatspi_missing(monkeypatch):
     at_spi = next(check for check in status["checks"] if check["name"] == "at_spi")
     assert at_spi["ok"] is True
     assert at_spi["message"] == "gi.repository.Atspi available"
+
+
+def test_permissions_accepts_backend_override(monkeypatch):
+    monkeypatch.setattr(shutil, "which", lambda name: None)
+
+    status = collect_permissions(backend_override="x11")
+
+    assert status["override"] == "x11"
+    assert status["backends"]["capture"]["selected"] == "x11"

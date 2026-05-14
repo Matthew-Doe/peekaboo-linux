@@ -24,6 +24,7 @@ def _print(payload: dict[str, object], as_json: bool) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="peekaboo")
+    parser.add_argument("--backend", choices=["auto", "grim", "portal", "x11", "ydotool", "xdotool"], default="auto")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     image = subparsers.add_parser("image")
@@ -73,7 +74,8 @@ def main(argv: list[str] | None = None) -> int:
     as_json = bool(getattr(args, "json", False))
     try:
         if args.command == "permissions":
-            _print(ok(collect_permissions()), as_json)
+            backend_override = None if args.backend == "auto" else args.backend
+            _print(ok(collect_permissions(backend_override=backend_override)), as_json)
             return 0
         if args.command == "image":
             capture_path = args.path
