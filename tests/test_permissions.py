@@ -68,7 +68,7 @@ def test_permissions_input_ready_tracks_selected_gnome_backend(monkeypatch):
     assert status["backends"]["input"]["selected"] == "gnome-remote-desktop"
     input_ready = next(check for check in status["checks"] if check["name"] == "input_ready")
     assert input_ready["ok"] is True
-    assert input_ready["message"] == "gnome-remote-desktop selected"
+    assert input_ready["message"] == "gnome-remote-desktop selected; runtime input may require an active remote-desktop session"
 
 
 def test_permissions_ydotool_input_ready_requires_configuration(monkeypatch):

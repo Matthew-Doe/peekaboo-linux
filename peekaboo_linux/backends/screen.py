@@ -8,7 +8,7 @@ import subprocess
 from dataclasses import dataclass
 
 from peekaboo_linux.models import Bounds, ScreenInfo
-from peekaboo_linux.platform import detect_session_type
+from peekaboo_linux.platform import detect_desktop, detect_session_type
 
 
 ANSI_ESCAPE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
@@ -169,12 +169,13 @@ class ScreenManager:
     @classmethod
     def auto(cls) -> "ScreenManager":
         backends: list[object] = []
-        if detect_session_type() == "x11":
+        session_type = detect_session_type()
+        desktop = detect_desktop()
+        if session_type == "x11":
             xrandr = XRandrScreenBackend.auto()
             if xrandr:
                 backends.append(xrandr)
-        cosmic = CosmicRandrScreenBackend.auto()
-        if cosmic:
+        if desktop == "cosmic" and (cosmic := CosmicRandrScreenBackend.auto()):
             backends.append(cosmic)
         gdk = GdkScreenBackend.auto()
         if gdk:

@@ -66,6 +66,8 @@ rtk python3 -m peekaboo_linux.cli scroll --dy -5 --json
 
 On COSMIC, input injection is only expected to work when `ydotoold` is running or direct `/dev/uinput` access is configured for the user. Known unsupported desktop limits should return `unsupported_capability`; unexpected execution failures should be reserved for real command failures.
 
+On GNOME, input is reported through the `gnome-remote-desktop` backend. Coordinate input can still return `unsupported_capability` when Mutter has no active remote-desktop or screencast permission session.
+
 ## Headless GNOME Harness
 
 For repeatable GNOME Wayland harness testing, the current working target is a privileged

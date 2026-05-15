@@ -34,7 +34,11 @@ def detect_atspi_binding() -> dict[str, object]:
 
 def _input_ready_check(selected_backend: str | None, ydotool: str | None, xdotool: str | None) -> dict[str, object]:
     if selected_backend == "gnome-remote-desktop":
-        return _check("input_ready", True, "gnome-remote-desktop selected")
+        return _check(
+            "input_ready",
+            True,
+            "gnome-remote-desktop selected; runtime input may require an active remote-desktop session",
+        )
     if selected_backend == "ydotool":
         readiness = YdotoolInputBackend(binary=ydotool).ready()
         return _check("input_ready", readiness.ok, readiness.message)

@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import os
 import shutil
 import subprocess
 from dataclasses import dataclass
@@ -8,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from peekaboo_linux.models import Bounds, CaptureResult
-from peekaboo_linux.platform import detect_session_type
+from peekaboo_linux.platform import detect_desktop, detect_session_type
 
 try:
     from mss import mss
@@ -214,10 +213,14 @@ class CaptureManager:
     @classmethod
     def auto(cls) -> "CaptureManager":
         backends: list[CaptureBackend] = []
-        if detect_session_type() == "x11":
+        session_type = detect_session_type()
+        desktop = detect_desktop()
+        if session_type == "x11":
             backends.append(X11CaptureBackend())
-        desktop = os.environ.get("XDG_CURRENT_DESKTOP", "").lower()
-        if "cosmic" in desktop and shutil.which("cosmic-screenshot"):
+        if desktop == "gnome" and session_type == "wayland":
+            backends.append(XdgPortalBackend())
+            return cls(backends)
+        if desktop == "cosmic" and shutil.which("cosmic-screenshot"):
             backends.append(CosmicScreenshotBackend(binary=shutil.which("cosmic-screenshot") or "cosmic-screenshot"))
         if shutil.which("grim"):
             backends.append(GrimBackend(binary=shutil.which("grim") or "grim"))

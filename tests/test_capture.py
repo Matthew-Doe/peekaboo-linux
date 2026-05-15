@@ -23,6 +23,16 @@ def test_capture_auto_order_uses_grim_when_not_cosmic(monkeypatch):
     assert [backend.name for backend in manager.backends] == ["grim", "xdg-desktop-portal"]
 
 
+def test_capture_auto_order_uses_portal_on_gnome_even_when_grim_exists(monkeypatch):
+    monkeypatch.setenv("XDG_SESSION_TYPE", "wayland")
+    monkeypatch.setenv("XDG_CURRENT_DESKTOP", "GNOME")
+    monkeypatch.setattr(shutil, "which", lambda name: f"/usr/bin/{name}" if name == "grim" else None)
+
+    manager = CaptureManager.auto()
+
+    assert [backend.name for backend in manager.backends] == ["xdg-desktop-portal"]
+
+
 def test_grim_screen_command_stdout():
     backend = GrimBackend(binary="/usr/bin/grim")
 

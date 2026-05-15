@@ -144,3 +144,14 @@ def test_screen_manager_auto_uses_gdk_on_wayland(monkeypatch):
     manager = ScreenManager.auto()
 
     assert [backend.__class__ for backend in manager.backends] == [GdkScreenBackend]
+
+
+def test_screen_manager_auto_uses_gdk_before_cosmic_randr_on_gnome(monkeypatch):
+    monkeypatch.setenv("XDG_SESSION_TYPE", "wayland")
+    monkeypatch.setenv("XDG_CURRENT_DESKTOP", "GNOME")
+    monkeypatch.setattr(shutil, "which", lambda name: f"/usr/bin/{name}" if name == "cosmic-randr" else None)
+    monkeypatch.setattr(screen.importlib.util, "find_spec", lambda name: object() if name == "gi" else None)
+
+    manager = ScreenManager.auto()
+
+    assert [backend.__class__ for backend in manager.backends] == [GdkScreenBackend]
