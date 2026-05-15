@@ -1,7 +1,8 @@
 import subprocess
 import shutil
 
-from peekaboo_linux.backends.screen import CosmicRandrScreenBackend, ScreenManager, XRandrScreenBackend, parse_cosmic_randr, parse_xrandr
+import peekaboo_linux.backends.screen as screen
+from peekaboo_linux.backends.screen import GdkScreenBackend, CosmicRandrScreenBackend, ScreenManager, XRandrScreenBackend, parse_cosmic_randr, parse_xrandr
 
 
 COSMIC_RANDR = """
@@ -60,6 +61,49 @@ def test_xrandr_backend_invokes_query(monkeypatch):
     assert screens[0].name == "HDMI-1"
 
 
+def test_gdk_backend_lists_monitors(monkeypatch):
+    class Geometry:
+        x = 0
+        y = 0
+        width = 1920
+        height = 1080
+
+    class Monitor:
+        def get_geometry(self):
+            return Geometry()
+
+        def get_connector(self):
+            return "Meta-0"
+
+        def get_model(self):
+            return "MetaVirtualMonitor"
+
+        def get_scale_factor(self):
+            return 1
+
+    class Monitors:
+        def get_n_items(self):
+            return 1
+
+        def get_item(self, index):
+            return Monitor()
+
+    class Display:
+        def get_monitors(self):
+            return Monitors()
+
+    monkeypatch.setattr(GdkScreenBackend, "_open_display", lambda self: Display())
+
+    screens = GdkScreenBackend().list_screens()
+
+    assert screens[0].to_dict() == {
+        "id": "Meta-0",
+        "name": "MetaVirtualMonitor",
+        "bounds": {"x": 0, "y": 0, "width": 1920, "height": 1080},
+        "scale": 1.0,
+    }
+
+
 def test_screen_manager_auto_prefers_xrandr_on_x11(monkeypatch):
     monkeypatch.setenv("XDG_SESSION_TYPE", "x11")
     monkeypatch.setattr(shutil, "which", lambda name: f"/usr/bin/{name}" if name == "xrandr" else None)
@@ -67,3 +111,13 @@ def test_screen_manager_auto_prefers_xrandr_on_x11(monkeypatch):
     manager = ScreenManager.auto()
 
     assert manager.backends[0].__class__ is XRandrScreenBackend
+
+
+def test_screen_manager_auto_uses_gdk_on_wayland(monkeypatch):
+    monkeypatch.setenv("XDG_SESSION_TYPE", "wayland")
+    monkeypatch.setattr(shutil, "which", lambda name: None)
+    monkeypatch.setattr(screen.importlib.util, "find_spec", lambda name: object() if name == "gi" else None)
+
+    manager = ScreenManager.auto()
+
+    assert [backend.__class__ for backend in manager.backends] == [GdkScreenBackend]

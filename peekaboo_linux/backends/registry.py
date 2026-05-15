@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import importlib.util
 import shutil
 from dataclasses import dataclass
 from typing import Any
@@ -42,7 +43,20 @@ class BackendSelection:
         }
 
 
+def _gdk_available() -> bool:
+    try:
+        import gi  # type: ignore
+
+        gi.require_version("Gdk", "4.0")
+        from gi.repository import Gdk  # noqa: F401
+    except Exception:
+        return False
+    return True
+
+
 def _available(binary: str) -> bool:
+    if binary == "gdk":
+        return _gdk_available()
     return shutil.which(binary) is not None
 
 
@@ -69,7 +83,7 @@ def select_backends(desktop: str, session_type: str, override: str | None = None
     elif override == "xdotool":
         capture = _status(["grim", "portal"], {"grim": "grim", "portal": "dbus"}, None)
         input_backend = _status(["xdotool"], {"xdotool": "xdotool"}, "xdotool")
-        screen = _status(["gdk"], {"gdk": "python3"}, None)
+        screen = _status(["gdk"], {"gdk": "gdk"}, None)
         window = BackendStatus(selected=None, fallback_order=["at-spi"], missing_dependencies=[])
     elif session_type == "x11":
         capture = _status(["x11"], {"x11": "python-xlib"}, override if override == "x11" else None)
@@ -79,17 +93,17 @@ def select_backends(desktop: str, session_type: str, override: str | None = None
     elif desktop == "cosmic":
         capture = _status(["cosmic-screenshot", "grim", "portal"], {"cosmic-screenshot": "cosmic-screenshot", "grim": "grim", "portal": "dbus"}, override if override in {"cosmic-screenshot", "grim", "portal"} else None)
         input_backend = _status(["ydotool"], {"ydotool": "ydotool"}, override if override == "ydotool" else None)
-        screen = _status(["cosmic-randr", "gdk"], {"cosmic-randr": "cosmic-randr", "gdk": "python3"}, override if override in {"cosmic-randr", "gdk"} else None)
+        screen = _status(["cosmic-randr", "gdk"], {"cosmic-randr": "cosmic-randr", "gdk": "gdk"}, override if override in {"cosmic-randr", "gdk"} else None)
         window = BackendStatus(selected=None, fallback_order=["at-spi"], missing_dependencies=[])
     elif desktop == "gnome":
         capture = _status(["portal"], {"portal": "dbus"}, override if override in {"portal", "grim"} else None)
         input_backend = _status(["portal"], {"portal": "dbus"}, override if override == "portal" else None)
-        screen = _status(["gdk"], {"gdk": "python3"}, override if override == "gdk" else None)
+        screen = _status(["gdk"], {"gdk": "gdk"}, override if override == "gdk" else None)
         window = BackendStatus(selected=None, fallback_order=["at-spi"], missing_dependencies=[])
     else:
         capture = _status(["grim", "portal"], {"grim": "grim", "portal": "dbus"}, override if override in {"grim", "portal", "x11"} else None)
         input_backend = _status(["ydotool"], {"ydotool": "ydotool"}, override if override == "ydotool" else None)
-        screen = _status(["gdk"], {"gdk": "python3"}, override if override == "gdk" else None)
+        screen = _status(["gdk"], {"gdk": "gdk"}, override if override == "gdk" else None)
         window = BackendStatus(selected=None, fallback_order=["at-spi"], missing_dependencies=[])
 
     backends = {

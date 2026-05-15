@@ -32,22 +32,19 @@ def detect_atspi_binding() -> dict[str, object]:
 
 
 def collect_permissions(backend_override: str | None = None) -> dict[str, object]:
-    grim = shutil.which("grim")
-    cosmic_screenshot = shutil.which("cosmic-screenshot")
-    cosmic_randr = shutil.which("cosmic-randr")
     ydotool = shutil.which("ydotool")
     atspi = detect_atspi_binding()
     dbus = importlib.util.find_spec("dbus")
+    desktop = detect_desktop()
+    session_type = detect_session_type()
+    selection = select_backends(desktop=desktop, session_type=session_type, override=backend_override)
     checks = [
         _check("python", sys.version_info >= (3, 12), sys.version.split()[0]),
         _check("at_spi", bool(atspi["ok"]), str(atspi["message"])),
-        _check("screenshot_backend", bool(cosmic_screenshot or grim or dbus), "cosmic-screenshot, grim, or portal support"),
-        _check("screen_backend", bool(cosmic_randr), "cosmic-randr available" if cosmic_randr else "cosmic-randr not found"),
+        _check("screenshot_backend", bool(selection.capabilities["screenshot"]["ok"]), "cosmic-screenshot, grim, x11, or implemented portal support"),
+        _check("screen_backend", bool(selection.capabilities["screen_list"]["ok"]), "cosmic-randr, xrandr, or GDK support"),
         _check("portal", dbus is not None, "dbus available" if dbus else "dbus not importable"),
         _check("ydotool", bool(ydotool), ydotool or "ydotool not found"),
         _check("input_ready", bool(ydotool), "ydotool command ready" if ydotool else "install ydotool and run ydotoold"),
     ]
-    desktop = detect_desktop()
-    session_type = detect_session_type()
-    selection = select_backends(desktop=desktop, session_type=session_type, override=backend_override)
     return {"checks": checks, **selection.to_dict()}

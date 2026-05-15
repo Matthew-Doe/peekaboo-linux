@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import importlib.util
+import os
 import re
 import shutil
 import subprocess
@@ -85,6 +87,57 @@ class XRandrScreenBackend:
 
 
 @dataclass(frozen=True)
+class GdkScreenBackend:
+    display_name: str | None = None
+
+    @classmethod
+    def auto(cls) -> "GdkScreenBackend | None":
+        return cls() if importlib.util.find_spec("gi") is not None else None
+
+    def _open_display(self):
+        import gi  # type: ignore
+
+        gi.require_version("Gdk", "4.0")
+        from gi.repository import Gdk  # type: ignore
+
+        names: list[str | None] = []
+        if self.display_name:
+            names.append(self.display_name)
+        env_display = os.environ.get("WAYLAND_DISPLAY") or os.environ.get("DISPLAY")
+        if env_display:
+            names.append(env_display)
+            runtime_dir = os.environ.get("XDG_RUNTIME_DIR")
+            if runtime_dir and not os.path.isabs(env_display) and env_display.startswith("wayland-"):
+                names.append(os.path.join(runtime_dir, env_display))
+        names.append(None)
+
+        for name in names:
+            display = Gdk.Display.open(name) if name is not None else Gdk.Display.get_default() or Gdk.Display.open(None)
+            if display:
+                return display
+        raise RuntimeError("GDK could not open a display")
+
+    def list_screens(self) -> list[ScreenInfo]:
+        display = self._open_display()
+        monitors = display.get_monitors()
+        screens: list[ScreenInfo] = []
+        for index in range(monitors.get_n_items()):
+            monitor = monitors.get_item(index)
+            geometry = monitor.get_geometry()
+            connector = monitor.get_connector() or f"monitor-{index + 1}"
+            model = monitor.get_model() or connector
+            screens.append(
+                ScreenInfo(
+                    id=connector,
+                    name=model,
+                    bounds=Bounds(geometry.x, geometry.y, geometry.width, geometry.height),
+                    scale=float(monitor.get_scale_factor()),
+                )
+            )
+        return screens
+
+
+@dataclass(frozen=True)
 class ScreenManager:
     backends: list[object]
 
@@ -98,6 +151,9 @@ class ScreenManager:
         cosmic = CosmicRandrScreenBackend.auto()
         if cosmic:
             backends.append(cosmic)
+        gdk = GdkScreenBackend.auto()
+        if gdk:
+            backends.append(gdk)
         return cls(backends)
 
     def list_screens(self) -> list[ScreenInfo]:

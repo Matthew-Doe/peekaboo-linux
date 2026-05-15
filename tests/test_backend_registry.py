@@ -1,16 +1,19 @@
 import shutil
 
+import peekaboo_linux.backends.registry as registry
 from peekaboo_linux.backends.registry import BackendSelection, capability_error, select_backends
 
 
 def test_select_backends_reports_gnome_wayland_public_api_stack(monkeypatch):
     monkeypatch.setattr(shutil, "which", lambda name: None)
+    monkeypatch.setattr(registry, "_gdk_available", lambda: True)
 
     selection = select_backends(desktop="gnome", session_type="wayland")
 
     assert selection.session_type == "wayland"
     assert selection.desktop == "gnome"
     assert selection.backends["capture"].fallback_order == ["portal"]
+    assert selection.backends["screen"].selected == "gdk"
     assert selection.backends["window"].selected is None
     assert selection.capabilities["window_control"]["ok"] is False
     assert selection.capabilities["window_control"]["error_code"] == "unsupported_capability"
