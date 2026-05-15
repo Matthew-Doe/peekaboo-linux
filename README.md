@@ -25,17 +25,51 @@ rtk npm test
 
 For GNOME Wayland desktop testing, the current working target is a privileged
 Ubuntu 24.04 container with GNOME Shell 46, Mutter 46, PipeWire, and
-`gnome-remote-desktop` installed.
+`gnome-remote-desktop` installed. The local image uses a rebuilt Ubuntu
+`gnome-remote-desktop` package with the VNC backend enabled; the stock Ubuntu
+24.04 package exposes RDP only through `grdctl`.
 
 Current local target:
 
 - Container: `peekaboo-gnome-wayland`
-- Image checkpoint: `peekaboo-gnome-wayland:gnome46-grd`
+- Image checkpoint: `peekaboo-gnome-wayland:gnome46-grd-vnc`
 - User: `peekaboo`
 - Password: `peekaboo`
 - GNOME Wayland compositor:
   `gnome-shell --wayland --headless --virtual-monitor 1920x1080`
-- Remote desktop: RDP on host port `3390` mapped to container port `3389`
+- VNC: host port `5902` mapped to container port `5900`
+- RDP: host port `3390` mapped to container port `3389`
+
+Start or recreate the target:
+
+```bash
+rtk docker run -d --name peekaboo-gnome-wayland --privileged --cgroupns=host -p 5902:5900 -p 3390:3389 -v /sys/fs/cgroup:/sys/fs/cgroup:rw peekaboo-gnome-wayland:gnome46-grd-vnc /sbin/init
+rtk docker exec -d peekaboo-gnome-wayland bash -lc 'runuser -u peekaboo -- env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus MUTTER_DEBUG_DUMMY_MODE_SPECS=1920x1080 G_MESSAGES_DEBUG=all gnome-shell --wayland --headless --virtual-monitor 1920x1080 > /tmp/gnome-shell-headless.log 2>&1'
+```
+
+Use it through `mcp-vnc`:
+
+```bash
+rtk env VNC_HOST=127.0.0.1 VNC_PORT=5902 VNC_PASSWORD=peekaboo mcp-vnc
+```
+
+MCP server configuration:
+
+```json
+{
+  "mcpServers": {
+    "vnc-controller": {
+      "type": "stdio",
+      "command": "mcp-vnc",
+      "env": {
+        "VNC_HOST": "127.0.0.1",
+        "VNC_PORT": "5902",
+        "VNC_PASSWORD": "peekaboo"
+      }
+    }
+  }
+}
+```
 
 Useful checks:
 
@@ -43,17 +77,16 @@ Useful checks:
 rtk docker ps --filter name=peekaboo-gnome-wayland
 rtk docker exec peekaboo-gnome-wayland pgrep -af 'gnome-shell|gnome-remote'
 rtk docker exec peekaboo-gnome-wayland netstat -ltnp
+rtk docker exec peekaboo-gnome-wayland bash -lc 'exec 3<>/dev/tcp/127.0.0.1/5900; dd bs=12 count=1 <&3 2>/dev/null'
 rtk docker exec peekaboo-gnome-wayland runuser -u peekaboo -- env XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus systemctl --user status gnome-remote-desktop-headless.service --no-pager
+rtk bash -lc 'printf '\''{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}\n'\'' | env VNC_HOST=127.0.0.1 VNC_PORT=5902 VNC_PASSWORD=peekaboo mcp-vnc'
 ```
 
 Notes:
 
 - `@hrrrsn/mcp-vnc` is installed globally as `mcp-vnc`.
-- Ubuntu 24.04's `grdctl` build exposes RDP commands but no VNC commands, even
-  though the daemon and schemas contain VNC-related options.
-- In this setup, `gnome-remote-desktop` starts RDP once the headless GNOME Shell
-  Wayland compositor is running. It does not open a VNC listener on `5900`, so
-  `mcp-vnc` cannot drive this GNOME Wayland target directly.
-- To use `mcp-vnc` with GNOME Wayland, use a GNOME Remote Desktop build with VNC
-  backend control exposed, or add an RDP-capable MCP/controller path for GNOME
-  Wayland smoke testing.
+- VNC is configured for password authentication on `5900` in the container.
+- `grdctl --headless status --show-credentials` may log a TPM initialization
+  warning in this container and fall back to GKeyFile credential storage.
+- The user headless service should report `VNC server started`; RDP may also be
+  active through the system daemon on port `3389`.
