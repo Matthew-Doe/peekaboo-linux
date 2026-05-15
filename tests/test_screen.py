@@ -17,11 +17,34 @@ HDMI-A-1 "Dell U2720Q"
 """
 
 
+COSMIC_RANDR_STYLED = """
+\x1b[1mDP-2\x1b[0m \x1b[1;32m(enabled)\x1b[0m\x1b[1;33m
+  Make: \x1b[0mAcer Technologies\x1b[1;33m
+  Model: \x1b[0mXZ322QU V3\x1b[1;33m
+  Position: \x1b[0m0,0\x1b[1;33m
+  Scale: \x1b[0m100%\x1b[1;33m
+
+  Modes:\x1b[0m
+    \x1b[35m2560x1440\x1b[0m @ \x1b[36m165.002 Hz\x1b[0m
+    \x1b[35m2560x1440\x1b[0m @ \x1b[36m 59.951 Hz\x1b[0m\x1b[1;35m (current)\x1b[0m\x1b[1;32m (preferred)\x1b[0m
+"""
+
+
 def test_parse_cosmic_randr_outputs():
     screens = parse_cosmic_randr(COSMIC_RANDR)
 
     assert [screen.name for screen in screens] == ["Built-in Display", "Dell U2720Q"]
     assert screens[1].bounds.to_dict() == {"x": 2880, "y": 0, "width": 3840, "height": 2160}
+
+
+def test_parse_cosmic_randr_styled_current_output():
+    screens = parse_cosmic_randr(COSMIC_RANDR_STYLED)
+
+    assert len(screens) == 1
+    assert screens[0].id == "DP-2"
+    assert screens[0].name == "XZ322QU V3"
+    assert screens[0].bounds.to_dict() == {"x": 0, "y": 0, "width": 2560, "height": 1440}
+    assert screens[0].scale == 1.0
 
 
 def test_cosmic_randr_backend_invokes_list(monkeypatch):

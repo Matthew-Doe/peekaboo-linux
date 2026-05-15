@@ -11,19 +11,23 @@ from peekaboo_linux.models import Bounds, ScreenInfo
 from peekaboo_linux.platform import detect_session_type
 
 
+ANSI_ESCAPE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
+
+
 def parse_cosmic_randr(output: str) -> list[ScreenInfo]:
     screens: list[ScreenInfo] = []
     current_id: str | None = None
     current_name: str | None = None
     position: tuple[int, int] | None = None
     size: tuple[int, int] | None = None
+    scale = 1.0
 
     def flush() -> None:
         if current_id and current_name and position and size:
-            screens.append(ScreenInfo(current_id, current_name, Bounds(position[0], position[1], size[0], size[1])))
+            screens.append(ScreenInfo(current_id, current_name, Bounds(position[0], position[1], size[0], size[1]), scale=scale))
 
     for raw_line in output.splitlines():
-        line = raw_line.strip()
+        line = ANSI_ESCAPE.sub("", raw_line).strip()
         header = re.match(r'^([A-Za-z0-9-]+)\s+"([^"]+)"', line)
         if header:
             flush()
@@ -31,11 +35,32 @@ def parse_cosmic_randr(output: str) -> list[ScreenInfo]:
             current_name = header.group(2)
             position = None
             size = None
+            scale = 1.0
             continue
-        if line.startswith("position:"):
+        modern_header = re.match(r"^([A-Za-z0-9-]+)\s+\((enabled|disabled)\)", line)
+        if modern_header:
+            flush()
+            current_id = modern_header.group(1)
+            current_name = current_id
+            position = None
+            size = None
+            scale = 1.0
+            continue
+        lower_line = line.lower()
+        if lower_line.startswith("model:"):
+            current_name = line.split(":", 1)[1].strip() or current_name
+        elif lower_line.startswith("position:"):
             x_str, y_str = line.split(":", 1)[1].strip().split(",", 1)
             position = (int(x_str), int(y_str))
-        elif line.startswith("mode:"):
+        elif lower_line.startswith("scale:"):
+            match = re.search(r"(\d+(?:\.\d+)?)%", line)
+            if match:
+                scale = float(match.group(1)) / 100
+        elif lower_line.startswith("mode:"):
+            match = re.search(r"(\d+)x(\d+)", line)
+            if match:
+                size = (int(match.group(1)), int(match.group(2)))
+        elif "(current)" in line:
             match = re.search(r"(\d+)x(\d+)", line)
             if match:
                 size = (int(match.group(1)), int(match.group(2)))
