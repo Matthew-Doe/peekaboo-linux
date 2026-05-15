@@ -70,7 +70,8 @@ def _snapshot_elements_by_role(role: str):
 
 
 def _input_backend_or_none(as_json: bool):
-    backend = YdotoolInputBackend.auto()
+    from peekaboo_linux.backends.input import InputManager
+    backend = InputManager.auto()
     if not backend.ready().ok:
         _print(capability_error("input", detect_desktop(), detect_session_type(), None), as_json)
         return None
@@ -356,21 +357,21 @@ def main(argv: list[str] | None = None) -> int:
                     return 2
                 x, y = element.bounds.center()
                 backend.click(x, y)
-            subprocess.run(backend.type_command(args.text), check=True)
+            backend.type(args.text)
             _print(ok({"typed": args.text, **({"on": args.on} if args.on else {})}), as_json)
             return 0
         if args.command == "hotkey":
             backend = _input_backend_or_none(as_json)
             if backend is None:
                 return 2
-            subprocess.run(backend.hotkey_command(args.keys), check=True)
+            backend.hotkey(args.keys)
             _print(ok({"keys": args.keys}), as_json)
             return 0
         if args.command == "press":
             backend = _input_backend_or_none(as_json)
             if backend is None:
                 return 2
-            subprocess.run(backend.press_command(args.keys), check=True)
+            backend.press(args.keys)
             _print(ok({"keys": args.keys}), as_json)
             return 0
         if args.command == "move":
@@ -393,7 +394,7 @@ def main(argv: list[str] | None = None) -> int:
             backend = _input_backend_or_none(as_json)
             if backend is None:
                 return 2
-            subprocess.run(backend.swipe_command(args.dx, args.dy), check=True)
+            backend.swipe(args.dx, args.dy)
             _print(ok({"dx": args.dx, "dy": args.dy}), as_json)
             return 0
         if args.command == "scroll":
@@ -411,7 +412,7 @@ def main(argv: list[str] | None = None) -> int:
                     return 2
                 x, y = element.bounds.center()
                 backend.move(x, y)
-            subprocess.run(backend.scroll_command(args.dx, args.dy), check=True)
+            backend.scroll(args.dx, args.dy)
             _print(ok({"dx": args.dx, "dy": args.dy, **({"on": args.on} if args.on else {})}), as_json)
             return 0
         if args.command == "set-value":
@@ -428,7 +429,7 @@ def main(argv: list[str] | None = None) -> int:
                 return 2
             x, y = element.bounds.center()
             backend.click(x, y)
-            subprocess.run(backend.type_command(args.value), check=True)
+            backend.type(args.value)
             _print(ok({"set": args.value, "on": args.on}), as_json)
             return 0
         if args.command == "perform-action":
@@ -485,9 +486,6 @@ def main(argv: list[str] | None = None) -> int:
             if args.window_command == "list":
                 _print(ok({"windows": [window.to_dict() for window in list_windows()]}), as_json)
                 return 0
-            if detect_session_type() != "x11":
-                _print(capability_error("window_control", detect_desktop(), detect_session_type(), None), as_json)
-                return 2
             if args.window_command == "focus":
                 focus_window(args.window_id)
                 _print(ok({"focused": args.window_id}), as_json)
@@ -496,6 +494,9 @@ def main(argv: list[str] | None = None) -> int:
                 close_window(args.window_id)
                 _print(ok({"closed": args.window_id}), as_json)
                 return 0
+            if detect_session_type() != "x11":
+                _print(capability_error("window_control", detect_desktop(), detect_session_type(), None), as_json)
+                return 2
             if args.window_command == "move":
                 move_window(args.window_id, args.x, args.y)
                 _print(ok({"moved": args.window_id, "x": args.x, "y": args.y}), as_json)

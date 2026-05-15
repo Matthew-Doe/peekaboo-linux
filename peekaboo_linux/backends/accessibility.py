@@ -185,3 +185,79 @@ def snapshot_accessibility_tree() -> Snapshot:
     with suppress_native_stderr():
         desktop = get_accessibility_desktop()
         return snapshot_from_accessible(desktop)
+
+
+def _parse_index_path(element_id: str) -> list[int]:
+    parts = element_id.split("-")
+    indices = []
+    for part in reversed(parts):
+        if part.isdigit():
+            indices.append(int(part))
+        else:
+            break
+    return list(reversed(indices))
+
+
+def _accessible_by_index_path(desktop, index_path: list[int]):
+    current = desktop
+    for index in index_path:
+        current = _child_at(current, index - 1)
+        if current is None:
+            return None
+    return current
+
+
+def focus_atspi_element(element_id: str) -> bool:
+    with suppress_native_stderr():
+        desktop = get_accessibility_desktop()
+        index_path = _parse_index_path(element_id)
+        if not index_path:
+            return False
+        accessible = _accessible_by_index_path(desktop, index_path)
+        if not accessible:
+            return False
+        if hasattr(accessible, "get_component"):
+            try:
+                comp = accessible.get_component()
+                if comp:
+                    return bool(comp.grab_focus())
+            except Exception:
+                pass
+        if hasattr(accessible, "queryComponent"):
+            try:
+                comp = accessible.queryComponent()
+                if comp:
+                    return bool(comp.grabFocus())
+            except Exception:
+                pass
+        return False
+
+
+def close_atspi_element(element_id: str) -> bool:
+    with suppress_native_stderr():
+        desktop = get_accessibility_desktop()
+        index_path = _parse_index_path(element_id)
+        if not index_path:
+            return False
+        accessible = _accessible_by_index_path(desktop, index_path)
+        if not accessible:
+            return False
+        
+        def _try_action(acc, action_name: str) -> bool:
+            try:
+                action = acc.get_action() if hasattr(acc, "get_action") else getattr(acc, "queryAction", lambda: None)()
+                if action:
+                    for i in range(action.get_n_actions() if hasattr(action, "get_n_actions") else getattr(action, "nActions", 0)):
+                        name = action.get_action_name(i) if hasattr(action, "get_action_name") else action.getActionName(i)
+                        if name.lower() == action_name.lower():
+                            if hasattr(action, "do_action"):
+                                return bool(action.do_action(i))
+                            return bool(action.doAction(i))
+            except Exception:
+                pass
+            return False
+            
+        if _try_action(accessible, "close"):
+            return True
+            
+        return False

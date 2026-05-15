@@ -82,7 +82,105 @@ class XdgPortalBackend(CaptureBackend):
     binary: str | None = None
 
     def command_for(self, path: str, area: Bounds | None = None) -> list[str]:
-        raise CaptureError("xdg-desktop-portal capture is not implemented in this MVP")
+        raise CaptureError("xdg-desktop-portal command_for is not supported; use capture()")
+
+    def capture(self, path: str, area: Bounds | None = None, mode: str = "screen", window_id: str | None = None) -> CaptureResult:
+        try:
+            import gi  # type: ignore
+            gi.require_version('GLib', '2.0')
+            gi.require_version('Gio', '2.0')
+            from gi.repository import GLib, Gio  # type: ignore
+        except Exception as exc:
+            raise CaptureError(f"gi.repository is required for xdg-desktop-portal: {exc}") from exc
+
+        bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+        if not bus:
+            raise CaptureError("Could not connect to session bus")
+
+        import uuid
+        token = "peekaboo_" + uuid.uuid4().hex
+        sender = bus.get_unique_name()[1:].replace('.', '_')
+        request_path = f"/org/freedesktop/portal/desktop/request/{sender}/{token}"
+
+        loop = GLib.MainLoop()
+        result_uri = None
+        error_msg = None
+
+        def on_signal(connection, sender_name, object_path, interface_name, signal_name, parameters, user_data):
+            nonlocal result_uri, error_msg
+            if object_path == request_path and interface_name == 'org.freedesktop.portal.Request' and signal_name == 'Response':
+                try:
+                    response, results = parameters.unpack()
+                    if response == 0:
+                        result_uri = results.get('uri')
+                    elif response == 1:
+                        error_msg = "User cancelled the screenshot"
+                    else:
+                        error_msg = f"Portal returned error code {response}"
+                except Exception as e:
+                    error_msg = f"Failed to parse portal response: {e}"
+                finally:
+                    loop.quit()
+
+        sub_id = bus.signal_subscribe(
+            "org.freedesktop.portal.Desktop",
+            "org.freedesktop.portal.Request",
+            "Response",
+            request_path,
+            None,
+            Gio.DBusSignalFlags.NONE,
+            on_signal,
+            None
+        )
+
+        options_dict = {
+            'handle_token': GLib.Variant('s', token),
+            'interactive': GLib.Variant('b', False)
+        }
+
+        try:
+            bus.call_sync(
+                "org.freedesktop.portal.Desktop",
+                "/org/freedesktop/portal/desktop",
+                "org.freedesktop.portal.Screenshot",
+                "Screenshot",
+                GLib.Variant('(sa{sv})', ("", options_dict)),
+                None,
+                Gio.DBusCallFlags.NONE,
+                -1,
+                None
+            )
+        except Exception as e:
+            bus.signal_unsubscribe(sub_id)
+            raise CaptureError(f"Portal call failed: {e}") from e
+
+        def on_timeout():
+            nonlocal error_msg
+            error_msg = "Portal request timed out"
+            loop.quit()
+            return False
+
+        timeout_id = GLib.timeout_add_seconds(15, on_timeout)
+        loop.run()
+        
+        bus.signal_unsubscribe(sub_id)
+        if timeout_id > 0:
+            GLib.source_remove(timeout_id)
+
+        if error_msg:
+            raise CaptureError(error_msg)
+        if not result_uri:
+            raise CaptureError("Portal did not return a URI")
+
+        from urllib.parse import unquote
+        if result_uri.startswith("file://"):
+            actual_path = unquote(result_uri[7:])
+            import shutil
+            shutil.copy2(actual_path, path)
+        else:
+            raise CaptureError(f"Unsupported URI format: {result_uri}")
+
+        return CaptureResult(path=path, backend=self.name, mode=mode)
 
 
 @dataclass(frozen=True)

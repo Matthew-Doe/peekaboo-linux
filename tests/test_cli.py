@@ -404,16 +404,24 @@ def test_window_focus_invokes_backend(monkeypatch, capsys):
     assert read_json(capsys)["data"] == {"focused": "0x1"}
 
 
-def test_window_focus_wayland_returns_unsupported(monkeypatch, capsys):
+def test_window_focus_wayland_uses_atspi(monkeypatch, capsys):
     monkeypatch.setattr(cli, "detect_session_type", lambda: "wayland")
     monkeypatch.setattr(cli, "detect_desktop", lambda: "gnome")
+    
+    from peekaboo_linux.backends import windows
+    called = False
+    def mock_focus(id):
+        nonlocal called
+        called = True
+        return True
+    monkeypatch.setattr(windows, "focus_atspi_element", mock_focus)
 
     exit_code = cli.main(["window", "focus", "0x1", "--json"])
 
     payload = read_json(capsys)
-    assert exit_code == 2
-    assert payload["error"]["code"] == "unsupported_capability"
-    assert payload["error"]["details"]["feature"] == "window_control"
+    assert exit_code == 0
+    assert payload["data"]["focused"] == "0x1"
+    assert called
 
 
 def test_window_move_wayland_returns_unsupported(monkeypatch, capsys):

@@ -4,7 +4,7 @@ import configparser
 import subprocess
 from pathlib import Path
 
-from peekaboo_linux.backends.accessibility import snapshot_accessibility_tree
+from peekaboo_linux.backends.accessibility import close_atspi_element, focus_atspi_element, snapshot_accessibility_tree
 from peekaboo_linux.models import AppInfo, UIElement, WindowInfo
 from peekaboo_linux.platform import detect_session_type
 
@@ -55,7 +55,7 @@ def _list_atspi_windows() -> list[WindowInfo]:
     for app in snapshot.elements:
         app_name = app.label or app.id
         for element in _flatten(app.children):
-            if "window" not in element.role.lower():
+            if "window" not in element.role.lower() and "frame" not in element.role.lower():
                 continue
             windows.append(
                 WindowInfo(
@@ -99,11 +99,27 @@ def quit_app(app_id: str) -> None:
 
 
 def focus_window(window_id: str) -> None:
-    subprocess.run(["wmctrl", "-ia", window_id], check=True)
+    if detect_session_type() != "x11":
+        if not focus_atspi_element(window_id):
+            raise RuntimeError(f"Could not focus AT-SPI window {window_id}")
+        return
+    try:
+        subprocess.run(["wmctrl", "-ia", window_id], check=True)
+    except Exception:
+        if not focus_atspi_element(window_id):
+            raise
 
 
 def close_window(window_id: str) -> None:
-    subprocess.run(["wmctrl", "-ic", window_id], check=True)
+    if detect_session_type() != "x11":
+        if not close_atspi_element(window_id):
+            raise RuntimeError(f"Could not close AT-SPI window {window_id}")
+        return
+    try:
+        subprocess.run(["wmctrl", "-ic", window_id], check=True)
+    except Exception:
+        if not close_atspi_element(window_id):
+            raise
 
 
 def move_window(window_id: str, x: int, y: int) -> None:
