@@ -74,6 +74,34 @@ def test_click_invokes_absolute_coordinates(monkeypatch, capsys):
     assert payload["data"] == {"clicked": {"x": 552, "y": 1410}}
 
 
+def test_click_on_uses_latest_snapshot(monkeypatch, tmp_path, capsys):
+    calls = []
+    snapshot = Snapshot(
+        id="snapshot-1",
+        created_at=100.0,
+        elements=[UIElement(id="button-1", role="push button", label="Settings", bounds=Bounds(10, 20, 30, 40))],
+    )
+    store = SnapshotStore(tmp_path)
+    store.save(snapshot)
+
+    def fake_run(command, check):
+        calls.append(command)
+        return subprocess.CompletedProcess(command, 0)
+
+    monkeypatch.setattr(cli, "SnapshotStore", lambda: store)
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    monkeypatch.setattr("shutil.which", lambda name: "/usr/bin/ydotool")
+
+    exit_code = cli.main(["click", "--on", "Settings", "--json"])
+
+    assert exit_code == 0
+    assert calls == [
+        ["/usr/bin/ydotool", "mousemove", "--absolute", "25", "40"],
+        ["/usr/bin/ydotool", "click", "1"],
+    ]
+    assert read_json(capsys)["data"] == {"clicked": "Settings"}
+
+
 def test_type_on_resolves_latest_snapshot_element(monkeypatch, tmp_path, capsys):
     calls = []
     snapshot = Snapshot(
@@ -163,6 +191,27 @@ def test_image_area_passes_bounds_to_capture_manager(monkeypatch, capsys):
     assert exit_code == 0
     assert calls[0]["area"].to_dict() == {"x": 1, "y": 2, "width": 30, "height": 40}
     assert read_json(capsys)["data"]["mode"] == "area"
+
+
+def test_unimplemented_portal_capture_returns_unsupported(monkeypatch, capsys):
+    class UnsupportedCaptureManager:
+        @classmethod
+        def auto(cls):
+            return cls()
+
+        def capture(self, path, area=None, mode="screen", window_id=None):
+            raise cli.CaptureError("xdg-desktop-portal capture is not implemented in this MVP")
+
+    monkeypatch.setattr(cli, "CaptureManager", UnsupportedCaptureManager)
+    monkeypatch.setattr(cli, "detect_session_type", lambda: "wayland")
+    monkeypatch.setattr(cli, "detect_desktop", lambda: "gnome")
+
+    exit_code = cli.main(["image", "--mode", "screen", "--path", "/tmp/screen.png", "--json"])
+
+    payload = read_json(capsys)
+    assert exit_code == 2
+    assert payload["error"]["code"] == "unsupported_capability"
+    assert payload["error"]["details"]["feature"] == "screenshot"
 
 
 def test_list_screens_outputs_envelope(monkeypatch, capsys):
@@ -264,6 +313,19 @@ def test_move_invokes_input_backend(monkeypatch, capsys):
     assert read_json(capsys)["data"] == {"moved": {"x": 10, "y": 20}}
 
 
+def test_input_command_missing_backend_returns_unsupported(monkeypatch, capsys):
+    monkeypatch.setattr(cli, "detect_session_type", lambda: "wayland")
+    monkeypatch.setattr(cli, "detect_desktop", lambda: "gnome")
+    monkeypatch.setattr("shutil.which", lambda name: None)
+
+    exit_code = cli.main(["move", "--x", "10", "--y", "20", "--json"])
+
+    payload = read_json(capsys)
+    assert exit_code == 2
+    assert payload["error"]["code"] == "unsupported_capability"
+    assert payload["error"]["details"]["feature"] == "input"
+
+
 def test_drag_invokes_input_backend(monkeypatch, capsys):
     calls = []
 
@@ -333,12 +395,25 @@ def test_app_launch_invokes_backend(monkeypatch, capsys):
 def test_window_focus_invokes_backend(monkeypatch, capsys):
     calls = []
     monkeypatch.setattr(cli, "focus_window", lambda window_id: calls.append(window_id))
+    monkeypatch.setattr(cli, "detect_session_type", lambda: "x11")
 
     exit_code = cli.main(["window", "focus", "0x1", "--json"])
 
     assert exit_code == 0
     assert calls == ["0x1"]
     assert read_json(capsys)["data"] == {"focused": "0x1"}
+
+
+def test_window_focus_wayland_returns_unsupported(monkeypatch, capsys):
+    monkeypatch.setattr(cli, "detect_session_type", lambda: "wayland")
+    monkeypatch.setattr(cli, "detect_desktop", lambda: "gnome")
+
+    exit_code = cli.main(["window", "focus", "0x1", "--json"])
+
+    payload = read_json(capsys)
+    assert exit_code == 2
+    assert payload["error"]["code"] == "unsupported_capability"
+    assert payload["error"]["details"]["feature"] == "window_control"
 
 
 def test_window_move_wayland_returns_unsupported(monkeypatch, capsys):
@@ -351,6 +426,18 @@ def test_window_move_wayland_returns_unsupported(monkeypatch, capsys):
     assert exit_code == 2
     assert payload["error"]["code"] == "unsupported_capability"
     assert payload["error"]["details"]["feature"] == "window_control"
+
+
+def test_app_switch_wayland_returns_unsupported(monkeypatch, capsys):
+    monkeypatch.setattr(cli, "detect_session_type", lambda: "wayland")
+    monkeypatch.setattr(cli, "detect_desktop", lambda: "gnome")
+
+    exit_code = cli.main(["app", "switch", "org.example.App", "--json"])
+
+    payload = read_json(capsys)
+    assert exit_code == 2
+    assert payload["error"]["code"] == "unsupported_capability"
+    assert payload["error"]["details"]["feature"] == "app_control"
 
 
 def test_space_list_outputs_workspaces(monkeypatch, capsys):

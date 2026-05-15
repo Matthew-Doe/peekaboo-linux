@@ -1,15 +1,79 @@
 from __future__ import annotations
 
+import configparser
 import subprocess
+from pathlib import Path
 
-from peekaboo_linux.models import AppInfo, WindowInfo
+from peekaboo_linux.backends.accessibility import snapshot_accessibility_tree
+from peekaboo_linux.models import AppInfo, UIElement, WindowInfo
+from peekaboo_linux.platform import detect_session_type
+
+
+DESKTOP_ENTRY_DIRS = [
+    Path("/usr/local/share/applications"),
+    Path("/usr/share/applications"),
+]
 
 
 def list_apps() -> list[AppInfo]:
-    return []
+    apps: list[AppInfo] = []
+    seen: set[str] = set()
+    for directory in DESKTOP_ENTRY_DIRS:
+        if not directory.exists():
+            continue
+        for path in sorted(directory.glob("*.desktop")):
+            if path.name in seen:
+                continue
+            parser = configparser.ConfigParser(interpolation=None, strict=False)
+            parser.optionxform = str
+            try:
+                parser.read(path, encoding="utf-8")
+            except configparser.Error:
+                continue
+            if not parser.has_section("Desktop Entry"):
+                continue
+            entry = parser["Desktop Entry"]
+            if entry.get("Type", "Application") != "Application":
+                continue
+            if entry.getboolean("Hidden", fallback=False):
+                continue
+            name = entry.get("Name", path.stem)
+            apps.append(AppInfo(id=path.name, name=name))
+            seen.add(path.name)
+    return sorted(apps, key=lambda app: app.name.lower())
+
+
+def _flatten(elements: list[UIElement]):
+    for element in elements:
+        yield element
+        yield from _flatten(element.children)
+
+
+def _list_atspi_windows() -> list[WindowInfo]:
+    snapshot = snapshot_accessibility_tree()
+    windows: list[WindowInfo] = []
+    for app in snapshot.elements:
+        app_name = app.label or app.id
+        for element in _flatten(app.children):
+            if "window" not in element.role.lower():
+                continue
+            windows.append(
+                WindowInfo(
+                    id=element.id,
+                    title=element.label or app_name,
+                    app=app_name,
+                    bounds=element.bounds,
+                )
+            )
+    return windows
 
 
 def list_windows() -> list[WindowInfo]:
+    if detect_session_type() != "x11":
+        try:
+            return _list_atspi_windows()
+        except Exception:
+            return []
     try:
         completed = subprocess.run(["wmctrl", "-l"], check=True, capture_output=True, text=True)
     except Exception:

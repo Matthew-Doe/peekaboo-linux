@@ -90,6 +90,8 @@ Run Peekaboo against the GNOME Wayland session:
 rtk docker exec peekaboo-gnome-wayland bash -lc 'cd /tmp/peekaboo-linux-test && runuser -u peekaboo -- env HOME=/home/peekaboo PYTHONPATH=/tmp/peekaboo-linux-test XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus WAYLAND_DISPLAY=wayland-0 XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=GNOME python3 -m peekaboo_linux.cli permissions status --json'
 rtk docker exec peekaboo-gnome-wayland bash -lc 'cd /tmp/peekaboo-linux-test && runuser -u peekaboo -- env HOME=/home/peekaboo PYTHONPATH=/tmp/peekaboo-linux-test XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus WAYLAND_DISPLAY=wayland-0 XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=GNOME python3 -m peekaboo_linux.cli list screens --json'
 rtk docker exec peekaboo-gnome-wayland bash -lc 'cd /tmp/peekaboo-linux-test && runuser -u peekaboo -- env HOME=/home/peekaboo PYTHONPATH=/tmp/peekaboo-linux-test XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus WAYLAND_DISPLAY=wayland-0 XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=GNOME python3 -m peekaboo_linux.cli see --json'
+rtk docker exec peekaboo-gnome-wayland bash -lc 'cd /tmp/peekaboo-linux-test && runuser -u peekaboo -- env HOME=/home/peekaboo PYTHONPATH=/tmp/peekaboo-linux-test XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus WAYLAND_DISPLAY=wayland-0 XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=GNOME python3 -m peekaboo_linux.cli window list --json'
+rtk docker exec peekaboo-gnome-wayland bash -lc 'cd /tmp/peekaboo-linux-test && runuser -u peekaboo -- env HOME=/home/peekaboo PYTHONPATH=/tmp/peekaboo-linux-test XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus WAYLAND_DISPLAY=wayland-0 XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=GNOME python3 -m peekaboo_linux.cli app list --json'
 rtk docker exec peekaboo-gnome-wayland bash -lc 'cd /tmp/peekaboo-linux-test && runuser -u peekaboo -- env HOME=/home/peekaboo PYTHONPATH=/tmp/peekaboo-linux-test XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus WAYLAND_DISPLAY=wayland-0 XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=GNOME python3 -m peekaboo_linux.cli menu list --json'
 rtk docker exec peekaboo-gnome-wayland bash -lc 'cd /tmp/peekaboo-linux-test && runuser -u peekaboo -- env HOME=/home/peekaboo PYTHONPATH=/tmp/peekaboo-linux-test XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus WAYLAND_DISPLAY=wayland-0 XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=GNOME python3 -m peekaboo_linux.cli dialog list --json'
 ```
@@ -101,12 +103,18 @@ Current GNOME Wayland smoke result:
 - `list screens --json`: returns `Meta-0` / `MetaVirtualMonitor` at
   `1920x1080`.
 - `see --json`: captures the GNOME Shell AT-SPI tree and writes a snapshot.
+- `window list --json`: returns the visible GNOME Shell AT-SPI window.
+- `app list --json`: returns desktop-file applications from
+  `/usr/share/applications`.
 - `menu list --json` and `dialog list --json`: return AT-SPI-derived results
   after a snapshot.
-- `image --mode screen --json`: returns a structured `command_failed` error
-  because `xdg-desktop-portal` capture is not implemented in this MVP.
-- `window move`, `window resize`, and `space list`: return
-  `unsupported_capability` on GNOME Wayland.
+- `image --mode screen --json`: returns `unsupported_capability` because
+  `xdg-desktop-portal` capture is not implemented in this MVP.
+- `click`, `move`, `press`, `hotkey`, `type`, `drag`, `scroll`, and `swipe`
+  return `unsupported_capability` unless a GNOME-safe input backend is added.
+- `window focus`, `window close`, `window move`, `window resize`, `app switch`,
+  `app quit`, and `space list`: return `unsupported_capability` on GNOME
+  Wayland.
 
 Notes:
 

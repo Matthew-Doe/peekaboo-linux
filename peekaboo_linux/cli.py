@@ -7,7 +7,7 @@ import sys
 import tempfile
 
 from peekaboo_linux.backends.accessibility import snapshot_accessibility_tree
-from peekaboo_linux.backends.capture import CaptureManager
+from peekaboo_linux.backends.capture import CaptureError, CaptureManager
 from peekaboo_linux.backends.input import YdotoolInputBackend
 from peekaboo_linux.backends.registry import capability_error
 from peekaboo_linux.backends.screen import ScreenManager
@@ -67,6 +67,14 @@ def _snapshot_elements_by_role(role: str):
     if not snapshot:
         return []
     return [element for element in _flatten_elements(snapshot.elements) if role in element.role.lower()]
+
+
+def _input_backend_or_none(as_json: bool):
+    backend = YdotoolInputBackend.auto()
+    if not backend.ready().ok:
+        _print(capability_error("input", detect_desktop(), detect_session_type(), None), as_json)
+        return None
+    return backend
 
 
 TOOL_NAMES = [
@@ -284,7 +292,13 @@ def main(argv: list[str] | None = None) -> int:
             if args.path == "-" and as_json:
                 capture_path = tempfile.NamedTemporaryFile(prefix="peekaboo-linux-", suffix=".png", delete=False).name
             area = _parse_bounds(args.area) if args.area else None
-            result = CaptureManager.auto().capture(capture_path, area=area, mode=args.mode, window_id=args.window_id)
+            try:
+                result = CaptureManager.auto().capture(capture_path, area=area, mode=args.mode, window_id=args.window_id)
+            except CaptureError as exc:
+                if "not implemented" in str(exc):
+                    _print(capability_error("screenshot", detect_desktop(), detect_session_type(), None), as_json)
+                    return 2
+                raise
             if args.path == "-" and not as_json:
                 return 0
             data = result.to_dict()
@@ -299,29 +313,38 @@ def main(argv: list[str] | None = None) -> int:
             _print(ok(snapshot.to_dict()), as_json)
             return 0
         if args.command == "click":
+            if args.x is None and args.y is None and not args.on:
+                _print(error("invalid_arguments", "Click requires --on or both --x and --y"), as_json)
+                return 2
             if args.x is not None or args.y is not None:
                 if args.x is None or args.y is None:
                     _print(error("invalid_arguments", "Both --x and --y are required for coordinate clicks"), as_json)
                     return 2
-                backend = YdotoolInputBackend.auto()
+                backend = _input_backend_or_none(as_json)
+                if backend is None:
+                    return 2
                 backend.click(args.x, args.y)
                 _print(ok({"clicked": {"x": args.x, "y": args.y}}), as_json)
                 return 0
-            if not args.on:
-                _print(error("invalid_arguments", "Click requires --on or both --x and --y"), as_json)
+            snapshot = SnapshotStore().load(args.snapshot_id) if args.snapshot_id else SnapshotStore().latest()
+            if not snapshot:
+                _print(error("snapshot_not_found", "No snapshot is available"), as_json)
                 return 2
-            if args.snapshot_id and args.on:
-                element = resolve_element(SnapshotStore().load(args.snapshot_id), args.on)
-                if not element:
-                    _print(error("element_not_found", f"No unique element matched {args.on!r}"), as_json)
-                    return 2
-                x, y = element.bounds.center()
-                backend = YdotoolInputBackend.auto()
-                backend.click(x, y)
+            element = resolve_element(snapshot, args.on)
+            if not element:
+                _print(error("element_not_found", f"No unique element matched {args.on!r}"), as_json)
+                return 2
+            x, y = element.bounds.center()
+            backend = _input_backend_or_none(as_json)
+            if backend is None:
+                return 2
+            backend.click(x, y)
             _print(ok({"clicked": args.on}), as_json)
             return 0
         if args.command == "type":
-            backend = YdotoolInputBackend.auto()
+            backend = _input_backend_or_none(as_json)
+            if backend is None:
+                return 2
             if args.on:
                 snapshot = SnapshotStore().load(args.snapshot_id) if args.snapshot_id else SnapshotStore().latest()
                 if not snapshot:
@@ -337,34 +360,46 @@ def main(argv: list[str] | None = None) -> int:
             _print(ok({"typed": args.text, **({"on": args.on} if args.on else {})}), as_json)
             return 0
         if args.command == "hotkey":
-            backend = YdotoolInputBackend.auto()
+            backend = _input_backend_or_none(as_json)
+            if backend is None:
+                return 2
             subprocess.run(backend.hotkey_command(args.keys), check=True)
             _print(ok({"keys": args.keys}), as_json)
             return 0
         if args.command == "press":
-            backend = YdotoolInputBackend.auto()
+            backend = _input_backend_or_none(as_json)
+            if backend is None:
+                return 2
             subprocess.run(backend.press_command(args.keys), check=True)
             _print(ok({"keys": args.keys}), as_json)
             return 0
         if args.command == "move":
-            backend = YdotoolInputBackend.auto()
+            backend = _input_backend_or_none(as_json)
+            if backend is None:
+                return 2
             backend.move(args.x, args.y)
             _print(ok({"moved": {"x": args.x, "y": args.y}}), as_json)
             return 0
         if args.command == "drag":
             from_x, from_y = _parse_point(args.from_point)
             to_x, to_y = _parse_point(args.to_point)
-            backend = YdotoolInputBackend.auto()
+            backend = _input_backend_or_none(as_json)
+            if backend is None:
+                return 2
             backend.drag(from_x, from_y, to_x, to_y)
             _print(ok({"from": {"x": from_x, "y": from_y}, "to": {"x": to_x, "y": to_y}}), as_json)
             return 0
         if args.command == "swipe":
-            backend = YdotoolInputBackend.auto()
+            backend = _input_backend_or_none(as_json)
+            if backend is None:
+                return 2
             subprocess.run(backend.swipe_command(args.dx, args.dy), check=True)
             _print(ok({"dx": args.dx, "dy": args.dy}), as_json)
             return 0
         if args.command == "scroll":
-            backend = YdotoolInputBackend.auto()
+            backend = _input_backend_or_none(as_json)
+            if backend is None:
+                return 2
             if args.on:
                 snapshot = SnapshotStore().load(args.snapshot_id) if args.snapshot_id else SnapshotStore().latest()
                 if not snapshot:
@@ -388,7 +423,9 @@ def main(argv: list[str] | None = None) -> int:
             if not element:
                 _print(error("element_not_found", f"No unique element matched {args.on!r}"), as_json)
                 return 2
-            backend = YdotoolInputBackend.auto()
+            backend = _input_backend_or_none(as_json)
+            if backend is None:
+                return 2
             x, y = element.bounds.center()
             backend.click(x, y)
             subprocess.run(backend.type_command(args.value), check=True)
@@ -428,6 +465,9 @@ def main(argv: list[str] | None = None) -> int:
                 launch_app(args.app_id)
                 _print(ok({"launched": args.app_id}), as_json)
                 return 0
+            if detect_session_type() != "x11":
+                _print(capability_error("app_control", detect_desktop(), detect_session_type(), None), as_json)
+                return 2
             if args.app_command == "switch":
                 switch_app(args.app_id)
                 _print(ok({"switched": args.app_id}), as_json)
@@ -445,6 +485,9 @@ def main(argv: list[str] | None = None) -> int:
             if args.window_command == "list":
                 _print(ok({"windows": [window.to_dict() for window in list_windows()]}), as_json)
                 return 0
+            if detect_session_type() != "x11":
+                _print(capability_error("window_control", detect_desktop(), detect_session_type(), None), as_json)
+                return 2
             if args.window_command == "focus":
                 focus_window(args.window_id)
                 _print(ok({"focused": args.window_id}), as_json)
@@ -453,9 +496,6 @@ def main(argv: list[str] | None = None) -> int:
                 close_window(args.window_id)
                 _print(ok({"closed": args.window_id}), as_json)
                 return 0
-            if detect_session_type() != "x11":
-                _print(capability_error("window_control", detect_desktop(), detect_session_type(), None), as_json)
-                return 2
             if args.window_command == "move":
                 move_window(args.window_id, args.x, args.y)
                 _print(ok({"moved": args.window_id, "x": args.x, "y": args.y}), as_json)
