@@ -5,18 +5,36 @@ from peekaboo_linux.backends.registry import BackendSelection, capability_error,
 
 
 def test_select_backends_reports_gnome_wayland_public_api_stack(monkeypatch):
-    monkeypatch.setattr(shutil, "which", lambda name: None)
-    monkeypatch.setattr(registry, "_gdk_available", lambda: True)
+    monkeypatch.setattr(
+        registry,
+        "_available",
+        lambda name: name in {"gdk", "gi.repository.Gio"},
+    )
 
     selection = select_backends(desktop="gnome", session_type="wayland")
 
     assert selection.session_type == "wayland"
     assert selection.desktop == "gnome"
-    assert selection.backends["capture"].fallback_order == ["portal"]
+    assert selection.backends["capture"].fallback_order == ["xdg-desktop-portal"]
+    assert selection.backends["capture"].selected == "xdg-desktop-portal"
+    assert selection.capabilities["screenshot"]["backend"] == "xdg-desktop-portal"
+    assert selection.backends["input"].fallback_order == ["gnome-remote-desktop"]
+    assert selection.backends["input"].selected == "gnome-remote-desktop"
+    assert selection.capabilities["input"]["backend"] == "gnome-remote-desktop"
     assert selection.backends["screen"].selected == "gdk"
     assert selection.backends["window"].selected is None
     assert selection.capabilities["window_control"]["ok"] is False
     assert selection.capabilities["window_control"]["error_code"] == "unsupported_capability"
+
+
+def test_portal_override_reports_precise_backend_name(monkeypatch):
+    monkeypatch.setattr(registry, "_available", lambda name: False)
+
+    selection = select_backends(desktop="gnome", session_type="wayland", override="portal")
+
+    assert selection.override == "xdg-desktop-portal"
+    assert selection.backends["capture"].selected == "xdg-desktop-portal"
+    assert selection.backends["capture"].missing_dependencies == ["gi.repository.Gio"]
 
 
 def test_select_backends_reports_x11_stack_when_dependencies_exist(monkeypatch):

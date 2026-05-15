@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import importlib.util
 import shutil
 from dataclasses import dataclass
 from typing import Any
@@ -9,6 +8,9 @@ from peekaboo_linux.result import error
 
 
 FEATURES = ["screenshot", "screen_list", "input", "accessibility", "app_list", "window_list", "window_control", "menus", "workspaces", "agent"]
+PORTAL_BACKEND = "xdg-desktop-portal"
+GNOME_REMOTE_DESKTOP_BACKEND = "gnome-remote-desktop"
+GIO_DEPENDENCY = "gi.repository.Gio"
 
 
 @dataclass(frozen=True)
@@ -54,10 +56,30 @@ def _gdk_available() -> bool:
     return True
 
 
+def _gio_available() -> bool:
+    try:
+        import gi  # type: ignore
+
+        gi.require_version("GLib", "2.0")
+        gi.require_version("Gio", "2.0")
+        from gi.repository import GLib, Gio  # noqa: F401
+    except Exception:
+        return False
+    return True
+
+
 def _available(binary: str) -> bool:
     if binary == "gdk":
         return _gdk_available()
+    if binary == GIO_DEPENDENCY:
+        return _gio_available()
     return shutil.which(binary) is not None
+
+
+def _normalize_override(override: str | None) -> str | None:
+    if override == "portal":
+        return PORTAL_BACKEND
+    return override
 
 
 def _status(candidates: list[str], dependency_by_backend: dict[str, str], override: str | None = None) -> BackendStatus:
@@ -75,13 +97,14 @@ def _capability(ok: bool, backend: str | None = None) -> dict[str, Any]:
 
 
 def select_backends(desktop: str, session_type: str, override: str | None = None) -> BackendSelection:
+    override = _normalize_override(override)
     if override == "x11":
         capture = _status(["x11"], {"x11": "python-xlib"}, "x11")
         input_backend = _status(["xdotool"], {"xdotool": "xdotool"}, None)
         screen = _status(["xrandr"], {"xrandr": "xrandr"}, None)
         window = _status(["ewmh"], {"ewmh": "wmctrl"}, None)
     elif override == "xdotool":
-        capture = _status(["grim", "portal"], {"grim": "grim", "portal": "dbus"}, None)
+        capture = _status(["grim", PORTAL_BACKEND], {"grim": "grim", PORTAL_BACKEND: GIO_DEPENDENCY}, None)
         input_backend = _status(["xdotool"], {"xdotool": "xdotool"}, "xdotool")
         screen = _status(["gdk"], {"gdk": "gdk"}, None)
         window = BackendStatus(selected=None, fallback_order=["at-spi"], missing_dependencies=[])
@@ -91,17 +114,29 @@ def select_backends(desktop: str, session_type: str, override: str | None = None
         screen = _status(["xrandr"], {"xrandr": "xrandr"}, override if override == "xrandr" else None)
         window = _status(["ewmh"], {"ewmh": "wmctrl"}, override if override in {"ewmh", "wmctrl"} else None)
     elif desktop == "cosmic":
-        capture = _status(["cosmic-screenshot", "grim", "portal"], {"cosmic-screenshot": "cosmic-screenshot", "grim": "grim", "portal": "dbus"}, override if override in {"cosmic-screenshot", "grim", "portal"} else None)
+        capture = _status(
+            ["cosmic-screenshot", "grim", PORTAL_BACKEND],
+            {"cosmic-screenshot": "cosmic-screenshot", "grim": "grim", PORTAL_BACKEND: GIO_DEPENDENCY},
+            override if override in {"cosmic-screenshot", "grim", PORTAL_BACKEND} else None,
+        )
         input_backend = _status(["ydotool"], {"ydotool": "ydotool"}, override if override == "ydotool" else None)
         screen = _status(["cosmic-randr", "gdk"], {"cosmic-randr": "cosmic-randr", "gdk": "gdk"}, override if override in {"cosmic-randr", "gdk"} else None)
         window = BackendStatus(selected=None, fallback_order=["at-spi"], missing_dependencies=[])
     elif desktop == "gnome":
-        capture = _status(["portal"], {"portal": "dbus"}, override if override in {"portal", "grim"} else None)
-        input_backend = _status(["portal"], {"portal": "dbus"}, override if override == "portal" else None)
+        capture = _status([PORTAL_BACKEND], {PORTAL_BACKEND: GIO_DEPENDENCY}, override if override == PORTAL_BACKEND else None)
+        input_backend = _status(
+            [GNOME_REMOTE_DESKTOP_BACKEND],
+            {GNOME_REMOTE_DESKTOP_BACKEND: GIO_DEPENDENCY},
+            override if override == GNOME_REMOTE_DESKTOP_BACKEND else None,
+        )
         screen = _status(["gdk"], {"gdk": "gdk"}, override if override == "gdk" else None)
         window = BackendStatus(selected=None, fallback_order=["at-spi"], missing_dependencies=[])
     else:
-        capture = _status(["grim", "portal"], {"grim": "grim", "portal": "dbus"}, override if override in {"grim", "portal", "x11"} else None)
+        capture = _status(
+            ["grim", PORTAL_BACKEND],
+            {"grim": "grim", PORTAL_BACKEND: GIO_DEPENDENCY},
+            override if override in {"grim", PORTAL_BACKEND, "x11"} else None,
+        )
         input_backend = _status(["ydotool"], {"ydotool": "ydotool"}, override if override == "ydotool" else None)
         screen = _status(["gdk"], {"gdk": "gdk"}, override if override == "gdk" else None)
         window = BackendStatus(selected=None, fallback_order=["at-spi"], missing_dependencies=[])

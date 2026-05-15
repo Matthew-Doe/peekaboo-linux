@@ -129,7 +129,11 @@ TOOL_NAMES = [
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="peekaboo")
-    parser.add_argument("--backend", choices=["auto", "grim", "portal", "x11", "ydotool", "xdotool"], default="auto")
+    parser.add_argument(
+        "--backend",
+        choices=["auto", "cosmic-screenshot", "grim", "portal", "xdg-desktop-portal", "x11", "gnome-remote-desktop", "ydotool", "xdotool"],
+        default="auto",
+    )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     image = subparsers.add_parser("image")

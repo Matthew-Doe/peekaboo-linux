@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+import peekaboo_linux.backends.input as input_backend
 from peekaboo_linux.backends.input import XdotoolInputBackend, YdotoolInputBackend
 
 
@@ -11,7 +12,7 @@ def test_ydotool_click_command():
     backend = YdotoolInputBackend(binary="/usr/bin/ydotool")
 
     assert backend.click_commands(10, 20) == [
-        ["/usr/bin/ydotool", "mousemove", "--absolute", "10", "20"],
+        ["/usr/bin/ydotool", "mousemove", "10", "20"],
         ["/usr/bin/ydotool", "click", "1"],
     ]
 
@@ -28,7 +29,7 @@ def test_ydotool_click_runs_move_then_click(monkeypatch):
     backend.click(10, 20)
 
     assert calls == [
-        ["/usr/bin/ydotool", "mousemove", "--absolute", "10", "20"],
+        ["/usr/bin/ydotool", "mousemove", "10", "20"],
         ["/usr/bin/ydotool", "click", "1"],
     ]
 
@@ -67,7 +68,11 @@ def test_ydotool_hotkey_invalid_key_raises_error():
 def test_ydotool_scroll_command():
     backend = YdotoolInputBackend(binary="/usr/bin/ydotool")
 
-    assert backend.scroll_command(dx=0, dy=-3) == ["/usr/bin/ydotool", "click", "0x05", "click", "0x05", "click", "0x05"]
+    assert backend.scroll_commands(dx=0, dy=-3) == [
+        ["/usr/bin/ydotool", "click", "0x05"],
+        ["/usr/bin/ydotool", "click", "0x05"],
+        ["/usr/bin/ydotool", "click", "0x05"],
+    ]
 
 
 def test_ydotool_press_command_aliases_hotkey():
@@ -79,19 +84,22 @@ def test_ydotool_press_command_aliases_hotkey():
 def test_ydotool_move_and_drag_commands():
     backend = YdotoolInputBackend(binary="/usr/bin/ydotool")
 
-    assert backend.move_commands(10, 20) == [["/usr/bin/ydotool", "mousemove", "--absolute", "10", "20"]]
+    assert backend.move_commands(10, 20) == [["/usr/bin/ydotool", "mousemove", "10", "20"]]
     assert backend.drag_commands(1, 2, 30, 40) == [
-        ["/usr/bin/ydotool", "mousemove", "--absolute", "1", "2"],
-        ["/usr/bin/ydotool", "mousedown", "0x01"],
-        ["/usr/bin/ydotool", "mousemove", "--absolute", "30", "40"],
-        ["/usr/bin/ydotool", "mouseup", "0x01"],
+        ["/usr/bin/ydotool", "mousemove", "1", "2"],
+        ["/usr/bin/ydotool", "click", "0x40"],
+        ["/usr/bin/ydotool", "mousemove", "30", "40"],
+        ["/usr/bin/ydotool", "click", "0x80"],
     ]
 
 
 def test_ydotool_swipe_command_uses_scroll_axis():
     backend = YdotoolInputBackend(binary="/usr/bin/ydotool")
 
-    assert backend.swipe_command(dx=0, dy=-2) == ["/usr/bin/ydotool", "click", "0x05", "click", "0x05"]
+    assert backend.swipe_commands(dx=0, dy=-2) == [
+        ["/usr/bin/ydotool", "click", "0x05"],
+        ["/usr/bin/ydotool", "click", "0x05"],
+    ]
 
 
 def test_xdotool_commands_use_x11_surface():
@@ -124,3 +132,24 @@ def test_input_readiness_reports_missing_binary(monkeypatch):
     monkeypatch.setattr("shutil.which", lambda name: None)
 
     assert YdotoolInputBackend.auto().ready().ok is False
+
+
+def test_ydotool_readiness_requires_uinput_or_daemon(monkeypatch):
+    monkeypatch.setattr(input_backend, "_ydotoold_running", lambda: False, raising=False)
+    monkeypatch.setattr(input_backend, "_uinput_available", lambda: False, raising=False)
+
+    readiness = YdotoolInputBackend(binary="/usr/bin/ydotool").ready()
+
+    assert readiness.ok is False
+    assert "ydotoold" in readiness.message
+
+
+def test_ydotool_readiness_accepts_daemon(monkeypatch):
+    monkeypatch.setattr(input_backend, "_ydotoold_running", lambda: True, raising=False)
+    monkeypatch.setattr(input_backend, "_uinput_available", lambda: False, raising=False)
+
+    assert YdotoolInputBackend(binary="/usr/bin/ydotool").ready().ok is True
+
+
+def test_xdotool_readiness_only_requires_binary():
+    assert XdotoolInputBackend(binary="/usr/bin/xdotool").ready().ok is True

@@ -1,5 +1,8 @@
 import shutil
 
+import peekaboo_linux.backends.registry as registry
+import peekaboo_linux.backends.input as input_backend
+import peekaboo_linux.permissions as permissions
 from peekaboo_linux.permissions import collect_permissions, detect_atspi_binding
 
 
@@ -52,3 +55,33 @@ def test_permissions_accepts_backend_override(monkeypatch):
 
     assert status["override"] == "x11"
     assert status["backends"]["capture"]["selected"] == "x11"
+
+
+def test_permissions_input_ready_tracks_selected_gnome_backend(monkeypatch):
+    monkeypatch.setattr(permissions, "detect_desktop", lambda: "gnome")
+    monkeypatch.setattr(permissions, "detect_session_type", lambda: "wayland")
+    monkeypatch.setattr(registry, "_available", lambda name: name in {"gdk", "gi.repository.Gio"})
+    monkeypatch.setattr(shutil, "which", lambda name: None)
+
+    status = collect_permissions()
+
+    assert status["backends"]["input"]["selected"] == "gnome-remote-desktop"
+    input_ready = next(check for check in status["checks"] if check["name"] == "input_ready")
+    assert input_ready["ok"] is True
+    assert input_ready["message"] == "gnome-remote-desktop selected"
+
+
+def test_permissions_ydotool_input_ready_requires_configuration(monkeypatch):
+    monkeypatch.setattr(permissions, "detect_desktop", lambda: "cosmic")
+    monkeypatch.setattr(permissions, "detect_session_type", lambda: "wayland")
+    monkeypatch.setattr(registry, "_available", lambda name: name == "ydotool")
+    monkeypatch.setattr(shutil, "which", lambda name: "/usr/bin/ydotool" if name == "ydotool" else None)
+    monkeypatch.setattr(input_backend, "_ydotoold_running", lambda: False, raising=False)
+    monkeypatch.setattr(input_backend, "_uinput_available", lambda: False, raising=False)
+
+    status = collect_permissions()
+
+    assert status["backends"]["input"]["selected"] == "ydotool"
+    input_ready = next(check for check in status["checks"] if check["name"] == "input_ready")
+    assert input_ready["ok"] is False
+    assert "ydotoold" in input_ready["message"]

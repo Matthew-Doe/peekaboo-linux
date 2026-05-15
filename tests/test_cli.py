@@ -1,6 +1,9 @@
 import json
 import subprocess
 
+import pytest
+
+import peekaboo_linux.backends.input as input_backend
 from peekaboo_linux.models import AppInfo, Bounds, CaptureResult, Snapshot, UIElement, WindowInfo
 from peekaboo_linux import cli
 from peekaboo_linux.snapshot import SnapshotStore
@@ -19,6 +22,12 @@ class FakeCaptureManager:
         return CaptureResult(path=path, backend="fake", mode=mode)
 
 
+@pytest.fixture(autouse=True)
+def configured_ydotool(monkeypatch):
+    monkeypatch.setattr(input_backend, "_ydotoold_running", lambda: True, raising=False)
+    monkeypatch.setattr(input_backend, "_uinput_available", lambda: True, raising=False)
+
+
 def test_permissions_status_json_outputs_envelope(capsys):
     exit_code = cli.main(["permissions", "status", "--json"])
 
@@ -34,6 +43,14 @@ def test_permissions_status_accepts_backend_override(capsys):
     payload = read_json(capsys)
     assert exit_code == 0
     assert payload["data"]["override"] == "x11"
+
+
+def test_permissions_status_accepts_precise_portal_backend(capsys):
+    exit_code = cli.main(["--backend", "xdg-desktop-portal", "permissions", "status", "--json"])
+
+    payload = read_json(capsys)
+    assert exit_code == 0
+    assert payload["data"]["override"] == "xdg-desktop-portal"
 
 
 def test_type_invokes_input_backend(monkeypatch, capsys):
@@ -68,7 +85,7 @@ def test_click_invokes_absolute_coordinates(monkeypatch, capsys):
     payload = read_json(capsys)
     assert exit_code == 0
     assert calls == [
-        ["/usr/bin/ydotool", "mousemove", "--absolute", "552", "1410"],
+        ["/usr/bin/ydotool", "mousemove", "552", "1410"],
         ["/usr/bin/ydotool", "click", "1"],
     ]
     assert payload["data"] == {"clicked": {"x": 552, "y": 1410}}
@@ -96,7 +113,7 @@ def test_click_on_uses_latest_snapshot(monkeypatch, tmp_path, capsys):
 
     assert exit_code == 0
     assert calls == [
-        ["/usr/bin/ydotool", "mousemove", "--absolute", "25", "40"],
+        ["/usr/bin/ydotool", "mousemove", "25", "40"],
         ["/usr/bin/ydotool", "click", "1"],
     ]
     assert read_json(capsys)["data"] == {"clicked": "Settings"}
@@ -124,7 +141,7 @@ def test_type_on_resolves_latest_snapshot_element(monkeypatch, tmp_path, capsys)
 
     assert exit_code == 0
     assert calls == [
-        ["/usr/bin/ydotool", "mousemove", "--absolute", "25", "40"],
+        ["/usr/bin/ydotool", "mousemove", "25", "40"],
         ["/usr/bin/ydotool", "click", "1"],
         ["/usr/bin/ydotool", "type", "Matthew"],
     ]
@@ -330,7 +347,7 @@ def test_move_invokes_input_backend(monkeypatch, capsys):
     exit_code = cli.main(["move", "--x", "10", "--y", "20", "--json"])
 
     assert exit_code == 0
-    assert calls == [["/usr/bin/ydotool", "mousemove", "--absolute", "10", "20"]]
+    assert calls == [["/usr/bin/ydotool", "mousemove", "10", "20"]]
     assert read_json(capsys)["data"] == {"moved": {"x": 10, "y": 20}}
 
 
@@ -382,8 +399,9 @@ def test_drag_invokes_input_backend(monkeypatch, capsys):
     exit_code = cli.main(["drag", "--from", "1,2", "--to", "30,40", "--json"])
 
     assert exit_code == 0
-    assert calls[0] == ["/usr/bin/ydotool", "mousemove", "--absolute", "1", "2"]
-    assert calls[-1] == ["/usr/bin/ydotool", "mouseup", "0x01"]
+    assert calls[0] == ["/usr/bin/ydotool", "mousemove", "1", "2"]
+    assert calls[1] == ["/usr/bin/ydotool", "click", "0x40"]
+    assert calls[-1] == ["/usr/bin/ydotool", "click", "0x80"]
     assert read_json(capsys)["data"] == {"from": {"x": 1, "y": 2}, "to": {"x": 30, "y": 40}}
 
 
@@ -400,7 +418,10 @@ def test_scroll_invokes_input_backend(monkeypatch, capsys):
     exit_code = cli.main(["scroll", "--dy", "-2", "--json"])
 
     assert exit_code == 0
-    assert calls == [["/usr/bin/ydotool", "click", "0x05", "click", "0x05"]]
+    assert calls == [
+        ["/usr/bin/ydotool", "click", "0x05"],
+        ["/usr/bin/ydotool", "click", "0x05"],
+    ]
     assert read_json(capsys)["data"] == {"dx": 0, "dy": -2}
 
 

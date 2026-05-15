@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 from dataclasses import dataclass
+from pathlib import Path
 
 
 KEY_NAMES = {
@@ -26,6 +28,18 @@ class Readiness:
     message: str
 
 
+def _ydotoold_running() -> bool:
+    if shutil.which("pgrep") is None:
+        return False
+    result = subprocess.run(["pgrep", "-x", "ydotoold"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+    return result.returncode == 0
+
+
+def _uinput_available() -> bool:
+    path = Path("/dev/uinput")
+    return path.exists() and os.access(path, os.W_OK)
+
+
 @dataclass(frozen=True)
 class YdotoolInputBackend:
     binary: str | None = "ydotool"
@@ -37,11 +51,13 @@ class YdotoolInputBackend:
     def ready(self) -> Readiness:
         if not self.binary:
             return Readiness(False, "ydotool binary was not found")
-        return Readiness(True, "ydotool binary is available")
+        if not _ydotoold_running() and not _uinput_available():
+            return Readiness(False, "ydotool is installed but ydotoold is not running and /dev/uinput is unavailable")
+        return Readiness(True, "ydotool backend is configured")
 
     def click_commands(self, x: int, y: int) -> list[list[str]]:
         return [
-            [self.binary or "ydotool", "mousemove", "--absolute", str(x), str(y)],
+            [self.binary or "ydotool", "mousemove", str(x), str(y)],
             [self.binary or "ydotool", "click", "1"],
         ]
 
@@ -50,7 +66,7 @@ class YdotoolInputBackend:
             subprocess.run(command, check=True)
 
     def move_commands(self, x: int, y: int) -> list[list[str]]:
-        return [[self.binary or "ydotool", "mousemove", "--absolute", str(x), str(y)]]
+        return [[self.binary or "ydotool", "mousemove", str(x), str(y)]]
 
     def move(self, x: int, y: int) -> None:
         for command in self.move_commands(x, y):
@@ -58,10 +74,10 @@ class YdotoolInputBackend:
 
     def drag_commands(self, from_x: int, from_y: int, to_x: int, to_y: int) -> list[list[str]]:
         return [
-            [self.binary or "ydotool", "mousemove", "--absolute", str(from_x), str(from_y)],
-            [self.binary or "ydotool", "mousedown", "0x01"],
-            [self.binary or "ydotool", "mousemove", "--absolute", str(to_x), str(to_y)],
-            [self.binary or "ydotool", "mouseup", "0x01"],
+            [self.binary or "ydotool", "mousemove", str(from_x), str(from_y)],
+            [self.binary or "ydotool", "click", "0x40"],
+            [self.binary or "ydotool", "mousemove", str(to_x), str(to_y)],
+            [self.binary or "ydotool", "click", "0x80"],
         ]
 
     def drag(self, from_x: int, from_y: int, to_x: int, to_y: int) -> None:
@@ -93,24 +109,33 @@ class YdotoolInputBackend:
     def press(self, keys: list[str]) -> None:
         subprocess.run(self.press_command(keys), check=True)
 
-    def scroll_command(self, dx: int = 0, dy: int = 0) -> list[str]:
-        clicks: list[str] = []
+    def scroll_commands(self, dx: int = 0, dy: int = 0) -> list[list[str]]:
+        commands: list[list[str]] = []
         if dy:
             button = "0x04" if dy > 0 else "0x05"
-            clicks.extend(["click", button] * abs(dy))
+            commands.extend([[self.binary or "ydotool", "click", button] for _ in range(abs(dy))])
         if dx:
             button = "0x06" if dx < 0 else "0x07"
-            clicks.extend(["click", button] * abs(dx))
-        return [self.binary or "ydotool", *clicks]
+            commands.extend([[self.binary or "ydotool", "click", button] for _ in range(abs(dx))])
+        return commands
+
+    def scroll_command(self, dx: int = 0, dy: int = 0) -> list[str]:
+        commands = self.scroll_commands(dx, dy)
+        return commands[0] if commands else [self.binary or "ydotool"]
 
     def scroll(self, dx: int = 0, dy: int = 0) -> None:
-        subprocess.run(self.scroll_command(dx, dy), check=True)
+        for command in self.scroll_commands(dx, dy):
+            subprocess.run(command, check=True)
+
+    def swipe_commands(self, dx: int = 0, dy: int = 0) -> list[list[str]]:
+        return self.scroll_commands(dx, dy)
 
     def swipe_command(self, dx: int = 0, dy: int = 0) -> list[str]:
         return self.scroll_command(dx, dy)
 
     def swipe(self, dx: int = 0, dy: int = 0) -> None:
-        subprocess.run(self.swipe_command(dx, dy), check=True)
+        for command in self.swipe_commands(dx, dy):
+            subprocess.run(command, check=True)
 
     def run(self, command: list[str]) -> None:
         subprocess.run(command, check=True)
@@ -123,6 +148,11 @@ class XdotoolInputBackend(YdotoolInputBackend):
     @classmethod
     def auto(cls) -> "XdotoolInputBackend":
         return cls(binary=shutil.which("xdotool"))
+
+    def ready(self) -> Readiness:
+        if not self.binary:
+            return Readiness(False, "xdotool binary was not found")
+        return Readiness(True, "xdotool binary is available")
 
     def click_commands(self, x: int, y: int) -> list[list[str]]:
         return [
@@ -144,15 +174,19 @@ class XdotoolInputBackend(YdotoolInputBackend):
     def type_command(self, text: str) -> list[str]:
         return [self.binary or "xdotool", "type", "--clearmodifiers", text]
 
-    def scroll_command(self, dx: int = 0, dy: int = 0) -> list[str]:
-        clicks: list[str] = []
+    def scroll_commands(self, dx: int = 0, dy: int = 0) -> list[list[str]]:
+        commands: list[list[str]] = []
         if dy:
             button = "4" if dy > 0 else "5"
-            clicks.extend(["click", button] * abs(dy))
+            commands.extend([[self.binary or "xdotool", "click", button] for _ in range(abs(dy))])
         if dx:
             button = "6" if dx < 0 else "7"
-            clicks.extend(["click", button] * abs(dx))
-        return [self.binary or "xdotool", *clicks]
+            commands.extend([[self.binary or "xdotool", "click", button] for _ in range(abs(dx))])
+        return commands
+
+    def scroll_command(self, dx: int = 0, dy: int = 0) -> list[str]:
+        commands = self.scroll_commands(dx, dy)
+        return commands[0] if commands else [self.binary or "xdotool"]
 
 
 @dataclass(frozen=True)
