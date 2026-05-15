@@ -214,6 +214,27 @@ def test_unimplemented_portal_capture_returns_unsupported(monkeypatch, capsys):
     assert payload["error"]["details"]["feature"] == "screenshot"
 
 
+def test_unavailable_portal_screenshot_interface_returns_unsupported(monkeypatch, capsys):
+    class UnavailablePortalCaptureManager:
+        @classmethod
+        def auto(cls):
+            return cls()
+
+        def capture(self, path, area=None, mode="screen", window_id=None):
+            raise cli.CaptureError("xdg-desktop-portal: No such interface org.freedesktop.portal.Screenshot")
+
+    monkeypatch.setattr(cli, "CaptureManager", UnavailablePortalCaptureManager)
+    monkeypatch.setattr(cli, "detect_session_type", lambda: "wayland")
+    monkeypatch.setattr(cli, "detect_desktop", lambda: "gnome")
+
+    exit_code = cli.main(["image", "--mode", "screen", "--path", "/tmp/screen.png", "--json"])
+
+    payload = read_json(capsys)
+    assert exit_code == 2
+    assert payload["error"]["code"] == "unsupported_capability"
+    assert payload["error"]["details"]["feature"] == "screenshot"
+
+
 def test_list_screens_outputs_envelope(monkeypatch, capsys):
     class FakeScreenManager:
         @classmethod
@@ -326,6 +347,28 @@ def test_input_command_missing_backend_returns_unsupported(monkeypatch, capsys):
     assert payload["error"]["details"]["feature"] == "input"
 
 
+def test_input_backend_runtime_failure_returns_unsupported(monkeypatch, capsys):
+    class FailingInputBackend:
+        def ready(self):
+            return type("Readiness", (), {"ok": True})()
+
+        def move(self, x, y):
+            raise RuntimeError("No screen cast active")
+
+    from peekaboo_linux.backends.input import InputManager
+
+    monkeypatch.setattr(InputManager, "auto", lambda: FailingInputBackend())
+    monkeypatch.setattr(cli, "detect_session_type", lambda: "wayland")
+    monkeypatch.setattr(cli, "detect_desktop", lambda: "gnome")
+
+    exit_code = cli.main(["move", "--x", "10", "--y", "20", "--json"])
+
+    payload = read_json(capsys)
+    assert exit_code == 2
+    assert payload["error"]["code"] == "unsupported_capability"
+    assert payload["error"]["details"]["feature"] == "input"
+
+
 def test_drag_invokes_input_backend(monkeypatch, capsys):
     calls = []
 
@@ -422,6 +465,18 @@ def test_window_focus_wayland_uses_atspi(monkeypatch, capsys):
     assert exit_code == 0
     assert payload["data"]["focused"] == "0x1"
     assert called
+
+
+def test_window_close_wayland_missing_element_returns_not_found(monkeypatch, capsys):
+    monkeypatch.setattr(cli, "detect_session_type", lambda: "wayland")
+    monkeypatch.setattr(cli, "detect_desktop", lambda: "gnome")
+    monkeypatch.setattr(cli, "close_window", lambda window_id: (_ for _ in ()).throw(RuntimeError(f"Could not close AT-SPI window {window_id}")))
+
+    exit_code = cli.main(["window", "close", "missing-window", "--json"])
+
+    payload = read_json(capsys)
+    assert exit_code == 2
+    assert payload["error"]["code"] == "element_not_found"
 
 
 def test_window_move_wayland_returns_unsupported(monkeypatch, capsys):

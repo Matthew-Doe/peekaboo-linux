@@ -99,22 +99,27 @@ rtk docker exec peekaboo-gnome-wayland bash -lc 'cd /tmp/peekaboo-linux-test && 
 Current GNOME Wayland smoke result:
 
 - `permissions status --json`: detects `session_type=wayland`,
-  `desktop=gnome`, AT-SPI, and GDK screen listing.
+  `desktop=gnome`, AT-SPI, and GDK screen listing. Screenshot and broad input
+  still report unsupported in this headless target.
 - `list screens --json`: returns `Meta-0` / `MetaVirtualMonitor` at
   `1920x1080`.
 - `see --json`: captures the GNOME Shell AT-SPI tree and writes a snapshot.
-- `window list --json`: returns the visible GNOME Shell AT-SPI window.
+- `window list --json`: returns GNOME Shell AT-SPI window/frame entries.
 - `app list --json`: returns desktop-file applications from
   `/usr/share/applications`.
 - `menu list --json` and `dialog list --json`: return AT-SPI-derived results
   after a snapshot.
 - `image --mode screen --json`: returns `unsupported_capability` because
-  `xdg-desktop-portal` capture is not implemented in this MVP.
-- `click`, `move`, `press`, `hotkey`, `type`, `drag`, `scroll`, and `swipe`
-  return `unsupported_capability` unless a GNOME-safe input backend is added.
-- `window focus`, `window close`, `window move`, `window resize`, `app switch`,
-  `app quit`, and `space list`: return `unsupported_capability` on GNOME
-  Wayland.
+  the portal screenshot interface is unavailable in this headless target.
+- `type`, `hotkey`, `press`, and `scroll` return success through GNOME
+  RemoteDesktop in this target. Treat this as a command-path check, not proof
+  that text or key effects are visible in every app.
+- `click`, `move`, and `drag` return `unsupported_capability` because Mutter
+  rejects pointer motion without an active screencast.
+- `window focus` returns success through AT-SPI for a valid AT-SPI window id.
+  Missing AT-SPI window ids return `element_not_found`.
+- `window move`, `window resize`, `app switch`, `app quit`, and `space list`:
+  return `unsupported_capability` on GNOME Wayland.
 
 Notes:
 

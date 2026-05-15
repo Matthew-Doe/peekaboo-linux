@@ -78,6 +78,24 @@ def _input_backend_or_none(as_json: bool):
     return backend
 
 
+def _run_input_action(action, as_json: bool) -> bool:
+    try:
+        action()
+    except (FileNotFoundError, RuntimeError, subprocess.CalledProcessError):
+        _print(capability_error("input", detect_desktop(), detect_session_type(), None), as_json)
+        return False
+    return True
+
+
+def _is_unavailable_capture_error(exc: CaptureError) -> bool:
+    message = str(exc)
+    return (
+        "not implemented" in message
+        or "org.freedesktop.portal.Screenshot" in message
+        or "UnknownMethod" in message
+    )
+
+
 TOOL_NAMES = [
     "image",
     "see",
@@ -296,7 +314,7 @@ def main(argv: list[str] | None = None) -> int:
             try:
                 result = CaptureManager.auto().capture(capture_path, area=area, mode=args.mode, window_id=args.window_id)
             except CaptureError as exc:
-                if "not implemented" in str(exc):
+                if _is_unavailable_capture_error(exc):
                     _print(capability_error("screenshot", detect_desktop(), detect_session_type(), None), as_json)
                     return 2
                 raise
@@ -324,7 +342,8 @@ def main(argv: list[str] | None = None) -> int:
                 backend = _input_backend_or_none(as_json)
                 if backend is None:
                     return 2
-                backend.click(args.x, args.y)
+                if not _run_input_action(lambda: backend.click(args.x, args.y), as_json):
+                    return 2
                 _print(ok({"clicked": {"x": args.x, "y": args.y}}), as_json)
                 return 0
             snapshot = SnapshotStore().load(args.snapshot_id) if args.snapshot_id else SnapshotStore().latest()
@@ -339,7 +358,8 @@ def main(argv: list[str] | None = None) -> int:
             backend = _input_backend_or_none(as_json)
             if backend is None:
                 return 2
-            backend.click(x, y)
+            if not _run_input_action(lambda: backend.click(x, y), as_json):
+                return 2
             _print(ok({"clicked": args.on}), as_json)
             return 0
         if args.command == "type":
@@ -356,29 +376,34 @@ def main(argv: list[str] | None = None) -> int:
                     _print(error("element_not_found", f"No unique element matched {args.on!r}"), as_json)
                     return 2
                 x, y = element.bounds.center()
-                backend.click(x, y)
-            backend.type(args.text)
+                if not _run_input_action(lambda: backend.click(x, y), as_json):
+                    return 2
+            if not _run_input_action(lambda: backend.type(args.text), as_json):
+                return 2
             _print(ok({"typed": args.text, **({"on": args.on} if args.on else {})}), as_json)
             return 0
         if args.command == "hotkey":
             backend = _input_backend_or_none(as_json)
             if backend is None:
                 return 2
-            backend.hotkey(args.keys)
+            if not _run_input_action(lambda: backend.hotkey(args.keys), as_json):
+                return 2
             _print(ok({"keys": args.keys}), as_json)
             return 0
         if args.command == "press":
             backend = _input_backend_or_none(as_json)
             if backend is None:
                 return 2
-            backend.press(args.keys)
+            if not _run_input_action(lambda: backend.press(args.keys), as_json):
+                return 2
             _print(ok({"keys": args.keys}), as_json)
             return 0
         if args.command == "move":
             backend = _input_backend_or_none(as_json)
             if backend is None:
                 return 2
-            backend.move(args.x, args.y)
+            if not _run_input_action(lambda: backend.move(args.x, args.y), as_json):
+                return 2
             _print(ok({"moved": {"x": args.x, "y": args.y}}), as_json)
             return 0
         if args.command == "drag":
@@ -387,14 +412,16 @@ def main(argv: list[str] | None = None) -> int:
             backend = _input_backend_or_none(as_json)
             if backend is None:
                 return 2
-            backend.drag(from_x, from_y, to_x, to_y)
+            if not _run_input_action(lambda: backend.drag(from_x, from_y, to_x, to_y), as_json):
+                return 2
             _print(ok({"from": {"x": from_x, "y": from_y}, "to": {"x": to_x, "y": to_y}}), as_json)
             return 0
         if args.command == "swipe":
             backend = _input_backend_or_none(as_json)
             if backend is None:
                 return 2
-            backend.swipe(args.dx, args.dy)
+            if not _run_input_action(lambda: backend.swipe(args.dx, args.dy), as_json):
+                return 2
             _print(ok({"dx": args.dx, "dy": args.dy}), as_json)
             return 0
         if args.command == "scroll":
@@ -411,8 +438,10 @@ def main(argv: list[str] | None = None) -> int:
                     _print(error("element_not_found", f"No unique element matched {args.on!r}"), as_json)
                     return 2
                 x, y = element.bounds.center()
-                backend.move(x, y)
-            backend.scroll(args.dx, args.dy)
+                if not _run_input_action(lambda: backend.move(x, y), as_json):
+                    return 2
+            if not _run_input_action(lambda: backend.scroll(args.dx, args.dy), as_json):
+                return 2
             _print(ok({"dx": args.dx, "dy": args.dy, **({"on": args.on} if args.on else {})}), as_json)
             return 0
         if args.command == "set-value":
@@ -428,8 +457,10 @@ def main(argv: list[str] | None = None) -> int:
             if backend is None:
                 return 2
             x, y = element.bounds.center()
-            backend.click(x, y)
-            backend.type(args.value)
+            if not _run_input_action(lambda: backend.click(x, y), as_json):
+                return 2
+            if not _run_input_action(lambda: backend.type(args.value), as_json):
+                return 2
             _print(ok({"set": args.value, "on": args.on}), as_json)
             return 0
         if args.command == "perform-action":
@@ -487,11 +518,23 @@ def main(argv: list[str] | None = None) -> int:
                 _print(ok({"windows": [window.to_dict() for window in list_windows()]}), as_json)
                 return 0
             if args.window_command == "focus":
-                focus_window(args.window_id)
+                try:
+                    focus_window(args.window_id)
+                except RuntimeError as exc:
+                    if "AT-SPI window" in str(exc):
+                        _print(error("element_not_found", str(exc)), as_json)
+                        return 2
+                    raise
                 _print(ok({"focused": args.window_id}), as_json)
                 return 0
             if args.window_command == "close":
-                close_window(args.window_id)
+                try:
+                    close_window(args.window_id)
+                except RuntimeError as exc:
+                    if "AT-SPI window" in str(exc):
+                        _print(error("element_not_found", str(exc)), as_json)
+                        return 2
+                    raise
                 _print(ok({"closed": args.window_id}), as_json)
                 return 0
             if detect_session_type() != "x11":
