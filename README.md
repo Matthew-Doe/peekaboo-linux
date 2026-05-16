@@ -29,6 +29,7 @@ Production support requires smoke testing inside real user sessions on both GNOM
 
 - GNOME screenshot: `xdg-desktop-portal`
 - GNOME input: `gnome-remote-desktop`
+- GNOME window/workspace parity: `gnome-shell-extension`
 - COSMIC screenshot: `cosmic-screenshot`, falling back to `grim` or `xdg-desktop-portal`
 - COSMIC input: `ydotool`
 
@@ -36,6 +37,10 @@ Run these checks inside a logged-in GNOME Wayland session:
 
 ```bash
 rtk python3 -m peekaboo_linux.cli permissions status --json
+rtk python3 -m peekaboo_linux.cli permissions setup gnome-input --json
+rtk python3 -m peekaboo_linux.cli gnome-extension install --json
+rtk python3 -m peekaboo_linux.cli gnome-extension enable --json
+rtk python3 -m peekaboo_linux.cli gnome-extension status --json
 rtk python3 -m peekaboo_linux.cli image --mode screen --path - --json
 rtk python3 -m peekaboo_linux.cli list screens --json
 rtk python3 -m peekaboo_linux.cli see --json
@@ -45,9 +50,14 @@ rtk python3 -m peekaboo_linux.cli window list --json
 rtk python3 -m peekaboo_linux.cli click --x 100 --y 100 --json
 rtk python3 -m peekaboo_linux.cli move --x 120 --y 120 --json
 rtk python3 -m peekaboo_linux.cli drag --from 100,100 --to 200,200 --json
-rtk python3 -m peekaboo_linux.cli window move dummy --x 10 --y 10 --json
-rtk python3 -m peekaboo_linux.cli window resize dummy --width 800 --height 600 --json
+rtk python3 -m peekaboo_linux.cli type hello --json
+rtk python3 -m peekaboo_linux.cli hotkey ctrl l --json
+rtk python3 -m peekaboo_linux.cli scroll --dy -5 --json
+rtk python3 -m peekaboo_linux.cli window move WINDOW_ID --x 10 --y 10 --json
+rtk python3 -m peekaboo_linux.cli window resize WINDOW_ID --width 800 --height 600 --json
+rtk python3 -m peekaboo_linux.cli window set-bounds WINDOW_ID --bounds 10,10,800,600 --json
 rtk python3 -m peekaboo_linux.cli space list --json
+rtk python3 -m peekaboo_linux.cli space switch WORKSPACE_ID --json
 ```
 
 Run these checks inside a logged-in COSMIC Wayland session:
@@ -66,11 +76,27 @@ rtk python3 -m peekaboo_linux.cli scroll --dy -5 --json
 
 On COSMIC, input injection is only expected to work when `ydotoold` is running or direct `/dev/uinput` access is configured for the user. Known unsupported desktop limits should return `unsupported_capability`; unexpected execution failures should be reserved for real command failures.
 
-### GNOME Input Limitation
+### GNOME Wayland Setup
 
-GNOME Wayland users already run Mutter as their primary desktop compositor; Peekaboo does not require installing or replacing Mutter. The limitation is GNOME's input permission model. The `gnome-remote-desktop` backend can be selected and reported precisely, but Mutter rejects synthetic pointer and keyboard events unless they are tied to an active, permitted remote-desktop or screencast session. In that state, coordinate input should return `unsupported_capability` rather than `command_failed`.
+GNOME Wayland users already run Mutter as their primary desktop compositor; Peekaboo does not require installing or replacing Mutter. Input goes through the public XDG RemoteDesktop portal and is opt-in:
 
-This limitation applies to primary logged-in GNOME desktops as well as headless GNOME harnesses. Screenshot, screen listing, AT-SPI discovery, menus, dialogs, and window listing can still work through `xdg-desktop-portal`, GDK, and AT-SPI while coordinate input remains unavailable.
+```bash
+rtk python3 -m peekaboo_linux.cli permissions setup gnome-input --json
+```
+
+That command may show the GNOME portal prompt. If permission is granted, Peekaboo stores the returned restore token under the XDG state directory, normally `~/.local/state/peekaboo-linux/gnome-input.json`. Normal input commands do not start the setup prompt themselves. They first try the restored `gnome-remote-desktop` portal session and then fall back to `ydotool` when `ydotoold` or `/dev/uinput` is configured. If neither path is usable, input commands return `unsupported_capability`.
+
+Absolute pointer commands such as `click`, `move`, and `drag` need a portal screencast stream because GNOME expects absolute coordinates in the selected stream's logical coordinate space. Keyboard commands and scroll commands do not need a stream, but they still require a restored RemoteDesktop session.
+
+Full GNOME Wayland window and workspace parity requires the optional GNOME Shell extension shipped in `gnome-shell-extension/`:
+
+```bash
+rtk python3 -m peekaboo_linux.cli gnome-extension install --json
+rtk python3 -m peekaboo_linux.cli gnome-extension enable --json
+rtk python3 -m peekaboo_linux.cli gnome-extension status --json
+```
+
+When the extension D-Bus service is ready, Peekaboo uses backend label `gnome-shell-extension` for window list, focus, close, move, resize, set-bounds, workspace list, and workspace switch. Without the extension, window listing/focus/close can still fall back to AT-SPI, while geometry and workspace commands return `unsupported_capability`.
 
 ## Headless GNOME Harness
 
@@ -148,32 +174,34 @@ rtk docker exec peekaboo-gnome-wayland bash -lc 'cd /tmp/peekaboo-linux-test && 
 rtk docker exec peekaboo-gnome-wayland bash -lc 'cd /tmp/peekaboo-linux-test && runuser -u peekaboo -- env HOME=/home/peekaboo PYTHONPATH=/tmp/peekaboo-linux-test XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus WAYLAND_DISPLAY=wayland-0 XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=GNOME python3 -m peekaboo_linux.cli dialog list --json'
 ```
 
-Current GNOME Wayland smoke result:
+Current GNOME Wayland smoke expectations:
 
 - `permissions status --json`: detects `session_type=wayland`,
   `desktop=gnome`, AT-SPI, and GDK screen listing. GNOME screenshot capability
   is reported as `xdg-desktop-portal` when portal dependencies are present, and
-  GNOME input capability is reported as `gnome-remote-desktop`. Runtime command
-  results still define what this headless target can actually exercise.
+  GNOME input fallback order is `gnome-remote-desktop`, then `ydotool`.
+  Runtime command results still define what this headless target can actually
+  exercise.
 - `list screens --json`: returns `Meta-0` / `MetaVirtualMonitor` at
   `1920x1080`.
 - `see --json`: captures the GNOME Shell AT-SPI tree and writes a snapshot.
-- `window list --json`: returns GNOME Shell AT-SPI window/frame entries.
+- `window list --json`: returns GNOME Shell extension windows when the
+  extension D-Bus service is ready, otherwise AT-SPI window/frame entries.
 - `app list --json`: returns desktop-file applications from
   `/usr/share/applications`.
 - `menu list --json` and `dialog list --json`: return AT-SPI-derived results
   after a snapshot.
 - `image --mode screen --path - --json`: returns `unsupported_capability` because
   the portal screenshot interface is unavailable in this headless target.
-- `type`, `hotkey`, `press`, and `scroll` return success through GNOME
-  RemoteDesktop in this target. Treat this as a command-path check, not proof
-  that text or key effects are visible in every app.
-- `click`, `move`, and `drag` return `unsupported_capability` because Mutter
-  rejects pointer motion without an active screencast.
-- `window focus` returns success through AT-SPI for a valid AT-SPI window id.
-  Missing AT-SPI window ids return `element_not_found`.
-- `window move`, `window resize`, `app switch`, `app quit`, and `space list`:
-  return `unsupported_capability` on GNOME Wayland.
+- `type`, `hotkey`, `press`, `scroll`, `click`, `move`, and `drag` should
+  succeed through the restored RemoteDesktop portal session after
+  `permissions setup gnome-input`; when setup is missing or restore fails, they
+  fall back to configured `ydotool`.
+- `window focus` and `window close` use the extension when available, then
+  AT-SPI. Missing window ids return `element_not_found`.
+- `window move`, `window resize`, `window set-bounds`, `space list`, and
+  `space switch` require the extension. Without it they return
+  `unsupported_capability`.
 
 Notes:
 
