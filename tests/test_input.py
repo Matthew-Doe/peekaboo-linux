@@ -5,7 +5,16 @@ from pathlib import Path
 import pytest
 
 import peekaboo_linux.backends.input as input_backend
-from peekaboo_linux.backends.input import XdotoolInputBackend, YdotoolInputBackend
+from peekaboo_linux.backends.input import (
+    GnomeRemoteDesktopBackend,
+    HybridInputBackend,
+    PortalInputUnavailable,
+    PortalSession,
+    PortalTokenStore,
+    RemoteDesktopPortalClient,
+    XdotoolInputBackend,
+    YdotoolInputBackend,
+)
 
 
 def test_ydotool_click_command():
@@ -167,3 +176,145 @@ def test_ydotool_readiness_accepts_daemon(monkeypatch):
 
 def test_xdotool_readiness_only_requires_binary():
     assert XdotoolInputBackend(binary="/usr/bin/xdotool").ready().ok is True
+
+
+class FakePortalRunner:
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.requests = []
+        self.calls = []
+
+    def request(self, interface, method, signature, args):
+        self.requests.append({"interface": interface, "method": method, "signature": signature, "args": args})
+        return self.responses.pop(0)
+
+    def call(self, interface, method, signature, args):
+        self.calls.append({"interface": interface, "method": method, "signature": signature, "args": args})
+
+
+def test_portal_setup_requests_devices_sources_and_returns_restore_token(tmp_path):
+    runner = FakePortalRunner(
+        [
+            {"session_handle": "/org/freedesktop/portal/session/one"},
+            {},
+            {},
+            {"restore_token": "restore-2", "streams": [(7, {"position": (0, 0), "size": (1920, 1080)})]},
+        ]
+    )
+    client = RemoteDesktopPortalClient(runner)
+
+    session = client.setup_session()
+
+    assert session == PortalSession(handle="/org/freedesktop/portal/session/one", stream_id=7, restore_token="restore-2")
+    assert [(call["interface"], call["method"], call["signature"]) for call in runner.requests] == [
+        ("org.freedesktop.portal.RemoteDesktop", "CreateSession", "(a{sv})"),
+        ("org.freedesktop.portal.RemoteDesktop", "SelectDevices", "(oa{sv})"),
+        ("org.freedesktop.portal.ScreenCast", "SelectSources", "(oa{sv})"),
+        ("org.freedesktop.portal.RemoteDesktop", "Start", "(osa{sv})"),
+    ]
+    assert runner.requests[1]["args"][1] == {"types": 3, "persist_mode": 2}
+    assert runner.requests[2]["args"][1] == {"types": 1, "multiple": False}
+
+
+def test_gnome_portal_setup_stores_restore_token(tmp_path):
+    store = PortalTokenStore(tmp_path / "gnome-input.json")
+
+    class Portal:
+        def setup_session(self):
+            return PortalSession(handle="/session", stream_id=11, restore_token="token-1")
+
+    backend = GnomeRemoteDesktopBackend(portal=Portal(), token_store=store)
+
+    result = backend.setup()
+
+    assert result == {"backend": "gnome-remote-desktop", "restore_token": "configured", "stream_id": 11}
+    assert store.load() == "token-1"
+
+
+def test_gnome_portal_absolute_click_sends_expected_remote_desktop_calls(tmp_path):
+    store = PortalTokenStore(tmp_path / "gnome-input.json")
+    store.save("token-1")
+    runner = FakePortalRunner(
+        [
+            {"session_handle": "/org/freedesktop/portal/session/two"},
+            {},
+            {},
+            {"restore_token": "token-2", "streams": [(44, {"position": (0, 0), "size": (1920, 1080)})]},
+        ]
+    )
+    backend = GnomeRemoteDesktopBackend(portal=RemoteDesktopPortalClient(runner), token_store=store)
+
+    backend.click(10, 20)
+
+    assert store.load() == "token-2"
+    assert [(call["method"], call["signature"], call["args"]) for call in runner.calls] == [
+        ("NotifyPointerMotionAbsolute", "(oa{sv}udd)", ("/org/freedesktop/portal/session/two", {}, 44, 10.0, 20.0)),
+        ("NotifyPointerButton", "(oa{sv}iu)", ("/org/freedesktop/portal/session/two", {}, 272, 1)),
+        ("NotifyPointerButton", "(oa{sv}iu)", ("/org/freedesktop/portal/session/two", {}, 272, 0)),
+    ]
+
+
+def test_gnome_portal_keyboard_input_does_not_require_stream(tmp_path):
+    store = PortalTokenStore(tmp_path / "gnome-input.json")
+    store.save("token-1")
+    runner = FakePortalRunner(
+        [
+            {"session_handle": "/org/freedesktop/portal/session/keyboard"},
+            {},
+            {"restore_token": "token-2"},
+        ]
+    )
+    backend = GnomeRemoteDesktopBackend(portal=RemoteDesktopPortalClient(runner), token_store=store)
+
+    backend.hotkey(["ctrl", "l"])
+
+    assert [request["method"] for request in runner.requests] == ["CreateSession", "SelectDevices", "Start"]
+    assert [(call["method"], call["args"][2], call["args"][3]) for call in runner.calls] == [
+        ("NotifyKeyboardKeysym", 65507, 1),
+        ("NotifyKeyboardKeysym", 108, 1),
+        ("NotifyKeyboardKeysym", 108, 0),
+        ("NotifyKeyboardKeysym", 65507, 0),
+    ]
+
+
+def test_gnome_portal_missing_restore_token_is_not_ready(monkeypatch, tmp_path):
+    monkeypatch.setattr("peekaboo_linux.platform.detect_desktop", lambda: "gnome")
+    monkeypatch.setattr("peekaboo_linux.platform.detect_session_type", lambda: "wayland")
+    backend = GnomeRemoteDesktopBackend(portal=object(), token_store=PortalTokenStore(tmp_path / "missing.json"))
+
+    readiness = backend.ready()
+
+    assert readiness.ok is False
+    assert "setup" in readiness.message
+
+
+def test_hybrid_gnome_input_falls_back_to_ydotool_when_portal_unavailable(monkeypatch, tmp_path):
+    monkeypatch.setattr("peekaboo_linux.platform.detect_desktop", lambda: "gnome")
+    monkeypatch.setattr("peekaboo_linux.platform.detect_session_type", lambda: "wayland")
+    store = PortalTokenStore(tmp_path / "missing.json")
+    portal = GnomeRemoteDesktopBackend(portal=object(), token_store=store)
+    calls = []
+
+    class Fallback:
+        def ready(self):
+            return input_backend.Readiness(True, "ready")
+
+        def move(self, x, y):
+            calls.append(["/usr/bin/ydotool", "mousemove", str(x), str(y)])
+
+    ydotool = Fallback()
+
+    backend = HybridInputBackend(primary=portal, fallback=ydotool)
+
+    backend.move(30, 40)
+
+    assert calls == [["/usr/bin/ydotool", "mousemove", "30", "40"]]
+
+
+def test_hybrid_gnome_input_reports_unsupported_when_neither_backend_ready(tmp_path):
+    portal = GnomeRemoteDesktopBackend(portal=object(), token_store=PortalTokenStore(tmp_path / "missing.json"))
+    fallback = YdotoolInputBackend(binary=None)
+    backend = HybridInputBackend(primary=portal, fallback=fallback)
+
+    with pytest.raises(PortalInputUnavailable):
+        backend.move(30, 40)

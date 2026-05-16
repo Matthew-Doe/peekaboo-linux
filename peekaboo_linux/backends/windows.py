@@ -5,8 +5,9 @@ import subprocess
 from pathlib import Path
 
 from peekaboo_linux.backends.accessibility import close_atspi_element, focus_atspi_element, snapshot_accessibility_tree
+from peekaboo_linux.backends.gnome_extension import GnomeExtensionClient, UnsupportedCapabilityError
 from peekaboo_linux.models import AppInfo, UIElement, WindowInfo
-from peekaboo_linux.platform import detect_session_type
+from peekaboo_linux.platform import detect_desktop, detect_session_type
 
 
 DESKTOP_ENTRY_DIRS = [
@@ -68,8 +69,18 @@ def _list_atspi_windows() -> list[WindowInfo]:
     return windows
 
 
+def _gnome_extension_client() -> GnomeExtensionClient | None:
+    if detect_desktop() != "gnome" or detect_session_type() != "wayland":
+        return None
+    client = GnomeExtensionClient()
+    return client if client.ready() else None
+
+
 def list_windows() -> list[WindowInfo]:
     if detect_session_type() != "x11":
+        extension = _gnome_extension_client()
+        if extension:
+            return extension.list_windows()
         try:
             return _list_atspi_windows()
         except Exception:
@@ -100,6 +111,10 @@ def quit_app(app_id: str) -> None:
 
 def focus_window(window_id: str) -> None:
     if detect_session_type() != "x11":
+        extension = _gnome_extension_client()
+        if extension:
+            extension.focus_window(window_id)
+            return
         if not focus_atspi_element(window_id):
             raise RuntimeError(f"Could not focus AT-SPI window {window_id}")
         return
@@ -112,6 +127,10 @@ def focus_window(window_id: str) -> None:
 
 def close_window(window_id: str) -> None:
     if detect_session_type() != "x11":
+        extension = _gnome_extension_client()
+        if extension:
+            extension.close_window(window_id)
+            return
         if not close_atspi_element(window_id):
             raise RuntimeError(f"Could not close AT-SPI window {window_id}")
         return
@@ -123,18 +142,41 @@ def close_window(window_id: str) -> None:
 
 
 def move_window(window_id: str, x: int, y: int) -> None:
+    if detect_session_type() != "x11":
+        extension = _gnome_extension_client()
+        if extension:
+            extension.move_window(window_id, x, y)
+            return
+        raise UnsupportedCapabilityError("GNOME Wayland window geometry requires the Peekaboo GNOME Shell extension")
     subprocess.run(["wmctrl", "-ir", window_id, "-e", f"0,{x},{y},-1,-1"], check=True)
 
 
 def resize_window(window_id: str, width: int, height: int) -> None:
+    if detect_session_type() != "x11":
+        extension = _gnome_extension_client()
+        if extension:
+            extension.resize_window(window_id, width, height)
+            return
+        raise UnsupportedCapabilityError("GNOME Wayland window geometry requires the Peekaboo GNOME Shell extension")
     subprocess.run(["wmctrl", "-ir", window_id, "-e", f"0,-1,-1,{width},{height}"], check=True)
 
 
 def set_window_bounds(window_id: str, x: int, y: int, width: int, height: int) -> None:
+    if detect_session_type() != "x11":
+        extension = _gnome_extension_client()
+        if extension:
+            extension.set_window_bounds(window_id, x, y, width, height)
+            return
+        raise UnsupportedCapabilityError("GNOME Wayland window geometry requires the Peekaboo GNOME Shell extension")
     subprocess.run(["wmctrl", "-ir", window_id, "-e", f"0,{x},{y},{width},{height}"], check=True)
 
 
 def list_workspaces() -> list[dict[str, object]]:
+    if detect_session_type() != "x11":
+        extension = _gnome_extension_client()
+        if extension:
+            return extension.list_workspaces()
+        raise UnsupportedCapabilityError("GNOME Wayland workspaces require the Peekaboo GNOME Shell extension")
     try:
         completed = subprocess.run(["wmctrl", "-d"], check=True, capture_output=True, text=True)
     except Exception:
@@ -148,4 +190,10 @@ def list_workspaces() -> list[dict[str, object]]:
 
 
 def switch_workspace(workspace_id: str) -> None:
+    if detect_session_type() != "x11":
+        extension = _gnome_extension_client()
+        if extension:
+            extension.switch_workspace(workspace_id)
+            return
+        raise UnsupportedCapabilityError("GNOME Wayland workspaces require the Peekaboo GNOME Shell extension")
     subprocess.run(["wmctrl", "-s", workspace_id], check=True)

@@ -1,0 +1,7 @@
+{
+  "uuid": "peekaboo-linux@matthewdoe.local",
+  "name": "Peekaboo Linux Control",
+  "description": "Session D-Bus window and workspace control for Peekaboo Linux on GNOME Wayland.",
+  "shell-version": ["45", "46", "47", "48"],
+  "version": 1
+}

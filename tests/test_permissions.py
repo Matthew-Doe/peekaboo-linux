@@ -62,13 +62,38 @@ def test_permissions_input_ready_tracks_selected_gnome_backend(monkeypatch):
     monkeypatch.setattr(permissions, "detect_session_type", lambda: "wayland")
     monkeypatch.setattr(registry, "_available", lambda name: name in {"gdk", "gi.repository.Gio"})
     monkeypatch.setattr(shutil, "which", lambda name: None)
+    monkeypatch.setattr(permissions, "gnome_input_portal_status", lambda: {"configured": True, "path": "/state/gnome-input.json"})
+    monkeypatch.setattr(permissions, "gnome_extension_status", lambda: {"dbus_ready": False})
 
     status = collect_permissions()
 
     assert status["backends"]["input"]["selected"] == "gnome-remote-desktop"
+    assert status["backends"]["input"]["fallback_order"] == ["gnome-remote-desktop", "ydotool"]
     input_ready = next(check for check in status["checks"] if check["name"] == "input_ready")
     assert input_ready["ok"] is True
-    assert input_ready["message"] == "gnome-remote-desktop selected; runtime input may require an active remote-desktop session"
+    assert input_ready["message"] == "gnome-remote-desktop restore token is configured"
+
+
+def test_permissions_reports_gnome_portal_ydotool_and_extension_readiness(monkeypatch):
+    monkeypatch.setattr(permissions, "detect_desktop", lambda: "gnome")
+    monkeypatch.setattr(permissions, "detect_session_type", lambda: "wayland")
+    monkeypatch.setattr(registry, "_available", lambda name: name in {"gdk", "gi.repository.Gio"})
+    monkeypatch.setattr(shutil, "which", lambda name: "/usr/bin/ydotool" if name == "ydotool" else None)
+    monkeypatch.setattr(input_backend, "_ydotoold_running", lambda: True, raising=False)
+    monkeypatch.setattr(input_backend, "_uinput_available", lambda: False, raising=False)
+    monkeypatch.setattr(permissions, "gnome_input_portal_status", lambda: {"configured": False, "path": "/state/gnome-input.json"})
+    monkeypatch.setattr(permissions, "gnome_extension_status", lambda: {"dbus_ready": True})
+
+    status = collect_permissions()
+
+    assert status["gnome"]["input"]["fallback_order"] == ["gnome-remote-desktop", "ydotool"]
+    assert status["gnome"]["input"]["portal_restore_token"] is False
+    assert status["gnome"]["input"]["ydotool_fallback"] is True
+    assert status["gnome"]["extension"]["dbus_ready"] is True
+    checks = {check["name"]: check for check in status["checks"]}
+    assert checks["gnome_input_portal_token"]["ok"] is False
+    assert checks["gnome_input_ydotool_fallback"]["ok"] is True
+    assert checks["gnome_extension_dbus"]["ok"] is True
 
 
 def test_permissions_ydotool_input_ready_requires_configuration(monkeypatch):

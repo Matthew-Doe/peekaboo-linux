@@ -37,6 +37,16 @@ def test_permissions_status_json_outputs_envelope(capsys):
     assert "checks" in payload["data"]
 
 
+def test_permissions_setup_gnome_input_invokes_setup(monkeypatch, capsys):
+    monkeypatch.setattr(cli, "setup_gnome_input_permissions", lambda: {"backend": "gnome-remote-desktop", "restore_token": "configured", "stream_id": 3})
+
+    exit_code = cli.main(["permissions", "setup", "gnome-input", "--json"])
+
+    payload = read_json(capsys)
+    assert exit_code == 0
+    assert payload["data"] == {"backend": "gnome-remote-desktop", "restore_token": "configured", "stream_id": 3}
+
+
 def test_permissions_status_accepts_backend_override(capsys):
     exit_code = cli.main(["--backend", "x11", "permissions", "status", "--json"])
 
@@ -503,6 +513,7 @@ def test_window_close_wayland_missing_element_returns_not_found(monkeypatch, cap
 def test_window_move_wayland_returns_unsupported(monkeypatch, capsys):
     monkeypatch.setattr(cli, "detect_session_type", lambda: "wayland")
     monkeypatch.setattr(cli, "detect_desktop", lambda: "gnome")
+    monkeypatch.setattr(cli, "move_window", lambda window_id, x, y: (_ for _ in ()).throw(cli.UnsupportedCapabilityError("extension missing")))
 
     exit_code = cli.main(["window", "move", "0x1", "--x", "10", "--y", "20", "--json"])
 
@@ -510,6 +521,19 @@ def test_window_move_wayland_returns_unsupported(monkeypatch, capsys):
     assert exit_code == 2
     assert payload["error"]["code"] == "unsupported_capability"
     assert payload["error"]["details"]["feature"] == "window_control"
+
+
+def test_window_move_wayland_uses_gnome_extension_when_available(monkeypatch, capsys):
+    calls = []
+    monkeypatch.setattr(cli, "detect_session_type", lambda: "wayland")
+    monkeypatch.setattr(cli, "detect_desktop", lambda: "gnome")
+    monkeypatch.setattr(cli, "move_window", lambda window_id, x, y: calls.append((window_id, x, y)))
+
+    exit_code = cli.main(["window", "move", "window-1", "--x", "10", "--y", "20", "--json"])
+
+    assert exit_code == 0
+    assert calls == [("window-1", 10, 20)]
+    assert read_json(capsys)["data"] == {"moved": "window-1", "x": 10, "y": 20}
 
 
 def test_app_switch_wayland_returns_unsupported(monkeypatch, capsys):
@@ -532,6 +556,17 @@ def test_space_list_outputs_workspaces(monkeypatch, capsys):
 
     assert exit_code == 0
     assert read_json(capsys)["data"] == {"spaces": [{"id": "0", "name": "Desktop 1", "current": True}]}
+
+
+def test_space_list_wayland_uses_backend(monkeypatch, capsys):
+    monkeypatch.setattr(cli, "detect_session_type", lambda: "wayland")
+    monkeypatch.setattr(cli, "detect_desktop", lambda: "gnome")
+    monkeypatch.setattr(cli, "list_workspaces", lambda: [{"id": "0", "name": "Workspace 1", "current": True}])
+
+    exit_code = cli.main(["space", "list", "--json"])
+
+    assert exit_code == 0
+    assert read_json(capsys)["data"] == {"spaces": [{"id": "0", "name": "Workspace 1", "current": True}]}
 
 
 def test_menu_list_uses_snapshot(monkeypatch, tmp_path, capsys):
@@ -589,8 +624,29 @@ def test_agent_reports_capabilities(capsys):
     assert "capabilities" in payload["data"]["permissions"]
 
 
-def test_gnome_extension_status_is_optional_disabled(capsys):
+def test_gnome_extension_status_uses_manager(monkeypatch, capsys):
+    monkeypatch.setattr(
+        cli,
+        "gnome_extension_status",
+        lambda: {"available": True, "installed": True, "enabled": True, "dbus_ready": True, "required": True},
+    )
+
     exit_code = cli.main(["gnome-extension", "status", "--json"])
 
     assert exit_code == 0
-    assert read_json(capsys)["data"] == {"available": False, "enabled": False, "required": False}
+    assert read_json(capsys)["data"] == {"available": True, "installed": True, "enabled": True, "dbus_ready": True, "required": True}
+
+
+def test_gnome_extension_install_enable_disable_use_manager(monkeypatch, capsys):
+    calls = []
+    monkeypatch.setattr(cli, "install_gnome_extension", lambda: calls.append("install") or {"installed": True})
+    monkeypatch.setattr(cli, "enable_gnome_extension", lambda: calls.append("enable") or {"enabled": True})
+    monkeypatch.setattr(cli, "disable_gnome_extension", lambda: calls.append("disable") or {"enabled": False})
+
+    assert cli.main(["gnome-extension", "install", "--json"]) == 0
+    assert read_json(capsys)["data"] == {"installed": True}
+    assert cli.main(["gnome-extension", "enable", "--json"]) == 0
+    assert read_json(capsys)["data"] == {"enabled": True}
+    assert cli.main(["gnome-extension", "disable", "--json"]) == 0
+    assert read_json(capsys)["data"] == {"enabled": False}
+    assert calls == ["install", "enable", "disable"]

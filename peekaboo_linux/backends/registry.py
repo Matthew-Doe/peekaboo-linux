@@ -10,6 +10,7 @@ from peekaboo_linux.result import error
 FEATURES = ["screenshot", "screen_list", "input", "accessibility", "app_list", "window_list", "window_control", "menus", "workspaces", "agent"]
 PORTAL_BACKEND = "xdg-desktop-portal"
 GNOME_REMOTE_DESKTOP_BACKEND = "gnome-remote-desktop"
+GNOME_SHELL_EXTENSION_BACKEND = "gnome-shell-extension"
 GIO_DEPENDENCY = "gi.repository.Gio"
 
 
@@ -73,6 +74,13 @@ def _available(binary: str) -> bool:
         return _gdk_available()
     if binary == GIO_DEPENDENCY:
         return _gio_available()
+    if binary == GNOME_SHELL_EXTENSION_BACKEND:
+        try:
+            from peekaboo_linux.backends.gnome_extension import GnomeExtensionClient
+
+            return GnomeExtensionClient().ready()
+        except Exception:
+            return False
     return shutil.which(binary) is not None
 
 
@@ -125,12 +133,17 @@ def select_backends(desktop: str, session_type: str, override: str | None = None
     elif desktop == "gnome":
         capture = _status([PORTAL_BACKEND], {PORTAL_BACKEND: GIO_DEPENDENCY}, override if override == PORTAL_BACKEND else None)
         input_backend = _status(
-            [GNOME_REMOTE_DESKTOP_BACKEND],
-            {GNOME_REMOTE_DESKTOP_BACKEND: GIO_DEPENDENCY},
-            override if override == GNOME_REMOTE_DESKTOP_BACKEND else None,
+            [GNOME_REMOTE_DESKTOP_BACKEND, "ydotool"],
+            {GNOME_REMOTE_DESKTOP_BACKEND: GIO_DEPENDENCY, "ydotool": "ydotool"},
+            override if override in {GNOME_REMOTE_DESKTOP_BACKEND, "ydotool"} else None,
         )
         screen = _status(["gdk"], {"gdk": "gdk"}, override if override == "gdk" else None)
-        window = BackendStatus(selected=None, fallback_order=["at-spi"], missing_dependencies=[])
+        extension_selected = GNOME_SHELL_EXTENSION_BACKEND if _available(GNOME_SHELL_EXTENSION_BACKEND) else None
+        window = BackendStatus(
+            selected=extension_selected,
+            fallback_order=[GNOME_SHELL_EXTENSION_BACKEND, "at-spi"],
+            missing_dependencies=[] if extension_selected else [GNOME_SHELL_EXTENSION_BACKEND],
+        )
     else:
         capture = _status(
             ["grim", PORTAL_BACKEND],
@@ -158,7 +171,7 @@ def select_backends(desktop: str, session_type: str, override: str | None = None
         "window_list": _capability(window.selected is not None or session_type != "unknown", window.selected or "at-spi"),
         "window_control": _capability(window.selected is not None, window.selected),
         "menus": _capability(True, "at-spi"),
-        "workspaces": _capability(session_type == "x11" and window.selected is not None, window.selected),
+        "workspaces": _capability((session_type == "x11" and window.selected is not None) or window.selected == GNOME_SHELL_EXTENSION_BACKEND, window.selected),
         "agent": _capability(True, "builtin"),
     }
     return BackendSelection(session_type=session_type, desktop=desktop, override=override, backends=backends, capabilities=capabilities)

@@ -8,7 +8,7 @@ def test_select_backends_reports_gnome_wayland_public_api_stack(monkeypatch):
     monkeypatch.setattr(
         registry,
         "_available",
-        lambda name: name in {"gdk", "gi.repository.Gio"},
+        lambda name: name in {"gdk", "gi.repository.Gio", "ydotool"},
     )
 
     selection = select_backends(desktop="gnome", session_type="wayland")
@@ -18,13 +18,29 @@ def test_select_backends_reports_gnome_wayland_public_api_stack(monkeypatch):
     assert selection.backends["capture"].fallback_order == ["xdg-desktop-portal"]
     assert selection.backends["capture"].selected == "xdg-desktop-portal"
     assert selection.capabilities["screenshot"]["backend"] == "xdg-desktop-portal"
-    assert selection.backends["input"].fallback_order == ["gnome-remote-desktop"]
+    assert selection.backends["input"].fallback_order == ["gnome-remote-desktop", "ydotool"]
     assert selection.backends["input"].selected == "gnome-remote-desktop"
     assert selection.capabilities["input"]["backend"] == "gnome-remote-desktop"
     assert selection.backends["screen"].selected == "gdk"
     assert selection.backends["window"].selected is None
+    assert selection.backends["window"].fallback_order == ["gnome-shell-extension", "at-spi"]
     assert selection.capabilities["window_control"]["ok"] is False
     assert selection.capabilities["window_control"]["error_code"] == "unsupported_capability"
+
+
+def test_select_backends_reports_gnome_extension_window_and_workspace_control(monkeypatch):
+    monkeypatch.setattr(
+        registry,
+        "_available",
+        lambda name: name in {"gdk", "gi.repository.Gio", "gnome-shell-extension"},
+    )
+
+    selection = select_backends(desktop="gnome", session_type="wayland")
+
+    assert selection.backends["window"].selected == "gnome-shell-extension"
+    assert selection.capabilities["window_list"] == {"ok": True, "backend": "gnome-shell-extension"}
+    assert selection.capabilities["window_control"] == {"ok": True, "backend": "gnome-shell-extension"}
+    assert selection.capabilities["workspaces"] == {"ok": True, "backend": "gnome-shell-extension"}
 
 
 def test_portal_override_reports_precise_backend_name(monkeypatch):

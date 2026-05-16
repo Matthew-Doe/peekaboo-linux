@@ -20,6 +20,11 @@ def default_config_path() -> Path:
     return root / "peekaboo-linux" / "config.json"
 
 
+def default_state_dir() -> Path:
+    root = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local" / "state"))
+    return root / "peekaboo-linux"
+
+
 def load_config(config_path: Path | str | None = None) -> dict[str, Any]:
     path = Path(config_path) if config_path else default_config_path()
     config = json.loads(json.dumps(DEFAULT_CONFIG))

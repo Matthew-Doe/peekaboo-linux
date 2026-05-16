@@ -8,6 +8,14 @@ import tempfile
 
 from peekaboo_linux.backends.accessibility import snapshot_accessibility_tree
 from peekaboo_linux.backends.capture import CaptureError, CaptureManager
+from peekaboo_linux.backends.gnome_extension import (
+    ElementNotFoundError,
+    UnsupportedCapabilityError,
+    disable_gnome_extension,
+    enable_gnome_extension,
+    gnome_extension_status,
+    install_gnome_extension,
+)
 from peekaboo_linux.backends.input import YdotoolInputBackend
 from peekaboo_linux.backends.registry import capability_error
 from peekaboo_linux.backends.screen import ScreenManager
@@ -27,7 +35,7 @@ from peekaboo_linux.backends.windows import (
 )
 from peekaboo_linux.config import default_config_path, load_config, provider_names
 from peekaboo_linux.models import Bounds, ScreenInfo
-from peekaboo_linux.permissions import collect_permissions
+from peekaboo_linux.permissions import collect_permissions, setup_gnome_input_permissions
 from peekaboo_linux.platform import detect_desktop, detect_session_type
 from peekaboo_linux.result import error, ok
 from peekaboo_linux.snapshot import SnapshotStore, resolve_element
@@ -292,6 +300,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     gnome_extension = subparsers.add_parser("gnome-extension")
     gnome_extension_subparsers = gnome_extension.add_subparsers(dest="gnome_extension_command", required=True)
+    for command in ("install", "enable", "disable"):
+        parser_for_command = gnome_extension_subparsers.add_parser(command)
+        parser_for_command.add_argument("--json", action="store_true")
     gnome_extension_status = gnome_extension_subparsers.add_parser("status")
     gnome_extension_status.add_argument("--json", action="store_true")
 
@@ -299,6 +310,9 @@ def build_parser() -> argparse.ArgumentParser:
     permissions_subparsers = permissions.add_subparsers(dest="permissions_command", required=True)
     status = permissions_subparsers.add_parser("status")
     status.add_argument("--json", action="store_true")
+    setup = permissions_subparsers.add_parser("setup")
+    setup.add_argument("setup_target", choices=["gnome-input"])
+    setup.add_argument("--json", action="store_true")
     return parser
 
 
@@ -307,6 +321,9 @@ def main(argv: list[str] | None = None) -> int:
     as_json = bool(getattr(args, "json", False))
     try:
         if args.command == "permissions":
+            if args.permissions_command == "setup":
+                _print(ok(setup_gnome_input_permissions()), as_json)
+                return 0
             backend_override = None if args.backend == "auto" else args.backend
             _print(ok(collect_permissions(backend_override=backend_override)), as_json)
             return 0
@@ -524,6 +541,9 @@ def main(argv: list[str] | None = None) -> int:
             if args.window_command == "focus":
                 try:
                     focus_window(args.window_id)
+                except ElementNotFoundError as exc:
+                    _print(error("element_not_found", str(exc)), as_json)
+                    return 2
                 except RuntimeError as exc:
                     if "AT-SPI window" in str(exc):
                         _print(error("element_not_found", str(exc)), as_json)
@@ -534,6 +554,9 @@ def main(argv: list[str] | None = None) -> int:
             if args.window_command == "close":
                 try:
                     close_window(args.window_id)
+                except ElementNotFoundError as exc:
+                    _print(error("element_not_found", str(exc)), as_json)
+                    return 2
                 except RuntimeError as exc:
                     if "AT-SPI window" in str(exc):
                         _print(error("element_not_found", str(exc)), as_json)
@@ -541,31 +564,46 @@ def main(argv: list[str] | None = None) -> int:
                     raise
                 _print(ok({"closed": args.window_id}), as_json)
                 return 0
-            if detect_session_type() != "x11":
-                _print(capability_error("window_control", detect_desktop(), detect_session_type(), None), as_json)
-                return 2
             if args.window_command == "move":
-                move_window(args.window_id, args.x, args.y)
+                try:
+                    move_window(args.window_id, args.x, args.y)
+                except UnsupportedCapabilityError:
+                    _print(capability_error("window_control", detect_desktop(), detect_session_type(), None), as_json)
+                    return 2
                 _print(ok({"moved": args.window_id, "x": args.x, "y": args.y}), as_json)
                 return 0
             if args.window_command == "resize":
-                resize_window(args.window_id, args.width, args.height)
+                try:
+                    resize_window(args.window_id, args.width, args.height)
+                except UnsupportedCapabilityError:
+                    _print(capability_error("window_control", detect_desktop(), detect_session_type(), None), as_json)
+                    return 2
                 _print(ok({"resized": args.window_id, "width": args.width, "height": args.height}), as_json)
                 return 0
             if args.window_command == "set-bounds":
                 bounds = _parse_bounds(args.bounds)
-                set_window_bounds(args.window_id, bounds.x, bounds.y, bounds.width, bounds.height)
+                try:
+                    set_window_bounds(args.window_id, bounds.x, bounds.y, bounds.width, bounds.height)
+                except UnsupportedCapabilityError:
+                    _print(capability_error("window_control", detect_desktop(), detect_session_type(), None), as_json)
+                    return 2
                 _print(ok({"bounds": bounds.to_dict(), "window_id": args.window_id}), as_json)
                 return 0
         if args.command == "space":
-            if detect_session_type() != "x11":
-                _print(capability_error("workspaces", detect_desktop(), detect_session_type(), None), as_json)
-                return 2
             if args.space_command == "list":
-                _print(ok({"spaces": list_workspaces()}), as_json)
+                try:
+                    spaces = list_workspaces()
+                except UnsupportedCapabilityError:
+                    _print(capability_error("workspaces", detect_desktop(), detect_session_type(), None), as_json)
+                    return 2
+                _print(ok({"spaces": spaces}), as_json)
                 return 0
             if args.space_command == "switch":
-                switch_workspace(args.workspace_id)
+                try:
+                    switch_workspace(args.workspace_id)
+                except UnsupportedCapabilityError:
+                    _print(capability_error("workspaces", detect_desktop(), detect_session_type(), None), as_json)
+                    return 2
                 _print(ok({"switched": args.workspace_id}), as_json)
                 return 0
         if args.command == "menu" and args.menu_command == "list":
@@ -597,8 +635,19 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "mcp" and args.mcp_command == "serve":
             _print(ok({"server": "peekaboo-linux-mcp", "command": "peekaboo-linux-mcp"}), as_json)
             return 0
-        if args.command == "gnome-extension" and args.gnome_extension_command == "status":
-            _print(ok({"available": False, "enabled": False, "required": False}), as_json)
+        if args.command == "gnome-extension":
+            if args.gnome_extension_command == "install":
+                _print(ok(install_gnome_extension()), as_json)
+                return 0
+            if args.gnome_extension_command == "enable":
+                _print(ok(enable_gnome_extension()), as_json)
+                return 0
+            if args.gnome_extension_command == "disable":
+                _print(ok(disable_gnome_extension()), as_json)
+                return 0
+            if args.gnome_extension_command == "status":
+                _print(ok(gnome_extension_status()), as_json)
+                return 0
             return 0
     except Exception as exc:  # noqa: BLE001
         _print(error("command_failed", str(exc)), as_json)

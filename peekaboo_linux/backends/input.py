@@ -1,11 +1,15 @@
 from __future__ import annotations
 
 import os
+import json
 import shutil
 import subprocess
+import uuid
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
+from peekaboo_linux.config import default_state_dir
 
 KEY_NAMES = {
     "control": "ctrl",
@@ -189,114 +193,427 @@ class XdotoolInputBackend(YdotoolInputBackend):
         return commands[0] if commands else [self.binary or "xdotool"]
 
 
+REMOTE_DESKTOP_INTERFACE = "org.freedesktop.portal.RemoteDesktop"
+SCREEN_CAST_INTERFACE = "org.freedesktop.portal.ScreenCast"
+KEYBOARD_DEVICE = 1
+POINTER_DEVICE = 2
+MONITOR_SOURCE = 1
+PERSIST_UNTIL_REVOKED = 2
+LEFT_BUTTON = 272
+KEYSYM_MAP = {
+    "ctrl": 65507,
+    "alt": 65513,
+    "shift": 65505,
+    "super": 65515,
+    "enter": 65293,
+    "esc": 65307,
+    "tab": 65289,
+}
+
+
+class PortalInputUnavailable(RuntimeError):
+    pass
+
+
+@dataclass(frozen=True)
+class PortalSession:
+    handle: str
+    stream_id: int | None = None
+    restore_token: str | None = None
+
+
+@dataclass(frozen=True)
+class PortalTokenStore:
+    path: Path | None = None
+
+    @property
+    def resolved_path(self) -> Path:
+        return self.path or (default_state_dir() / "gnome-input.json")
+
+    def load(self) -> str | None:
+        path = self.resolved_path
+        if not path.exists():
+            return None
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return None
+        token = data.get("restore_token")
+        return str(token) if token else None
+
+    def save(self, restore_token: str) -> None:
+        path = self.resolved_path
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"restore_token": restore_token}, sort_keys=True), encoding="utf-8")
+
+    def status(self) -> dict[str, object]:
+        return {"configured": self.load() is not None, "path": str(self.resolved_path)}
+
+
+class GioPortalRequestRunner:
+    def __init__(self, timeout_seconds: int = 30):
+        try:
+            import gi  # type: ignore
+
+            gi.require_version("GLib", "2.0")
+            gi.require_version("Gio", "2.0")
+            from gi.repository import GLib, Gio  # type: ignore
+        except Exception as exc:  # pragma: no cover - depends on logged-in desktop.
+            raise PortalInputUnavailable(f"gi.repository Gio is required for xdg-desktop-portal: {exc}") from exc
+        self.GLib = GLib
+        self.Gio = Gio
+        self.bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+        if not self.bus:
+            raise PortalInputUnavailable("Could not connect to the session bus")
+        self.timeout_seconds = timeout_seconds
+
+    def _sender_path_fragment(self) -> str:
+        return self.bus.get_unique_name()[1:].replace(".", "_")
+
+    def _variant_value(self, value: object):
+        if isinstance(value, bool):
+            return self.GLib.Variant("b", value)
+        if isinstance(value, int):
+            return self.GLib.Variant("u", value)
+        if isinstance(value, str):
+            return self.GLib.Variant("s", value)
+        return value
+
+    def _variant_args(self, signature: str, args: tuple):
+        converted = []
+        for arg in args:
+            if isinstance(arg, dict):
+                converted.append({key: self._variant_value(value) for key, value in arg.items()})
+            else:
+                converted.append(arg)
+        return self.GLib.Variant(signature, tuple(converted))
+
+    def _unpack(self, value: object) -> object:
+        if hasattr(value, "unpack"):
+            return self._unpack(value.unpack())
+        if isinstance(value, dict):
+            return {key: self._unpack(item) for key, item in value.items()}
+        if isinstance(value, (list, tuple)):
+            return type(value)(self._unpack(item) for item in value)
+        return value
+
+    def request(self, interface: str, method: str, signature: str, args: tuple):
+        options_index = next((index for index, arg in enumerate(args) if isinstance(arg, dict)), None)
+        if options_index is None:
+            raise PortalInputUnavailable(f"{method} does not expose a portal options dictionary")
+
+        token = "peekaboo_" + uuid.uuid4().hex
+        mutable_args = list(args)
+        options = dict(mutable_args[options_index])
+        options["handle_token"] = token
+        mutable_args[options_index] = options
+        request_path = f"/org/freedesktop/portal/desktop/request/{self._sender_path_fragment()}/{token}"
+
+        loop = self.GLib.MainLoop()
+        result: dict[str, object] = {}
+        error_message: str | None = None
+
+        def on_signal(connection, sender_name, object_path, interface_name, signal_name, parameters, user_data):
+            nonlocal result, error_message
+            if object_path != request_path:
+                return
+            try:
+                response, response_results = parameters.unpack()
+                if response == 0:
+                    result = self._unpack(response_results)  # type: ignore[assignment]
+                elif response == 1:
+                    error_message = "Portal request was cancelled"
+                else:
+                    error_message = f"Portal request failed with response code {response}"
+            except Exception as exc:  # noqa: BLE001
+                error_message = f"Could not parse portal response: {exc}"
+            finally:
+                loop.quit()
+
+        sub_id = self.bus.signal_subscribe(
+            "org.freedesktop.portal.Desktop",
+            "org.freedesktop.portal.Request",
+            "Response",
+            request_path,
+            None,
+            self.Gio.DBusSignalFlags.NONE,
+            on_signal,
+            None,
+        )
+
+        try:
+            self.bus.call_sync(
+                "org.freedesktop.portal.Desktop",
+                "/org/freedesktop/portal/desktop",
+                interface,
+                method,
+                self._variant_args(signature, tuple(mutable_args)),
+                None,
+                self.Gio.DBusCallFlags.NONE,
+                -1,
+                None,
+            )
+        except Exception as exc:
+            self.bus.signal_unsubscribe(sub_id)
+            raise PortalInputUnavailable(f"Portal {method} call failed: {exc}") from exc
+
+        def on_timeout():
+            nonlocal error_message
+            error_message = "Portal request timed out"
+            loop.quit()
+            return False
+
+        timeout_id = self.GLib.timeout_add_seconds(self.timeout_seconds, on_timeout)
+        loop.run()
+        self.bus.signal_unsubscribe(sub_id)
+        if timeout_id > 0:
+            self.GLib.source_remove(timeout_id)
+        if error_message:
+            raise PortalInputUnavailable(error_message)
+        return result
+
+    def call(self, interface: str, method: str, signature: str, args: tuple) -> None:
+        try:
+            self.bus.call_sync(
+                "org.freedesktop.portal.Desktop",
+                "/org/freedesktop/portal/desktop",
+                interface,
+                method,
+                self._variant_args(signature, args),
+                None,
+                self.Gio.DBusCallFlags.NONE,
+                -1,
+                None,
+            )
+        except Exception as exc:
+            raise PortalInputUnavailable(f"Portal {method} call failed: {exc}") from exc
+
+
+@dataclass(frozen=True)
+class RemoteDesktopPortalClient:
+    runner: object
+
+    @classmethod
+    def auto(cls) -> "RemoteDesktopPortalClient":
+        return cls(GioPortalRequestRunner())
+
+    def setup_session(self) -> PortalSession:
+        session = self._create_session()
+        self.runner.request(
+            REMOTE_DESKTOP_INTERFACE,
+            "SelectDevices",
+            "(oa{sv})",
+            (session.handle, {"types": KEYBOARD_DEVICE | POINTER_DEVICE, "persist_mode": PERSIST_UNTIL_REVOKED}),
+        )
+        self.runner.request(SCREEN_CAST_INTERFACE, "SelectSources", "(oa{sv})", (session.handle, {"types": MONITOR_SOURCE, "multiple": False}))
+        start = self.runner.request(REMOTE_DESKTOP_INTERFACE, "Start", "(osa{sv})", (session.handle, "", {}))
+        return PortalSession(
+            handle=session.handle,
+            stream_id=_first_stream_id(start.get("streams")),
+            restore_token=_string_or_none(start.get("restore_token")),
+        )
+
+    def start_restored_session(self, restore_token: str, require_stream: bool = False) -> PortalSession:
+        session = self._create_session()
+        self.runner.request(
+            REMOTE_DESKTOP_INTERFACE,
+            "SelectDevices",
+            "(oa{sv})",
+            (session.handle, {"types": KEYBOARD_DEVICE | POINTER_DEVICE, "restore_token": restore_token}),
+        )
+        if require_stream:
+            self.runner.request(SCREEN_CAST_INTERFACE, "SelectSources", "(oa{sv})", (session.handle, {"types": MONITOR_SOURCE, "multiple": False}))
+        start = self.runner.request(REMOTE_DESKTOP_INTERFACE, "Start", "(osa{sv})", (session.handle, "", {}))
+        stream_id = _first_stream_id(start.get("streams"))
+        if require_stream and stream_id is None:
+            raise PortalInputUnavailable("Restored remote-desktop session did not return a screen stream")
+        return PortalSession(handle=session.handle, stream_id=stream_id, restore_token=_string_or_none(start.get("restore_token")))
+
+    def _create_session(self) -> PortalSession:
+        created = self.runner.request(REMOTE_DESKTOP_INTERFACE, "CreateSession", "(a{sv})", ({},))
+        handle = _string_or_none(created.get("session_handle"))
+        if not handle:
+            raise PortalInputUnavailable("Portal did not return a remote-desktop session handle")
+        return PortalSession(handle=handle)
+
+    def notify_pointer_motion_absolute(self, session: PortalSession, x: float, y: float) -> None:
+        if session.stream_id is None:
+            raise PortalInputUnavailable("Absolute pointer input requires a screen stream")
+        self.runner.call(REMOTE_DESKTOP_INTERFACE, "NotifyPointerMotionAbsolute", "(oa{sv}udd)", (session.handle, {}, session.stream_id, x, y))
+
+    def notify_pointer_button(self, session: PortalSession, button: int, pressed: bool) -> None:
+        self.runner.call(REMOTE_DESKTOP_INTERFACE, "NotifyPointerButton", "(oa{sv}iu)", (session.handle, {}, button, 1 if pressed else 0))
+
+    def notify_keyboard_keysym(self, session: PortalSession, keysym: int, pressed: bool) -> None:
+        self.runner.call(REMOTE_DESKTOP_INTERFACE, "NotifyKeyboardKeysym", "(oa{sv}iu)", (session.handle, {}, keysym, 1 if pressed else 0))
+
+    def notify_pointer_axis_discrete(self, session: PortalSession, axis: int, steps: int) -> None:
+        self.runner.call(REMOTE_DESKTOP_INTERFACE, "NotifyPointerAxisDiscrete", "(oa{sv}ui)", (session.handle, {}, axis, steps))
+
+
+def _string_or_none(value: object) -> str | None:
+    return str(value) if value else None
+
+
+def _first_stream_id(streams: object) -> int | None:
+    if not streams:
+        return None
+    if not isinstance(streams, (list, tuple)):
+        return None
+    first = streams[0]
+    if isinstance(first, (list, tuple)) and first:
+        return int(first[0])
+    return None
+
+
+def _keysym_for_key(key: str) -> int:
+    normalized = KEY_NAMES.get(key.lower(), key.lower())
+    if normalized in KEYSYM_MAP:
+        return KEYSYM_MAP[normalized]
+    if len(normalized) == 1:
+        return ord(normalized)
+    raise ValueError(f"Unknown key: {key!r}")
+
+
 @dataclass(frozen=True)
 class GnomeRemoteDesktopBackend:
+    portal: object | None = None
+    token_store: PortalTokenStore = PortalTokenStore()
+
     @classmethod
     def auto(cls) -> "GnomeRemoteDesktopBackend":
         return cls()
 
+    def _portal(self) -> object:
+        return self.portal or RemoteDesktopPortalClient.auto()
+
     def ready(self) -> Readiness:
-        import os
         from peekaboo_linux.platform import detect_desktop, detect_session_type
         if detect_desktop() != "gnome":
             return Readiness(False, "Not on GNOME")
         if detect_session_type() != "wayland":
             return Readiness(False, "Not on Wayland")
-        try:
-            import gi  # type: ignore
-            gi.require_version('Gio', '2.0')
-            from gi.repository import Gio  # type: ignore
-            bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
-            if not bus:
-                return Readiness(False, "No session bus")
-            return Readiness(True, "GNOME RemoteDesktop DBus is available")
-        except Exception as e:
-            return Readiness(False, str(e))
+        if not self.token_store.load():
+            return Readiness(False, "Run `peekaboo permissions setup gnome-input` before using the GNOME portal input backend")
+        return Readiness(True, "gnome-remote-desktop restore token is configured")
 
-    def _call(self, session_path: str, method: str, signature: str, args: tuple) -> None:
-        from gi.repository import Gio, GLib  # type: ignore
-        bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
-        bus.call_sync("org.gnome.Mutter.RemoteDesktop", session_path, "org.gnome.Mutter.RemoteDesktop.Session", method, GLib.Variant(signature, args) if signature else None, None, Gio.DBusCallFlags.NONE, -1, None)
+    def setup(self) -> dict[str, object]:
+        session = self._portal().setup_session()
+        if not session.restore_token:
+            raise PortalInputUnavailable("Portal setup completed without a restore token")
+        self.token_store.save(session.restore_token)
+        return {"backend": "gnome-remote-desktop", "restore_token": "configured", "stream_id": session.stream_id}
 
-    def _with_session(self, func) -> None:
-        from gi.repository import Gio  # type: ignore
-        bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
-        ret = bus.call_sync("org.gnome.Mutter.RemoteDesktop", "/org/gnome/Mutter/RemoteDesktop", "org.gnome.Mutter.RemoteDesktop", "CreateSession", None, None, Gio.DBusCallFlags.NONE, -1, None)
-        session_path = ret.unpack()[0]
-        try:
-            self._call(session_path, "Start", "", ())
-            func(session_path)
-        finally:
-            try:
-                self._call(session_path, "Stop", "", ())
-            except Exception:
-                pass
+    def _session(self, require_stream: bool) -> PortalSession:
+        restore_token = self.token_store.load()
+        if not restore_token:
+            raise PortalInputUnavailable("GNOME portal input restore token is not configured")
+        session = self._portal().start_restored_session(restore_token, require_stream=require_stream)
+        if session.restore_token:
+            self.token_store.save(session.restore_token)
+        return session
 
     def click(self, x: int, y: int) -> None:
-        def do_click(session_path):
-            import time
-            self._call(session_path, "NotifyPointerMotionAbsolute", "(sdd)", ("", float(x), float(y)))
-            time.sleep(0.05)
-            self._call(session_path, "NotifyPointerButton", "(ib)", (272, True))
-            time.sleep(0.05)
-            self._call(session_path, "NotifyPointerButton", "(ib)", (272, False))
-        self._with_session(do_click)
+        portal = self._portal()
+        session = self._session(require_stream=True)
+        portal.notify_pointer_motion_absolute(session, float(x), float(y))
+        portal.notify_pointer_button(session, LEFT_BUTTON, True)
+        portal.notify_pointer_button(session, LEFT_BUTTON, False)
 
     def move(self, x: int, y: int) -> None:
-        def do_move(session_path):
-            self._call(session_path, "NotifyPointerMotionAbsolute", "(sdd)", ("", float(x), float(y)))
-        self._with_session(do_move)
+        portal = self._portal()
+        session = self._session(require_stream=True)
+        portal.notify_pointer_motion_absolute(session, float(x), float(y))
 
     def drag(self, from_x: int, from_y: int, to_x: int, to_y: int) -> None:
-        def do_drag(session_path):
-            import time
-            self._call(session_path, "NotifyPointerMotionAbsolute", "(sdd)", ("", float(from_x), float(from_y)))
-            time.sleep(0.05)
-            self._call(session_path, "NotifyPointerButton", "(ib)", (272, True))
-            time.sleep(0.05)
-            self._call(session_path, "NotifyPointerMotionAbsolute", "(sdd)", ("", float(to_x), float(to_y)))
-            time.sleep(0.05)
-            self._call(session_path, "NotifyPointerButton", "(ib)", (272, False))
-        self._with_session(do_drag)
+        portal = self._portal()
+        session = self._session(require_stream=True)
+        portal.notify_pointer_motion_absolute(session, float(from_x), float(from_y))
+        portal.notify_pointer_button(session, LEFT_BUTTON, True)
+        portal.notify_pointer_motion_absolute(session, float(to_x), float(to_y))
+        portal.notify_pointer_button(session, LEFT_BUTTON, False)
 
     def type(self, text: str) -> None:
-        def do_type(session_path):
-            import time
-            for char in text:
-                keysym = ord(char)
-                self._call(session_path, "NotifyKeyboardKeysym", "(ub)", (keysym, True))
-                time.sleep(0.01)
-                self._call(session_path, "NotifyKeyboardKeysym", "(ub)", (keysym, False))
-                time.sleep(0.01)
-        self._with_session(do_type)
+        portal = self._portal()
+        session = self._session(require_stream=False)
+        for char in text:
+            keysym = ord(char)
+            portal.notify_keyboard_keysym(session, keysym, True)
+            portal.notify_keyboard_keysym(session, keysym, False)
 
     def hotkey(self, keys: list[str]) -> None:
-        # Simplistic keysym mapping for MVP
-        key_map = {"ctrl": 65507, "alt": 65513, "shift": 65505, "super": 65515, "enter": 65293, "esc": 65307, "tab": 65289}
-        def do_hotkey(session_path):
-            import time
-            syms = []
-            for k in keys:
-                lower_k = KEY_NAMES.get(k.lower(), k.lower())
-                syms.append(key_map.get(lower_k, ord(lower_k[0]) if len(lower_k) == 1 else 0))
-            for sym in syms:
-                if sym: self._call(session_path, "NotifyKeyboardKeysym", "(ub)", (sym, True))
-            time.sleep(0.05)
-            for sym in reversed(syms):
-                if sym: self._call(session_path, "NotifyKeyboardKeysym", "(ub)", (sym, False))
-        self._with_session(do_hotkey)
+        portal = self._portal()
+        session = self._session(require_stream=False)
+        syms = [_keysym_for_key(key) for key in keys]
+        for sym in syms:
+            portal.notify_keyboard_keysym(session, sym, True)
+        for sym in reversed(syms):
+            portal.notify_keyboard_keysym(session, sym, False)
 
     def press(self, keys: list[str]) -> None:
         self.hotkey(keys)
 
     def scroll(self, dx: int = 0, dy: int = 0) -> None:
-        def do_scroll(session_path):
-            # flags: 0 = smooth, 1 = discrete
-            self._call(session_path, "NotifyPointerAxis", "(ddu)", (float(dx), float(dy), 1))
-        self._with_session(do_scroll)
+        portal = self._portal()
+        session = self._session(require_stream=False)
+        if dy:
+            portal.notify_pointer_axis_discrete(session, 0, int(dy))
+        if dx:
+            portal.notify_pointer_axis_discrete(session, 1, int(dx))
 
     def swipe(self, dx: int = 0, dy: int = 0) -> None:
         self.scroll(dx, dy)
+
+
+@dataclass(frozen=True)
+class HybridInputBackend:
+    primary: GnomeRemoteDesktopBackend
+    fallback: YdotoolInputBackend
+
+    def ready(self) -> Readiness:
+        primary = self.primary.ready()
+        if primary.ok:
+            return primary
+        fallback = self.fallback.ready()
+        if fallback.ok:
+            return Readiness(True, f"{primary.message}; falling back to ydotool")
+        return Readiness(False, f"{primary.message}; {fallback.message}")
+
+    def _run(self, method: str, *args) -> None:
+        if self.primary.ready().ok:
+            try:
+                getattr(self.primary, method)(*args)
+                return
+            except PortalInputUnavailable:
+                pass
+        if self.fallback.ready().ok:
+            getattr(self.fallback, method)(*args)
+            return
+        raise PortalInputUnavailable(self.ready().message)
+
+    def click(self, x: int, y: int) -> None:
+        self._run("click", x, y)
+
+    def move(self, x: int, y: int) -> None:
+        self._run("move", x, y)
+
+    def drag(self, from_x: int, from_y: int, to_x: int, to_y: int) -> None:
+        self._run("drag", from_x, from_y, to_x, to_y)
+
+    def type(self, text: str) -> None:
+        self._run("type", text)
+
+    def hotkey(self, keys: list[str]) -> None:
+        self._run("hotkey", keys)
+
+    def press(self, keys: list[str]) -> None:
+        self._run("press", keys)
+
+    def scroll(self, dx: int = 0, dy: int = 0) -> None:
+        self._run("scroll", dx, dy)
+
+    def swipe(self, dx: int = 0, dy: int = 0) -> None:
+        self._run("swipe", dx, dy)
 
 
 @dataclass(frozen=True)
@@ -305,9 +622,7 @@ class InputManager:
     def auto(cls) -> object:
         from peekaboo_linux.platform import detect_desktop, detect_session_type
         if detect_desktop() == "gnome" and detect_session_type() == "wayland":
-            gnome = GnomeRemoteDesktopBackend.auto()
-            if gnome.ready().ok:
-                return gnome
+            return HybridInputBackend(primary=GnomeRemoteDesktopBackend.auto(), fallback=YdotoolInputBackend.auto())
         ydotool = YdotoolInputBackend.auto()
         if ydotool.ready().ok:
             return ydotool
