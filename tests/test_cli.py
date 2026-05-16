@@ -23,7 +23,8 @@ class FakeCaptureManager:
 
 
 @pytest.fixture(autouse=True)
-def configured_ydotool(monkeypatch):
+def configured_ydotool(monkeypatch, tmp_path):
+    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "state"))
     monkeypatch.setattr(input_backend, "_ydotoold_running", lambda: True, raising=False)
     monkeypatch.setattr(input_backend, "_uinput_available", lambda: True, raising=False)
 

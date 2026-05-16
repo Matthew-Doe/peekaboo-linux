@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 from contextlib import contextmanager
+import ast
 import os
 import socket
+import subprocess
 from pathlib import Path
 import time
 import uuid
@@ -25,12 +27,53 @@ def suppress_native_stderr():
 def discover_atspi_bus_address(runtime_dir: str | Path | None = None) -> str | None:
     root = Path(runtime_dir or os.environ.get("XDG_RUNTIME_DIR", ""))
     if not root:
-        return None
+        return _query_atspi_bus_address()
     atspi_dir = root / "at-spi"
     sockets = sorted(atspi_dir.glob("bus_*"))
-    if not sockets:
+    for socket_path in reversed(sockets):
+        address = f"unix:path={socket_path}"
+        if _address_connectable(address):
+            return address
+    return _query_atspi_bus_address()
+
+
+def _address_connectable(address: str | None) -> bool:
+    if not address or not address.startswith("unix:path="):
+        return False
+    path = address.removeprefix("unix:path=")
+    try:
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
+            client.settimeout(0.2)
+            client.connect(path)
+    except OSError:
+        return False
+    return True
+
+
+def _query_atspi_bus_address() -> str | None:
+    try:
+        result = subprocess.run(
+            [
+                "gdbus",
+                "call",
+                "--session",
+                "--dest",
+                "org.a11y.Bus",
+                "--object-path",
+                "/org/a11y/bus",
+                "--method",
+                "org.a11y.Bus.GetAddress",
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        parsed = ast.literal_eval(result.stdout.strip())
+    except Exception:
         return None
-    return f"unix:path={sockets[-1]}"
+    if isinstance(parsed, tuple) and parsed and isinstance(parsed[0], str):
+        return parsed[0]
+    return None
 
 
 def ensure_atspi_bus_address() -> str | None:

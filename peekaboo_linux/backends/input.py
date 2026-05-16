@@ -430,7 +430,12 @@ class RemoteDesktopPortalClient:
         return PortalSession(handle=session.handle, stream_id=stream_id, restore_token=_string_or_none(start.get("restore_token")))
 
     def _create_session(self) -> PortalSession:
-        created = self.runner.request(REMOTE_DESKTOP_INTERFACE, "CreateSession", "(a{sv})", ({},))
+        created = self.runner.request(
+            REMOTE_DESKTOP_INTERFACE,
+            "CreateSession",
+            "(a{sv})",
+            ({"session_handle_token": "peekaboo_session_" + uuid.uuid4().hex},),
+        )
         handle = _string_or_none(created.get("session_handle"))
         if not handle:
             raise PortalInputUnavailable("Portal did not return a remote-desktop session handle")

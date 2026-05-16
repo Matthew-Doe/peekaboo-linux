@@ -212,6 +212,7 @@ def test_portal_setup_requests_devices_sources_and_returns_restore_token(tmp_pat
         ("org.freedesktop.portal.ScreenCast", "SelectSources", "(oa{sv})"),
         ("org.freedesktop.portal.RemoteDesktop", "Start", "(osa{sv})"),
     ]
+    assert runner.requests[0]["args"][0]["session_handle_token"].startswith("peekaboo_session_")
     assert runner.requests[1]["args"][1] == {"types": 3, "persist_mode": 2}
     assert runner.requests[2]["args"][1] == {"types": 1, "multiple": False}
 

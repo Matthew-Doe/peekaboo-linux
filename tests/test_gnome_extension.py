@@ -84,3 +84,17 @@ def test_gnome_extension_manager_enable_disable_shell_command(monkeypatch, tmp_p
     assert manager.enable()["enabled"] is True
     assert manager.disable()["enabled"] is False
     assert calls == [["gnome-extensions", "enable", "peekaboo@test"], ["gnome-extensions", "disable", "peekaboo@test"]]
+
+
+def test_gnome_extension_manager_enabled_falls_back_to_gsettings(monkeypatch, tmp_path):
+    def fake_run(command, check, capture_output=False, text=False):
+        if command == ["gnome-extensions", "list", "--enabled"]:
+            raise subprocess.CalledProcessError(2, command, stderr="Failed to connect to GNOME Shell")
+        if command == ["gsettings", "get", "org.gnome.shell", "enabled-extensions"]:
+            return subprocess.CompletedProcess(command, 0, stdout="['peekaboo@test']\n")
+        raise AssertionError(command)
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    manager = GnomeExtensionManager(source_dir=tmp_path, install_dir=tmp_path / "installed", uuid="peekaboo@test")
+
+    assert manager._enabled() is True

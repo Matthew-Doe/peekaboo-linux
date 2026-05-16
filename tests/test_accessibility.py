@@ -1,5 +1,6 @@
 import os
 import socket
+import subprocess
 import sys
 import types
 
@@ -55,12 +56,45 @@ def test_accessibility_desktop_errors_when_no_binding(monkeypatch):
         get_accessibility_desktop()
 
 
-def test_discover_atspi_bus_address_finds_runtime_socket(tmp_path):
+def test_discover_atspi_bus_address_finds_runtime_socket(monkeypatch, tmp_path):
     socket_path = tmp_path / "at-spi" / "bus_1"
     socket_path.parent.mkdir()
     socket_path.touch()
 
+    monkeypatch.setattr("peekaboo_linux.backends.accessibility._address_connectable", lambda address: True)
     assert discover_atspi_bus_address(tmp_path) == f"unix:path={socket_path}"
+
+
+def test_discover_atspi_bus_address_queries_a11y_bus_when_socket_glob_is_empty(monkeypatch, tmp_path):
+    monkeypatch.setattr(
+        subprocess,
+        "run",
+        lambda command, check, capture_output, text: subprocess.CompletedProcess(
+            command,
+            0,
+            stdout="('unix:path=/run/user/1000/at-spi/bus',)\n",
+        ),
+    )
+
+    assert discover_atspi_bus_address(tmp_path) == "unix:path=/run/user/1000/at-spi/bus"
+
+
+def test_discover_atspi_bus_address_ignores_stale_runtime_socket(monkeypatch, tmp_path):
+    socket_path = tmp_path / "at-spi" / "bus_1"
+    socket_path.parent.mkdir()
+    socket_path.touch()
+    monkeypatch.setattr("peekaboo_linux.backends.accessibility._address_connectable", lambda address: False)
+    monkeypatch.setattr(
+        subprocess,
+        "run",
+        lambda command, check, capture_output, text: subprocess.CompletedProcess(
+            command,
+            0,
+            stdout="('unix:path=/run/user/1000/at-spi/bus',)\n",
+        ),
+    )
+
+    assert discover_atspi_bus_address(tmp_path) == "unix:path=/run/user/1000/at-spi/bus"
 
 
 def test_ensure_atspi_bus_address_sets_missing_env(monkeypatch, tmp_path):
@@ -69,6 +103,7 @@ def test_ensure_atspi_bus_address_sets_missing_env(monkeypatch, tmp_path):
     socket_path.touch()
     monkeypatch.delenv("AT_SPI_BUS_ADDRESS", raising=False)
     monkeypatch.setenv("XDG_RUNTIME_DIR", str(tmp_path))
+    monkeypatch.setattr("peekaboo_linux.backends.accessibility._address_connectable", lambda address: True)
 
     assert ensure_atspi_bus_address() == f"unix:path={socket_path}"
     assert os.environ["AT_SPI_BUS_ADDRESS"] == f"unix:path={socket_path}"

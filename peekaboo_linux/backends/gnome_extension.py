@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+import ast
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
@@ -172,13 +173,18 @@ class GnomeExtensionManager:
         return {"enabled": False, "uuid": self.uuid}
 
     def _enabled(self) -> bool:
-        if shutil.which("gnome-extensions") is None:
-            return False
+        if shutil.which("gnome-extensions") is not None:
+            try:
+                result = subprocess.run(["gnome-extensions", "list", "--enabled"], check=True, capture_output=True, text=True)
+                return self.uuid in result.stdout.splitlines()
+            except Exception:
+                pass
         try:
-            result = subprocess.run(["gnome-extensions", "list", "--enabled"], check=True, capture_output=True, text=True)
+            result = subprocess.run(["gsettings", "get", "org.gnome.shell", "enabled-extensions"], check=True, capture_output=True, text=True)
+            enabled = ast.literal_eval(result.stdout.strip())
         except Exception:
             return False
-        return self.uuid in result.stdout.splitlines()
+        return self.uuid in enabled
 
     def status(self) -> dict[str, object]:
         from peekaboo_linux.platform import detect_desktop, detect_session_type
