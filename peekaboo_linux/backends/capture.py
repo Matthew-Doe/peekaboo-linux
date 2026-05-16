@@ -31,7 +31,7 @@ class CaptureBackend:
 
     def capture(self, path: str, area: Bounds | None = None, mode: str = "screen", window_id: str | None = None) -> CaptureResult:
         command = self.command_for(path, area)
-        subprocess.run(command, check=True)
+        subprocess.run(command, check=True, stderr=subprocess.PIPE)
         return CaptureResult(path=path, backend=self.name, mode=mode)
 
 

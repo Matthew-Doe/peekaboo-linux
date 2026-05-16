@@ -21,7 +21,7 @@ def test_ydotool_click_runs_move_then_click(monkeypatch):
     calls = []
     backend = YdotoolInputBackend(binary="/usr/bin/ydotool")
 
-    def fake_run(command, check):
+    def fake_run(command, check, **kwargs):
         calls.append(command)
 
     monkeypatch.setattr("subprocess.run", fake_run)
@@ -32,6 +32,20 @@ def test_ydotool_click_runs_move_then_click(monkeypatch):
         ["/usr/bin/ydotool", "mousemove", "10", "20"],
         ["/usr/bin/ydotool", "click", "1"],
     ]
+
+
+def test_ydotool_run_suppresses_helper_stderr(monkeypatch):
+    calls = []
+    backend = YdotoolInputBackend(binary="/usr/bin/ydotool")
+
+    def fake_run(command, check, **kwargs):
+        calls.append({"command": command, **kwargs})
+
+    monkeypatch.setattr("subprocess.run", fake_run)
+
+    backend.move(10, 20)
+
+    assert calls == [{"command": ["/usr/bin/ydotool", "mousemove", "10", "20"], "stderr": subprocess.PIPE}]
 
 
 def test_ydotool_type_command():

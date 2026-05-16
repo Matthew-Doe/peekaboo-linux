@@ -66,7 +66,11 @@ rtk python3 -m peekaboo_linux.cli scroll --dy -5 --json
 
 On COSMIC, input injection is only expected to work when `ydotoold` is running or direct `/dev/uinput` access is configured for the user. Known unsupported desktop limits should return `unsupported_capability`; unexpected execution failures should be reserved for real command failures.
 
-On GNOME, input is reported through the `gnome-remote-desktop` backend. Coordinate input can still return `unsupported_capability` when Mutter has no active remote-desktop or screencast permission session.
+### GNOME Input Limitation
+
+GNOME Wayland users already run Mutter as their primary desktop compositor; Peekaboo does not require installing or replacing Mutter. The limitation is GNOME's input permission model. The `gnome-remote-desktop` backend can be selected and reported precisely, but Mutter rejects synthetic pointer and keyboard events unless they are tied to an active, permitted remote-desktop or screencast session. In that state, coordinate input should return `unsupported_capability` rather than `command_failed`.
+
+This limitation applies to primary logged-in GNOME desktops as well as headless GNOME harnesses. Screenshot, screen listing, AT-SPI discovery, menus, dialogs, and window listing can still work through `xdg-desktop-portal`, GDK, and AT-SPI while coordinate input remains unavailable.
 
 ## Headless GNOME Harness
 

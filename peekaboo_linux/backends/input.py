@@ -63,14 +63,14 @@ class YdotoolInputBackend:
 
     def click(self, x: int, y: int) -> None:
         for command in self.click_commands(x, y):
-            subprocess.run(command, check=True)
+            self.run(command)
 
     def move_commands(self, x: int, y: int) -> list[list[str]]:
         return [[self.binary or "ydotool", "mousemove", str(x), str(y)]]
 
     def move(self, x: int, y: int) -> None:
         for command in self.move_commands(x, y):
-            subprocess.run(command, check=True)
+            self.run(command)
 
     def drag_commands(self, from_x: int, from_y: int, to_x: int, to_y: int) -> list[list[str]]:
         return [
@@ -82,13 +82,13 @@ class YdotoolInputBackend:
 
     def drag(self, from_x: int, from_y: int, to_x: int, to_y: int) -> None:
         for command in self.drag_commands(from_x, from_y, to_x, to_y):
-            subprocess.run(command, check=True)
+            self.run(command)
 
     def type_command(self, text: str) -> list[str]:
         return [self.binary or "ydotool", "type", text]
 
     def type(self, text: str) -> None:
-        subprocess.run(self.type_command(text), check=True)
+        self.run(self.type_command(text))
 
     def hotkey_command(self, keys: list[str]) -> list[str]:
         known_keys = set(KEY_NAMES) | set("abcdefghijklmnopqrstuvwxyz0123456789")
@@ -101,13 +101,13 @@ class YdotoolInputBackend:
         return [self.binary or "ydotool", "key", "+".join(normalized)]
 
     def hotkey(self, keys: list[str]) -> None:
-        subprocess.run(self.hotkey_command(keys), check=True)
+        self.run(self.hotkey_command(keys))
 
     def press_command(self, keys: list[str]) -> list[str]:
         return self.hotkey_command(keys)
 
     def press(self, keys: list[str]) -> None:
-        subprocess.run(self.press_command(keys), check=True)
+        self.run(self.press_command(keys))
 
     def scroll_commands(self, dx: int = 0, dy: int = 0) -> list[list[str]]:
         commands: list[list[str]] = []
@@ -125,7 +125,7 @@ class YdotoolInputBackend:
 
     def scroll(self, dx: int = 0, dy: int = 0) -> None:
         for command in self.scroll_commands(dx, dy):
-            subprocess.run(command, check=True)
+            self.run(command)
 
     def swipe_commands(self, dx: int = 0, dy: int = 0) -> list[list[str]]:
         return self.scroll_commands(dx, dy)
@@ -135,10 +135,10 @@ class YdotoolInputBackend:
 
     def swipe(self, dx: int = 0, dy: int = 0) -> None:
         for command in self.swipe_commands(dx, dy):
-            subprocess.run(command, check=True)
+            self.run(command)
 
     def run(self, command: list[str]) -> None:
-        subprocess.run(command, check=True)
+        subprocess.run(command, check=True, stderr=subprocess.PIPE)
 
 
 @dataclass(frozen=True)

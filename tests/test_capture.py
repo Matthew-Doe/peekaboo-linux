@@ -50,6 +50,21 @@ def test_grim_area_capture_crops_geometry():
     ]
 
 
+def test_subprocess_capture_suppresses_helper_stderr(monkeypatch):
+    calls = []
+    backend = GrimBackend(binary="/usr/bin/grim")
+
+    def fake_run(command, check, **kwargs):
+        calls.append({"command": command, **kwargs})
+        return subprocess.CompletedProcess(command, 0)
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+
+    backend.capture("/tmp/cap.png")
+
+    assert calls == [{"command": ["/usr/bin/grim", "/tmp/cap.png"], "stderr": subprocess.PIPE}]
+
+
 def test_x11_capture_records_requested_area(monkeypatch, tmp_path):
     calls = []
 

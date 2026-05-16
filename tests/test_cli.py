@@ -56,7 +56,7 @@ def test_permissions_status_accepts_precise_portal_backend(capsys):
 def test_type_invokes_input_backend(monkeypatch, capsys):
     calls = []
 
-    def fake_run(command, check):
+    def fake_run(command, check, **kwargs):
         calls.append(command)
         return subprocess.CompletedProcess(command, 0)
 
@@ -73,7 +73,7 @@ def test_type_invokes_input_backend(monkeypatch, capsys):
 def test_click_invokes_absolute_coordinates(monkeypatch, capsys):
     calls = []
 
-    def fake_run(command, check):
+    def fake_run(command, check, **kwargs):
         calls.append(command)
         return subprocess.CompletedProcess(command, 0)
 
@@ -101,7 +101,7 @@ def test_click_on_uses_latest_snapshot(monkeypatch, tmp_path, capsys):
     store = SnapshotStore(tmp_path)
     store.save(snapshot)
 
-    def fake_run(command, check):
+    def fake_run(command, check, **kwargs):
         calls.append(command)
         return subprocess.CompletedProcess(command, 0)
 
@@ -129,7 +129,7 @@ def test_type_on_resolves_latest_snapshot_element(monkeypatch, tmp_path, capsys)
     store = SnapshotStore(tmp_path)
     store.save(snapshot)
 
-    def fake_run(command, check):
+    def fake_run(command, check, **kwargs):
         calls.append(command)
         return subprocess.CompletedProcess(command, 0)
 
@@ -303,7 +303,7 @@ def test_click_requires_target_or_coordinates(capsys):
 def test_hotkey_invokes_input_backend(monkeypatch, capsys):
     calls = []
 
-    def fake_run(command, check):
+    def fake_run(command, check, **kwargs):
         calls.append(command)
         return subprocess.CompletedProcess(command, 0)
 
@@ -320,7 +320,7 @@ def test_hotkey_invokes_input_backend(monkeypatch, capsys):
 def test_press_alias_invokes_input_backend(monkeypatch, capsys):
     calls = []
 
-    def fake_run(command, check):
+    def fake_run(command, check, **kwargs):
         calls.append(command)
         return subprocess.CompletedProcess(command, 0)
 
@@ -337,7 +337,7 @@ def test_press_alias_invokes_input_backend(monkeypatch, capsys):
 def test_move_invokes_input_backend(monkeypatch, capsys):
     calls = []
 
-    def fake_run(command, check):
+    def fake_run(command, check, **kwargs):
         calls.append(command)
         return subprocess.CompletedProcess(command, 0)
 
@@ -389,7 +389,7 @@ def test_input_backend_runtime_failure_returns_unsupported(monkeypatch, capsys):
 def test_drag_invokes_input_backend(monkeypatch, capsys):
     calls = []
 
-    def fake_run(command, check):
+    def fake_run(command, check, **kwargs):
         calls.append(command)
         return subprocess.CompletedProcess(command, 0)
 
@@ -408,7 +408,7 @@ def test_drag_invokes_input_backend(monkeypatch, capsys):
 def test_scroll_invokes_input_backend(monkeypatch, capsys):
     calls = []
 
-    def fake_run(command, check):
+    def fake_run(command, check, **kwargs):
         calls.append(command)
         return subprocess.CompletedProcess(command, 0)
 
