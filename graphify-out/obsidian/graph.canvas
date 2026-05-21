@@ -1,0 +1,2884 @@
+{
+  "nodes": [
+    {
+      "id": "g0",
+      "type": "group",
+      "label": "Capture Backends",
+      "x": 0,
+      "y": 0,
+      "width": 1320,
+      "height": 1120,
+      "color": "1"
+    },
+    {
+      "id": "n_backends_capture_capturebackend_capture",
+      "type": "file",
+      "file": ".capture().md",
+      "x": 20,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_capture_capturemanager_capture",
+      "type": "file",
+      "file": ".capture()_2.md",
+      "x": 220,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_capture_cosmicscreenshotbackend_capture",
+      "type": "file",
+      "file": ".capture()_1.md",
+      "x": 420,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_models_bounds_center",
+      "type": "file",
+      "file": ".center().md",
+      "x": 20,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_capture_capturebackend_command_for",
+      "type": "file",
+      "file": ".command_for().md",
+      "x": 220,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_capture_cosmicscreenshotbackend_command_for",
+      "type": "file",
+      "file": ".command_for()_2.md",
+      "x": 420,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_capture_grimbackend_command_for",
+      "type": "file",
+      "file": ".command_for()_1.md",
+      "x": 20,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_capture_xdgportalbackend_command_for",
+      "type": "file",
+      "file": ".command_for()_3.md",
+      "x": 220,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_models_bounds_to_dict",
+      "type": "file",
+      "file": ".to_dict().md",
+      "x": 420,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_models_captureresult_to_dict",
+      "type": "file",
+      "file": ".to_dict()_2.md",
+      "x": 20,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_models_bounds",
+      "type": "file",
+      "file": "Bounds.md",
+      "x": 220,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_capture_capturebackend",
+      "type": "file",
+      "file": "CaptureBackend.md",
+      "x": 420,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_capture_captureerror",
+      "type": "file",
+      "file": "CaptureError.md",
+      "x": 20,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_capture_capturemanager",
+      "type": "file",
+      "file": "CaptureManager.md",
+      "x": 220,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_models_captureresult",
+      "type": "file",
+      "file": "CaptureResult.md",
+      "x": 420,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_capture_cosmicscreenshotbackend",
+      "type": "file",
+      "file": "CosmicScreenshotBackend.md",
+      "x": 20,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_capture_grimbackend",
+      "type": "file",
+      "file": "GrimBackend.md",
+      "x": 220,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_capture_xdgportalbackend",
+      "type": "file",
+      "file": "XdgPortalBackend.md",
+      "x": 420,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_capture_auto",
+      "type": "file",
+      "file": "auto().md",
+      "x": 20,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_backends_capture_py",
+      "type": "file",
+      "file": "capture.py.md",
+      "x": 220,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_capture_py",
+      "type": "file",
+      "file": "test_capture.py.md",
+      "x": 420,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_capture_test_capture_auto_order_prefers_cosmic_on_cosmic",
+      "type": "file",
+      "file": "test_capture_auto_order_prefers_cosmic_on_cosmic().md",
+      "x": 20,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_capture_test_capture_auto_order_uses_grim_when_not_cosmic",
+      "type": "file",
+      "file": "test_capture_auto_order_uses_grim_when_not_cosmic().md",
+      "x": 220,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_capture_test_capture_manager_skips_cosmic_for_stdout",
+      "type": "file",
+      "file": "test_capture_manager_skips_cosmic_for_stdout().md",
+      "x": 420,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_capture_test_cosmic_screenshot_command_writes_path",
+      "type": "file",
+      "file": "test_cosmic_screenshot_command_writes_path().md",
+      "x": 20,
+      "y": 720,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_capture_test_cosmic_screenshot_suppresses_helper_stdout",
+      "type": "file",
+      "file": "test_cosmic_screenshot_suppresses_helper_stdout().md",
+      "x": 220,
+      "y": 720,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_capture_test_grim_area_capture_crops_geometry",
+      "type": "file",
+      "file": "test_grim_area_capture_crops_geometry().md",
+      "x": 420,
+      "y": 720,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_capture_test_grim_screen_command_stdout",
+      "type": "file",
+      "file": "test_grim_screen_command_stdout().md",
+      "x": 20,
+      "y": 800,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g1",
+      "type": "group",
+      "label": "Data Models",
+      "x": 1400,
+      "y": 0,
+      "width": 1100,
+      "height": 920,
+      "color": "2"
+    },
+    {
+      "id": "n_peekaboo_linux_snapshot_snapshotstore_init",
+      "type": "file",
+      "file": ".__init__().md",
+      "x": 1420,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_snapshot_snapshotstore_load",
+      "type": "file",
+      "file": ".load().md",
+      "x": 1620,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_snapshot_snapshotstore_save",
+      "type": "file",
+      "file": ".save().md",
+      "x": 1820,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_models_appinfo_to_dict",
+      "type": "file",
+      "file": ".to_dict()_5.md",
+      "x": 1420,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_models_screeninfo_to_dict",
+      "type": "file",
+      "file": ".to_dict()_1.md",
+      "x": 1620,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_models_snapshot_to_dict",
+      "type": "file",
+      "file": ".to_dict()_4.md",
+      "x": 1820,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_models_uielement_to_dict",
+      "type": "file",
+      "file": ".to_dict()_3.md",
+      "x": 1420,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_models_windowinfo_to_dict",
+      "type": "file",
+      "file": ".to_dict()_6.md",
+      "x": 1620,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_models_appinfo",
+      "type": "file",
+      "file": "AppInfo.md",
+      "x": 1820,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_models_screeninfo",
+      "type": "file",
+      "file": "ScreenInfo.md",
+      "x": 1420,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_models_snapshot",
+      "type": "file",
+      "file": "Snapshot.md",
+      "x": 1620,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_snapshot_snapshotstore",
+      "type": "file",
+      "file": "SnapshotStore.md",
+      "x": 1820,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_models_uielement",
+      "type": "file",
+      "file": "UIElement.md",
+      "x": 1420,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_snapshot_flatten",
+      "type": "file",
+      "file": "_flatten().md",
+      "x": 1620,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_snapshot_snapshot",
+      "type": "file",
+      "file": "_snapshot().md",
+      "x": 1820,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_snapshot_default_snapshot_root",
+      "type": "file",
+      "file": "default_snapshot_root().md",
+      "x": 1420,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_models_from_dict",
+      "type": "file",
+      "file": "from_dict().md",
+      "x": 1620,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_models_py",
+      "type": "file",
+      "file": "models.py.md",
+      "x": 1820,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_snapshot_resolve_element",
+      "type": "file",
+      "file": "resolve_element().md",
+      "x": 1420,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_snapshot_py",
+      "type": "file",
+      "file": "snapshot.py.md",
+      "x": 1620,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_snapshot_test_resolve_element_prefers_id_then_unique_label",
+      "type": "file",
+      "file": "test_resolve_element_prefers_id_then_unique_label().md",
+      "x": 1820,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_snapshot_test_resolve_element_rejects_ambiguous_label",
+      "type": "file",
+      "file": "test_resolve_element_rejects_ambiguous_label().md",
+      "x": 1420,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_snapshot_py",
+      "type": "file",
+      "file": "test_snapshot.py.md",
+      "x": 1620,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_snapshot_test_snapshot_store_round_trips_json",
+      "type": "file",
+      "file": "test_snapshot_store_round_trips_json().md",
+      "x": 1820,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g2",
+      "type": "group",
+      "label": "Input Backend",
+      "x": 2580,
+      "y": 0,
+      "width": 1100,
+      "height": 920,
+      "color": "3"
+    },
+    {
+      "id": "n_backends_input_ydotoolinputbackend_click",
+      "type": "file",
+      "file": ".click().md",
+      "x": 2600,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_input_ydotoolinputbackend_click_commands",
+      "type": "file",
+      "file": ".click_commands().md",
+      "x": 2800,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_input_ydotoolinputbackend_hotkey_command",
+      "type": "file",
+      "file": ".hotkey_command().md",
+      "x": 3000,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_input_ydotoolinputbackend_ready",
+      "type": "file",
+      "file": ".ready().md",
+      "x": 2600,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_input_ydotoolinputbackend_run",
+      "type": "file",
+      "file": ".run().md",
+      "x": 2800,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_input_ydotoolinputbackend_scroll_command",
+      "type": "file",
+      "file": ".scroll_command().md",
+      "x": 3000,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_input_ydotoolinputbackend_type_command",
+      "type": "file",
+      "file": ".type_command().md",
+      "x": 2600,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_input_readiness",
+      "type": "file",
+      "file": "Readiness.md",
+      "x": 2800,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_input_ydotoolinputbackend",
+      "type": "file",
+      "file": "YdotoolInputBackend.md",
+      "x": 3000,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_input_auto",
+      "type": "file",
+      "file": "auto()_2.md",
+      "x": 2600,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_backends_input_py",
+      "type": "file",
+      "file": "input.py.md",
+      "x": 2800,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_input_py",
+      "type": "file",
+      "file": "test_input.py.md",
+      "x": 3000,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_input_test_input_readiness_reports_missing_binary",
+      "type": "file",
+      "file": "test_input_readiness_reports_missing_binary().md",
+      "x": 2600,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_input_test_ydotool_click_command",
+      "type": "file",
+      "file": "test_ydotool_click_command().md",
+      "x": 2800,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_input_test_ydotool_click_runs_move_then_click",
+      "type": "file",
+      "file": "test_ydotool_click_runs_move_then_click().md",
+      "x": 3000,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_input_test_ydotool_click_smoke",
+      "type": "file",
+      "file": "test_ydotool_click_smoke().md",
+      "x": 2600,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_input_test_ydotool_hotkey_command_uses_legacy_key_surface",
+      "type": "file",
+      "file": "test_ydotool_hotkey_command_uses_legacy_key_surface().md",
+      "x": 2800,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_input_test_ydotool_hotkey_invalid_key_raises_error",
+      "type": "file",
+      "file": "test_ydotool_hotkey_invalid_key_raises_error().md",
+      "x": 3000,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_input_test_ydotool_hotkey_normalizes_return_to_enter",
+      "type": "file",
+      "file": "test_ydotool_hotkey_normalizes_return_to_enter().md",
+      "x": 2600,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_input_test_ydotool_hotkey_supports_browser_address_shortcut",
+      "type": "file",
+      "file": "test_ydotool_hotkey_supports_browser_address_shortcut().md",
+      "x": 2800,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_input_test_ydotool_scroll_command",
+      "type": "file",
+      "file": "test_ydotool_scroll_command().md",
+      "x": 3000,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_input_test_ydotool_type_command",
+      "type": "file",
+      "file": "test_ydotool_type_command().md",
+      "x": 2600,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g3",
+      "type": "group",
+      "label": "Accessibility Tree",
+      "x": 3760,
+      "y": 0,
+      "width": 1100,
+      "height": 820,
+      "color": "4"
+    },
+    {
+      "id": "n_runtimeerror",
+      "type": "file",
+      "file": "RuntimeError.md",
+      "x": 3780,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_accessibility_child_at",
+      "type": "file",
+      "file": "_child_at().md",
+      "x": 3980,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_accessibility_child_count",
+      "type": "file",
+      "file": "_child_count().md",
+      "x": 4180,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_accessibility_name",
+      "type": "file",
+      "file": "_name().md",
+      "x": 3780,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_accessibility_role",
+      "type": "file",
+      "file": "_role().md",
+      "x": 3980,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_backends_accessibility_py",
+      "type": "file",
+      "file": "accessibility.py.md",
+      "x": 4180,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_accessibility_assert_atspi_bus_connectable",
+      "type": "file",
+      "file": "assert_atspi_bus_connectable().md",
+      "x": 3780,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_accessibility_discover_atspi_bus_address",
+      "type": "file",
+      "file": "discover_atspi_bus_address().md",
+      "x": 3980,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_accessibility_ensure_atspi_bus_address",
+      "type": "file",
+      "file": "ensure_atspi_bus_address().md",
+      "x": 4180,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_accessibility_get_accessibility_desktop",
+      "type": "file",
+      "file": "get_accessibility_desktop().md",
+      "x": 3780,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_accessibility_snapshot_accessibility_tree",
+      "type": "file",
+      "file": "snapshot_accessibility_tree().md",
+      "x": 3980,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_accessibility_suppress_native_stderr",
+      "type": "file",
+      "file": "suppress_native_stderr().md",
+      "x": 4180,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_accessibility_py",
+      "type": "file",
+      "file": "test_accessibility.py.md",
+      "x": 3780,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_accessibility_test_accessibility_desktop_errors_when_no_binding",
+      "type": "file",
+      "file": "test_accessibility_desktop_errors_when_no_binding().md",
+      "x": 3980,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_accessibility_test_accessibility_desktop_uses_gi_atspi_when_pyatspi_missing",
+      "type": "file",
+      "file": "test_accessibility_desktop_uses_gi_atspi_when_pyatspi_missing().md",
+      "x": 4180,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_accessibility_test_assert_atspi_bus_connectable_reports_blocked_socket",
+      "type": "file",
+      "file": "test_assert_atspi_bus_connectable_reports_blocked_socket().md",
+      "x": 3780,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_accessibility_test_discover_atspi_bus_address_finds_runtime_socket",
+      "type": "file",
+      "file": "test_discover_atspi_bus_address_finds_runtime_socket().md",
+      "x": 3980,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_accessibility_test_ensure_atspi_bus_address_sets_missing_env",
+      "type": "file",
+      "file": "test_ensure_atspi_bus_address_sets_missing_env().md",
+      "x": 4180,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_accessibility_test_suppress_native_stderr_hides_fd_level_noise",
+      "type": "file",
+      "file": "test_suppress_native_stderr_hides_fd_level_noise().md",
+      "x": 3780,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g4",
+      "type": "group",
+      "label": "CLI Windows Results",
+      "x": 0,
+      "y": 1200,
+      "width": 880,
+      "height": 620,
+      "color": "5"
+    },
+    {
+      "id": "n_peekaboo_linux_models_windowinfo",
+      "type": "file",
+      "file": "WindowInfo.md",
+      "x": 20,
+      "y": 1280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_cli_print",
+      "type": "file",
+      "file": "_print().md",
+      "x": 220,
+      "y": 1280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_cli_build_parser",
+      "type": "file",
+      "file": "build_parser().md",
+      "x": 420,
+      "y": 1280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_cli_py",
+      "type": "file",
+      "file": "cli.py.md",
+      "x": 20,
+      "y": 1360,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_result_error",
+      "type": "file",
+      "file": "error().md",
+      "x": 220,
+      "y": 1360,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_windows_list_apps",
+      "type": "file",
+      "file": "list_apps().md",
+      "x": 420,
+      "y": 1360,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_windows_list_windows",
+      "type": "file",
+      "file": "list_windows().md",
+      "x": 20,
+      "y": 1440,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_cli_main",
+      "type": "file",
+      "file": "main().md",
+      "x": 220,
+      "y": 1440,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_result_ok",
+      "type": "file",
+      "file": "ok().md",
+      "x": 420,
+      "y": 1440,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_result_py",
+      "type": "file",
+      "file": "result.py.md",
+      "x": 20,
+      "y": 1520,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_models_test_bounds_center_and_element_serialization",
+      "type": "file",
+      "file": "test_bounds_center_and_element_serialization().md",
+      "x": 220,
+      "y": 1520,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_models_test_json_envelope_error",
+      "type": "file",
+      "file": "test_json_envelope_error().md",
+      "x": 420,
+      "y": 1520,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_models_test_json_envelope_success",
+      "type": "file",
+      "file": "test_json_envelope_success().md",
+      "x": 20,
+      "y": 1600,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_models_py",
+      "type": "file",
+      "file": "test_models.py.md",
+      "x": 220,
+      "y": 1600,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_backends_windows_py",
+      "type": "file",
+      "file": "windows.py.md",
+      "x": 420,
+      "y": 1600,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g5",
+      "type": "group",
+      "label": "Project Overview",
+      "x": 1400,
+      "y": 1200,
+      "width": 880,
+      "height": 620,
+      "color": "6"
+    },
+    {
+      "id": "n_readme_cosmic_wayland_target",
+      "type": "file",
+      "file": "COSMIC Wayland Target.md",
+      "x": 1420,
+      "y": 1280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_readme_development_checks",
+      "type": "file",
+      "file": "Development Checks.md",
+      "x": 1620,
+      "y": 1280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_readme_input_control",
+      "type": "file",
+      "file": "Input Control Commands.md",
+      "x": 1820,
+      "y": 1280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_readme_linux_desktop_automation",
+      "type": "file",
+      "file": "Linux Desktop Automation.md",
+      "x": 1420,
+      "y": 1360,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_readme_mvp_commands",
+      "type": "file",
+      "file": "MVP Commands.md",
+      "x": 1620,
+      "y": 1360,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_readme_node_mcp_adapter",
+      "type": "file",
+      "file": "Node 22 MCP Adapter.md",
+      "x": 1820,
+      "y": 1360,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_readme_peekaboo_linux",
+      "type": "file",
+      "file": "Peekaboo Linux.md",
+      "x": 1420,
+      "y": 1440,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_readme_python_cli",
+      "type": "file",
+      "file": "Python 3.12 CLI.md",
+      "x": 1620,
+      "y": 1440,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_readme_state_listing",
+      "type": "file",
+      "file": "State Listing Commands.md",
+      "x": 1820,
+      "y": 1440,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_readme_visual_perception",
+      "type": "file",
+      "file": "Visual Perception Commands.md",
+      "x": 1420,
+      "y": 1520,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_mcp_js",
+      "type": "file",
+      "file": "peekaboo-mcp.js.md",
+      "x": 1620,
+      "y": 1520,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_peekaboo_mcp_root",
+      "type": "file",
+      "file": "root.md",
+      "x": 1820,
+      "y": 1520,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_peekaboo_mcp_serverpath",
+      "type": "file",
+      "file": "serverPath.md",
+      "x": 1420,
+      "y": 1600,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_peekaboo_mcp_start",
+      "type": "file",
+      "file": "start().md",
+      "x": 1620,
+      "y": 1600,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g6",
+      "type": "group",
+      "label": "MCP Adapter Runtime",
+      "x": 2580,
+      "y": 1200,
+      "width": 880,
+      "height": 620,
+      "color": "1"
+    },
+    {
+      "id": "n_mcp_tools_basecommand",
+      "type": "file",
+      "file": "baseCommand.md",
+      "x": 2600,
+      "y": 1280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_mcp_tools_buildpeekaboocommand",
+      "type": "file",
+      "file": "buildPeekabooCommand().md",
+      "x": 2800,
+      "y": 1280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_mcp_tools_buildpeekabooenv",
+      "type": "file",
+      "file": "buildPeekabooEnv().md",
+      "x": 3000,
+      "y": 1280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_mcp_tools_discoverwaylanddisplay",
+      "type": "file",
+      "file": "discoverWaylandDisplay().md",
+      "x": 2600,
+      "y": 1360,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_mcp_tools_env",
+      "type": "file",
+      "file": "env.md",
+      "x": 2800,
+      "y": 1360,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_mcp_tools_names",
+      "type": "file",
+      "file": "names.md",
+      "x": 3000,
+      "y": 1360,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_mcp_tools_runpeekabootool",
+      "type": "file",
+      "file": "runPeekabooTool().md",
+      "x": 2600,
+      "y": 1440,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_mcp_server_server",
+      "type": "file",
+      "file": "server.md",
+      "x": 2800,
+      "y": 1440,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_mcp_server_js",
+      "type": "file",
+      "file": "server.js.md",
+      "x": 3000,
+      "y": 1440,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_mcp_tools_mjs",
+      "type": "file",
+      "file": "test_mcp_tools.mjs.md",
+      "x": 2600,
+      "y": 1520,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_mcp_tools_tooldefinitions",
+      "type": "file",
+      "file": "toolDefinitions.md",
+      "x": 2800,
+      "y": 1520,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_mcp_tools_js",
+      "type": "file",
+      "file": "tools.js.md",
+      "x": 3000,
+      "y": 1520,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_mcp_server_transport",
+      "type": "file",
+      "file": "transport.md",
+      "x": 2600,
+      "y": 1600,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g7",
+      "type": "group",
+      "label": "Node Package Metadata",
+      "x": 3760,
+      "y": 1200,
+      "width": 880,
+      "height": 520,
+      "color": "2"
+    },
+    {
+      "id": "n_peekaboo_linux_package_dependencies_modelcontextprotocol_sdk",
+      "type": "file",
+      "file": "@modelcontextprotocolsdk.md",
+      "x": 3780,
+      "y": 1280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_package_bin",
+      "type": "file",
+      "file": "bin.md",
+      "x": 3980,
+      "y": 1280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_package_dependencies",
+      "type": "file",
+      "file": "dependencies.md",
+      "x": 4180,
+      "y": 1280,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_package_engines",
+      "type": "file",
+      "file": "engines.md",
+      "x": 3780,
+      "y": 1360,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_package_name",
+      "type": "file",
+      "file": "name.md",
+      "x": 3980,
+      "y": 1360,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_package_engines_node",
+      "type": "file",
+      "file": "node.md",
+      "x": 4180,
+      "y": 1360,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_package_json",
+      "type": "file",
+      "file": "package.json.md",
+      "x": 3780,
+      "y": 1440,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_package_bin_peekaboo_linux_mcp",
+      "type": "file",
+      "file": "peekaboo-linux-mcp.md",
+      "x": 3980,
+      "y": 1440,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_package_scripts",
+      "type": "file",
+      "file": "scripts.md",
+      "x": 4180,
+      "y": 1440,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_package_scripts_test",
+      "type": "file",
+      "file": "test.md",
+      "x": 3780,
+      "y": 1520,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_package_type",
+      "type": "file",
+      "file": "type.md",
+      "x": 3980,
+      "y": 1520,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_package_version",
+      "type": "file",
+      "file": "version.md",
+      "x": 4180,
+      "y": 1520,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g8",
+      "type": "group",
+      "label": "Permission Checks",
+      "x": 0,
+      "y": 1900,
+      "width": 660,
+      "height": 420,
+      "color": "3"
+    },
+    {
+      "id": "n_peekaboo_linux_permissions_check",
+      "type": "file",
+      "file": "_check().md",
+      "x": 20,
+      "y": 1980,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_permissions_gi_atspi_importable",
+      "type": "file",
+      "file": "_gi_atspi_importable().md",
+      "x": 220,
+      "y": 1980,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_permissions_collect_permissions",
+      "type": "file",
+      "file": "collect_permissions().md",
+      "x": 420,
+      "y": 1980,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_permissions_detect_atspi_binding",
+      "type": "file",
+      "file": "detect_atspi_binding().md",
+      "x": 20,
+      "y": 2060,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_permissions_py",
+      "type": "file",
+      "file": "permissions.py.md",
+      "x": 220,
+      "y": 2060,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_permissions_test_detect_atspi_binding_accepts_gi_fallback",
+      "type": "file",
+      "file": "test_detect_atspi_binding_accepts_gi_fallback().md",
+      "x": 420,
+      "y": 2060,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_permissions_py",
+      "type": "file",
+      "file": "test_permissions.py.md",
+      "x": 20,
+      "y": 2140,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_permissions_test_permissions_reports_gi_atspi_when_pyatspi_missing",
+      "type": "file",
+      "file": "test_permissions_reports_gi_atspi_when_pyatspi_missing().md",
+      "x": 220,
+      "y": 2140,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_permissions_test_permissions_status_contains_required_checks",
+      "type": "file",
+      "file": "test_permissions_status_contains_required_checks().md",
+      "x": 420,
+      "y": 2140,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g9",
+      "type": "group",
+      "label": "Screen Backend",
+      "x": 1400,
+      "y": 1900,
+      "width": 660,
+      "height": 420,
+      "color": "4"
+    },
+    {
+      "id": "n_backends_screen_cosmicrandrscreenbackend_list_screens",
+      "type": "file",
+      "file": ".list_screens().md",
+      "x": 1420,
+      "y": 1980,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_screen_cosmicrandrscreenbackend",
+      "type": "file",
+      "file": "CosmicRandrScreenBackend.md",
+      "x": 1620,
+      "y": 1980,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_screen_auto",
+      "type": "file",
+      "file": "auto()_1.md",
+      "x": 1820,
+      "y": 1980,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_backends_screen_parse_cosmic_randr",
+      "type": "file",
+      "file": "parse_cosmic_randr().md",
+      "x": 1420,
+      "y": 2060,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_backends_screen_py",
+      "type": "file",
+      "file": "screen.py.md",
+      "x": 1620,
+      "y": 2060,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_screen_test_cosmic_randr_backend_invokes_list",
+      "type": "file",
+      "file": "test_cosmic_randr_backend_invokes_list().md",
+      "x": 1820,
+      "y": 2060,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_screen_test_parse_cosmic_randr_outputs",
+      "type": "file",
+      "file": "test_parse_cosmic_randr_outputs().md",
+      "x": 1420,
+      "y": 2140,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_screen_py",
+      "type": "file",
+      "file": "test_screen.py.md",
+      "x": 1620,
+      "y": 2140,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g10",
+      "type": "group",
+      "label": "CLI Tests",
+      "x": 2580,
+      "y": 1900,
+      "width": 600,
+      "height": 400,
+      "color": "5"
+    },
+    {
+      "id": "n_tests_test_cli_py",
+      "type": "file",
+      "file": "test_cli.py.md",
+      "x": 2600,
+      "y": 1980,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_cli_test_click_invokes_absolute_coordinates",
+      "type": "file",
+      "file": "test_click_invokes_absolute_coordinates().md",
+      "x": 2800,
+      "y": 1980,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_cli_test_permissions_status_json_outputs_envelope",
+      "type": "file",
+      "file": "test_permissions_status_json_outputs_envelope().md",
+      "x": 3000,
+      "y": 1980,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tests_test_cli_test_type_invokes_input_backend",
+      "type": "file",
+      "file": "test_type_invokes_input_backend().md",
+      "x": 2600,
+      "y": 2060,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g11",
+      "type": "group",
+      "label": "Backend Package",
+      "x": 3760,
+      "y": 1900,
+      "width": 600,
+      "height": 400,
+      "color": "6"
+    },
+    {
+      "id": "n_backends_init_rationale_1",
+      "type": "file",
+      "file": "Backend implementations for capture, screen, accessibility, input, and windows..md",
+      "x": 3780,
+      "y": 1980,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_backends_init_py",
+      "type": "file",
+      "file": "__init__.py_1.md",
+      "x": 3980,
+      "y": 1980,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g12",
+      "type": "group",
+      "label": "Package Root",
+      "x": 0,
+      "y": 2400,
+      "width": 600,
+      "height": 400,
+      "color": "1"
+    },
+    {
+      "id": "n_peekaboo_linux_init_rationale_1",
+      "type": "file",
+      "file": "Peekaboo Linux automation package..md",
+      "x": 20,
+      "y": 2480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_peekaboo_linux_init_py",
+      "type": "file",
+      "file": "__init__.py.md",
+      "x": 220,
+      "y": 2480,
+      "width": 180,
+      "height": 60
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_peekaboo_mcp_js_peekaboo_linux_peekaboo_mcp_root",
+      "fromNode": "n_peekaboo_mcp_js",
+      "toNode": "n_peekaboo_linux_peekaboo_mcp_root",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_mcp_js_peekaboo_linux_peekaboo_mcp_serverpath",
+      "fromNode": "n_peekaboo_mcp_js",
+      "toNode": "n_peekaboo_linux_peekaboo_mcp_serverpath",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_mcp_js_peekaboo_linux_peekaboo_mcp_start",
+      "fromNode": "n_peekaboo_mcp_js",
+      "toNode": "n_peekaboo_linux_peekaboo_mcp_start",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_mcp_js_readme_node_mcp_adapter",
+      "fromNode": "n_peekaboo_mcp_js",
+      "toNode": "n_readme_node_mcp_adapter",
+      "label": "references [INFERRED]"
+    },
+    {
+      "id": "e_package_json_peekaboo_linux_package_name",
+      "fromNode": "n_package_json",
+      "toNode": "n_peekaboo_linux_package_name",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_package_json_peekaboo_linux_package_version",
+      "fromNode": "n_package_json",
+      "toNode": "n_peekaboo_linux_package_version",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_package_json_peekaboo_linux_package_type",
+      "fromNode": "n_package_json",
+      "toNode": "n_peekaboo_linux_package_type",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_package_json_peekaboo_linux_package_bin",
+      "fromNode": "n_package_json",
+      "toNode": "n_peekaboo_linux_package_bin",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_package_json_peekaboo_linux_package_scripts",
+      "fromNode": "n_package_json",
+      "toNode": "n_peekaboo_linux_package_scripts",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_package_json_peekaboo_linux_package_engines",
+      "fromNode": "n_package_json",
+      "toNode": "n_peekaboo_linux_package_engines",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_package_json_peekaboo_linux_package_dependencies",
+      "fromNode": "n_package_json",
+      "toNode": "n_peekaboo_linux_package_dependencies",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_package_json_readme_development_checks",
+      "fromNode": "n_package_json",
+      "toNode": "n_readme_development_checks",
+      "label": "references [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_package_bin_peekaboo_linux_package_bin_peekaboo_linux_mcp",
+      "fromNode": "n_peekaboo_linux_package_bin",
+      "toNode": "n_peekaboo_linux_package_bin_peekaboo_linux_mcp",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_package_scripts_peekaboo_linux_package_scripts_test",
+      "fromNode": "n_peekaboo_linux_package_scripts",
+      "toNode": "n_peekaboo_linux_package_scripts_test",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_package_engines_peekaboo_linux_package_engines_node",
+      "fromNode": "n_peekaboo_linux_package_engines",
+      "toNode": "n_peekaboo_linux_package_engines_node",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_package_dependencies_peekaboo_linux_package_dependencies_modelcontextprotocol_sdk",
+      "fromNode": "n_peekaboo_linux_package_dependencies",
+      "toNode": "n_peekaboo_linux_package_dependencies_modelcontextprotocol_sdk",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_cli_py_peekaboo_linux_cli_print",
+      "fromNode": "n_peekaboo_linux_cli_py",
+      "toNode": "n_peekaboo_linux_cli_print",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_cli_py_peekaboo_linux_cli_build_parser",
+      "fromNode": "n_peekaboo_linux_cli_py",
+      "toNode": "n_peekaboo_linux_cli_build_parser",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_cli_py_peekaboo_linux_cli_main",
+      "fromNode": "n_peekaboo_linux_cli_py",
+      "toNode": "n_peekaboo_linux_cli_main",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_cli_py_readme_python_cli",
+      "fromNode": "n_peekaboo_linux_cli_py",
+      "toNode": "n_readme_python_cli",
+      "label": "references [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_cli_print_peekaboo_linux_cli_main",
+      "fromNode": "n_peekaboo_linux_cli_print",
+      "toNode": "n_peekaboo_linux_cli_main",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_cli_build_parser_peekaboo_linux_cli_main",
+      "fromNode": "n_peekaboo_linux_cli_build_parser",
+      "toNode": "n_peekaboo_linux_cli_main",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_cli_main_peekaboo_linux_result_ok",
+      "fromNode": "n_peekaboo_linux_cli_main",
+      "toNode": "n_peekaboo_linux_result_ok",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_cli_main_peekaboo_linux_permissions_collect_permissions",
+      "fromNode": "n_peekaboo_linux_cli_main",
+      "toNode": "n_peekaboo_linux_permissions_collect_permissions",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_cli_main_backends_accessibility_snapshot_accessibility_tree",
+      "fromNode": "n_peekaboo_linux_cli_main",
+      "toNode": "n_backends_accessibility_snapshot_accessibility_tree",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_cli_main_peekaboo_linux_snapshot_snapshotstore",
+      "fromNode": "n_peekaboo_linux_cli_main",
+      "toNode": "n_peekaboo_linux_snapshot_snapshotstore",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_cli_main_peekaboo_linux_result_error",
+      "fromNode": "n_peekaboo_linux_cli_main",
+      "toNode": "n_peekaboo_linux_result_error",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_cli_main_peekaboo_linux_snapshot_resolve_element",
+      "fromNode": "n_peekaboo_linux_cli_main",
+      "toNode": "n_peekaboo_linux_snapshot_resolve_element",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_cli_main_backends_windows_list_apps",
+      "fromNode": "n_peekaboo_linux_cli_main",
+      "toNode": "n_backends_windows_list_apps",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_cli_main_backends_windows_list_windows",
+      "fromNode": "n_peekaboo_linux_cli_main",
+      "toNode": "n_backends_windows_list_windows",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_py_peekaboo_linux_models_bounds",
+      "fromNode": "n_peekaboo_linux_models_py",
+      "toNode": "n_peekaboo_linux_models_bounds",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_py_peekaboo_linux_models_from_dict",
+      "fromNode": "n_peekaboo_linux_models_py",
+      "toNode": "n_peekaboo_linux_models_from_dict",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_py_peekaboo_linux_models_screeninfo",
+      "fromNode": "n_peekaboo_linux_models_py",
+      "toNode": "n_peekaboo_linux_models_screeninfo",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_py_peekaboo_linux_models_captureresult",
+      "fromNode": "n_peekaboo_linux_models_py",
+      "toNode": "n_peekaboo_linux_models_captureresult",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_py_peekaboo_linux_models_uielement",
+      "fromNode": "n_peekaboo_linux_models_py",
+      "toNode": "n_peekaboo_linux_models_uielement",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_py_peekaboo_linux_models_snapshot",
+      "fromNode": "n_peekaboo_linux_models_py",
+      "toNode": "n_peekaboo_linux_models_snapshot",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_py_peekaboo_linux_models_appinfo",
+      "fromNode": "n_peekaboo_linux_models_py",
+      "toNode": "n_peekaboo_linux_models_appinfo",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_py_peekaboo_linux_models_windowinfo",
+      "fromNode": "n_peekaboo_linux_models_py",
+      "toNode": "n_peekaboo_linux_models_windowinfo",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_bounds_peekaboo_linux_models_bounds_center",
+      "fromNode": "n_peekaboo_linux_models_bounds",
+      "toNode": "n_peekaboo_linux_models_bounds_center",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_bounds_peekaboo_linux_models_bounds_to_dict",
+      "fromNode": "n_peekaboo_linux_models_bounds",
+      "toNode": "n_peekaboo_linux_models_bounds_to_dict",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_bounds_tests_test_models_test_bounds_center_and_element_serialization",
+      "fromNode": "n_peekaboo_linux_models_bounds",
+      "toNode": "n_tests_test_models_test_bounds_center_and_element_serialization",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_bounds_tests_test_snapshot_snapshot",
+      "fromNode": "n_peekaboo_linux_models_bounds",
+      "toNode": "n_tests_test_snapshot_snapshot",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_bounds_tests_test_snapshot_test_resolve_element_rejects_ambiguous_label",
+      "fromNode": "n_peekaboo_linux_models_bounds",
+      "toNode": "n_tests_test_snapshot_test_resolve_element_rejects_ambiguous_label",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_bounds_tests_test_capture_test_grim_area_capture_crops_geometry",
+      "fromNode": "n_peekaboo_linux_models_bounds",
+      "toNode": "n_tests_test_capture_test_grim_area_capture_crops_geometry",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_screeninfo_peekaboo_linux_models_screeninfo_to_dict",
+      "fromNode": "n_peekaboo_linux_models_screeninfo",
+      "toNode": "n_peekaboo_linux_models_screeninfo_to_dict",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_screeninfo_to_dict_peekaboo_linux_models_windowinfo_to_dict",
+      "fromNode": "n_peekaboo_linux_models_screeninfo_to_dict",
+      "toNode": "n_peekaboo_linux_models_windowinfo_to_dict",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_captureresult_peekaboo_linux_models_captureresult_to_dict",
+      "fromNode": "n_peekaboo_linux_models_captureresult",
+      "toNode": "n_peekaboo_linux_models_captureresult_to_dict",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_captureresult_backends_capture_capturebackend_capture",
+      "fromNode": "n_peekaboo_linux_models_captureresult",
+      "toNode": "n_backends_capture_capturebackend_capture",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_captureresult_backends_capture_cosmicscreenshotbackend_capture",
+      "fromNode": "n_peekaboo_linux_models_captureresult",
+      "toNode": "n_backends_capture_cosmicscreenshotbackend_capture",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_uielement_peekaboo_linux_models_uielement_to_dict",
+      "fromNode": "n_peekaboo_linux_models_uielement",
+      "toNode": "n_peekaboo_linux_models_uielement_to_dict",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_uielement_tests_test_models_test_bounds_center_and_element_serialization",
+      "fromNode": "n_peekaboo_linux_models_uielement",
+      "toNode": "n_tests_test_models_test_bounds_center_and_element_serialization",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_uielement_tests_test_snapshot_snapshot",
+      "fromNode": "n_peekaboo_linux_models_uielement",
+      "toNode": "n_tests_test_snapshot_snapshot",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_uielement_tests_test_snapshot_test_resolve_element_rejects_ambiguous_label",
+      "fromNode": "n_peekaboo_linux_models_uielement",
+      "toNode": "n_tests_test_snapshot_test_resolve_element_rejects_ambiguous_label",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_uielement_to_dict_peekaboo_linux_models_windowinfo_to_dict",
+      "fromNode": "n_peekaboo_linux_models_uielement_to_dict",
+      "toNode": "n_peekaboo_linux_models_windowinfo_to_dict",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_snapshot_peekaboo_linux_models_snapshot_to_dict",
+      "fromNode": "n_peekaboo_linux_models_snapshot",
+      "toNode": "n_peekaboo_linux_models_snapshot_to_dict",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_snapshot_backends_accessibility_snapshot_accessibility_tree",
+      "fromNode": "n_peekaboo_linux_models_snapshot",
+      "toNode": "n_backends_accessibility_snapshot_accessibility_tree",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_snapshot_tests_test_snapshot_snapshot",
+      "fromNode": "n_peekaboo_linux_models_snapshot",
+      "toNode": "n_tests_test_snapshot_snapshot",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_snapshot_tests_test_snapshot_test_resolve_element_rejects_ambiguous_label",
+      "fromNode": "n_peekaboo_linux_models_snapshot",
+      "toNode": "n_tests_test_snapshot_test_resolve_element_rejects_ambiguous_label",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_snapshot_to_dict_peekaboo_linux_models_windowinfo_to_dict",
+      "fromNode": "n_peekaboo_linux_models_snapshot_to_dict",
+      "toNode": "n_peekaboo_linux_models_windowinfo_to_dict",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_appinfo_peekaboo_linux_models_appinfo_to_dict",
+      "fromNode": "n_peekaboo_linux_models_appinfo",
+      "toNode": "n_peekaboo_linux_models_appinfo_to_dict",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_windowinfo_peekaboo_linux_models_windowinfo_to_dict",
+      "fromNode": "n_peekaboo_linux_models_windowinfo",
+      "toNode": "n_peekaboo_linux_models_windowinfo_to_dict",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_models_windowinfo_backends_windows_list_windows",
+      "fromNode": "n_peekaboo_linux_models_windowinfo",
+      "toNode": "n_backends_windows_list_windows",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_init_py_peekaboo_linux_init_rationale_1",
+      "fromNode": "n_peekaboo_linux_init_py",
+      "toNode": "n_peekaboo_linux_init_rationale_1",
+      "label": "rationale_for [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_result_py_peekaboo_linux_result_ok",
+      "fromNode": "n_peekaboo_linux_result_py",
+      "toNode": "n_peekaboo_linux_result_ok",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_result_py_peekaboo_linux_result_error",
+      "fromNode": "n_peekaboo_linux_result_py",
+      "toNode": "n_peekaboo_linux_result_error",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_result_ok_tests_test_models_test_json_envelope_success",
+      "fromNode": "n_peekaboo_linux_result_ok",
+      "toNode": "n_tests_test_models_test_json_envelope_success",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_result_error_tests_test_models_test_json_envelope_error",
+      "fromNode": "n_peekaboo_linux_result_error",
+      "toNode": "n_tests_test_models_test_json_envelope_error",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_permissions_py_peekaboo_linux_permissions_check",
+      "fromNode": "n_peekaboo_linux_permissions_py",
+      "toNode": "n_peekaboo_linux_permissions_check",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_permissions_py_peekaboo_linux_permissions_gi_atspi_importable",
+      "fromNode": "n_peekaboo_linux_permissions_py",
+      "toNode": "n_peekaboo_linux_permissions_gi_atspi_importable",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_permissions_py_peekaboo_linux_permissions_detect_atspi_binding",
+      "fromNode": "n_peekaboo_linux_permissions_py",
+      "toNode": "n_peekaboo_linux_permissions_detect_atspi_binding",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_permissions_py_peekaboo_linux_permissions_collect_permissions",
+      "fromNode": "n_peekaboo_linux_permissions_py",
+      "toNode": "n_peekaboo_linux_permissions_collect_permissions",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_permissions_check_peekaboo_linux_permissions_collect_permissions",
+      "fromNode": "n_peekaboo_linux_permissions_check",
+      "toNode": "n_peekaboo_linux_permissions_collect_permissions",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_permissions_gi_atspi_importable_peekaboo_linux_permissions_detect_atspi_binding",
+      "fromNode": "n_peekaboo_linux_permissions_gi_atspi_importable",
+      "toNode": "n_peekaboo_linux_permissions_detect_atspi_binding",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_permissions_detect_atspi_binding_peekaboo_linux_permissions_collect_permissions",
+      "fromNode": "n_peekaboo_linux_permissions_detect_atspi_binding",
+      "toNode": "n_peekaboo_linux_permissions_collect_permissions",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_permissions_detect_atspi_binding_tests_test_permissions_test_detect_atspi_binding_accepts_gi_fallback",
+      "fromNode": "n_peekaboo_linux_permissions_detect_atspi_binding",
+      "toNode": "n_tests_test_permissions_test_detect_atspi_binding_accepts_gi_fallback",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_permissions_collect_permissions_tests_test_permissions_test_permissions_status_contains_required_checks",
+      "fromNode": "n_peekaboo_linux_permissions_collect_permissions",
+      "toNode": "n_tests_test_permissions_test_permissions_status_contains_required_checks",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_permissions_collect_permissions_tests_test_permissions_test_permissions_reports_gi_atspi_when_pyatspi_missing",
+      "fromNode": "n_peekaboo_linux_permissions_collect_permissions",
+      "toNode": "n_tests_test_permissions_test_permissions_reports_gi_atspi_when_pyatspi_missing",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_snapshot_py_peekaboo_linux_snapshot_default_snapshot_root",
+      "fromNode": "n_peekaboo_linux_snapshot_py",
+      "toNode": "n_peekaboo_linux_snapshot_default_snapshot_root",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_snapshot_py_peekaboo_linux_snapshot_snapshotstore",
+      "fromNode": "n_peekaboo_linux_snapshot_py",
+      "toNode": "n_peekaboo_linux_snapshot_snapshotstore",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_snapshot_py_peekaboo_linux_snapshot_flatten",
+      "fromNode": "n_peekaboo_linux_snapshot_py",
+      "toNode": "n_peekaboo_linux_snapshot_flatten",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_snapshot_py_peekaboo_linux_snapshot_resolve_element",
+      "fromNode": "n_peekaboo_linux_snapshot_py",
+      "toNode": "n_peekaboo_linux_snapshot_resolve_element",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_snapshot_default_snapshot_root_peekaboo_linux_snapshot_snapshotstore_init",
+      "fromNode": "n_peekaboo_linux_snapshot_default_snapshot_root",
+      "toNode": "n_peekaboo_linux_snapshot_snapshotstore_init",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_snapshot_snapshotstore_peekaboo_linux_snapshot_snapshotstore_init",
+      "fromNode": "n_peekaboo_linux_snapshot_snapshotstore",
+      "toNode": "n_peekaboo_linux_snapshot_snapshotstore_init",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_snapshot_snapshotstore_peekaboo_linux_snapshot_snapshotstore_save",
+      "fromNode": "n_peekaboo_linux_snapshot_snapshotstore",
+      "toNode": "n_peekaboo_linux_snapshot_snapshotstore_save",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_snapshot_snapshotstore_peekaboo_linux_snapshot_snapshotstore_load",
+      "fromNode": "n_peekaboo_linux_snapshot_snapshotstore",
+      "toNode": "n_peekaboo_linux_snapshot_snapshotstore_load",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_snapshot_snapshotstore_tests_test_snapshot_test_snapshot_store_round_trips_json",
+      "fromNode": "n_peekaboo_linux_snapshot_snapshotstore",
+      "toNode": "n_tests_test_snapshot_test_snapshot_store_round_trips_json",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_snapshot_flatten_peekaboo_linux_snapshot_resolve_element",
+      "fromNode": "n_peekaboo_linux_snapshot_flatten",
+      "toNode": "n_peekaboo_linux_snapshot_resolve_element",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_snapshot_resolve_element_tests_test_snapshot_test_resolve_element_prefers_id_then_unique_label",
+      "fromNode": "n_peekaboo_linux_snapshot_resolve_element",
+      "toNode": "n_tests_test_snapshot_test_resolve_element_prefers_id_then_unique_label",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_snapshot_resolve_element_tests_test_snapshot_test_resolve_element_rejects_ambiguous_label",
+      "fromNode": "n_peekaboo_linux_snapshot_resolve_element",
+      "toNode": "n_tests_test_snapshot_test_resolve_element_rejects_ambiguous_label",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_accessibility_py_backends_accessibility_suppress_native_stderr",
+      "fromNode": "n_peekaboo_linux_backends_accessibility_py",
+      "toNode": "n_backends_accessibility_suppress_native_stderr",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_accessibility_py_backends_accessibility_discover_atspi_bus_address",
+      "fromNode": "n_peekaboo_linux_backends_accessibility_py",
+      "toNode": "n_backends_accessibility_discover_atspi_bus_address",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_accessibility_py_backends_accessibility_ensure_atspi_bus_address",
+      "fromNode": "n_peekaboo_linux_backends_accessibility_py",
+      "toNode": "n_backends_accessibility_ensure_atspi_bus_address",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_accessibility_py_backends_accessibility_assert_atspi_bus_connectable",
+      "fromNode": "n_peekaboo_linux_backends_accessibility_py",
+      "toNode": "n_backends_accessibility_assert_atspi_bus_connectable",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_accessibility_py_backends_accessibility_get_accessibility_desktop",
+      "fromNode": "n_peekaboo_linux_backends_accessibility_py",
+      "toNode": "n_backends_accessibility_get_accessibility_desktop",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_accessibility_py_backends_accessibility_child_count",
+      "fromNode": "n_peekaboo_linux_backends_accessibility_py",
+      "toNode": "n_backends_accessibility_child_count",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_accessibility_py_backends_accessibility_child_at",
+      "fromNode": "n_peekaboo_linux_backends_accessibility_py",
+      "toNode": "n_backends_accessibility_child_at",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_accessibility_py_backends_accessibility_name",
+      "fromNode": "n_peekaboo_linux_backends_accessibility_py",
+      "toNode": "n_backends_accessibility_name",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_accessibility_py_backends_accessibility_role",
+      "fromNode": "n_peekaboo_linux_backends_accessibility_py",
+      "toNode": "n_backends_accessibility_role",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_accessibility_py_backends_accessibility_snapshot_accessibility_tree",
+      "fromNode": "n_peekaboo_linux_backends_accessibility_py",
+      "toNode": "n_backends_accessibility_snapshot_accessibility_tree",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_accessibility_suppress_native_stderr_backends_accessibility_get_accessibility_desktop",
+      "fromNode": "n_backends_accessibility_suppress_native_stderr",
+      "toNode": "n_backends_accessibility_get_accessibility_desktop",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_accessibility_suppress_native_stderr_backends_accessibility_snapshot_accessibility_tree",
+      "fromNode": "n_backends_accessibility_suppress_native_stderr",
+      "toNode": "n_backends_accessibility_snapshot_accessibility_tree",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_accessibility_suppress_native_stderr_tests_test_accessibility_test_suppress_native_stderr_hides_fd_level_noise",
+      "fromNode": "n_backends_accessibility_suppress_native_stderr",
+      "toNode": "n_tests_test_accessibility_test_suppress_native_stderr_hides_fd_level_noise",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_backends_accessibility_discover_atspi_bus_address_backends_accessibility_ensure_atspi_bus_address",
+      "fromNode": "n_backends_accessibility_discover_atspi_bus_address",
+      "toNode": "n_backends_accessibility_ensure_atspi_bus_address",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_accessibility_discover_atspi_bus_address_tests_test_accessibility_test_discover_atspi_bus_address_finds_runtime_socket",
+      "fromNode": "n_backends_accessibility_discover_atspi_bus_address",
+      "toNode": "n_tests_test_accessibility_test_discover_atspi_bus_address_finds_runtime_socket",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_backends_accessibility_ensure_atspi_bus_address_backends_accessibility_get_accessibility_desktop",
+      "fromNode": "n_backends_accessibility_ensure_atspi_bus_address",
+      "toNode": "n_backends_accessibility_get_accessibility_desktop",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_accessibility_ensure_atspi_bus_address_tests_test_accessibility_test_ensure_atspi_bus_address_sets_missing_env",
+      "fromNode": "n_backends_accessibility_ensure_atspi_bus_address",
+      "toNode": "n_tests_test_accessibility_test_ensure_atspi_bus_address_sets_missing_env",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_backends_accessibility_assert_atspi_bus_connectable_backends_accessibility_get_accessibility_desktop",
+      "fromNode": "n_backends_accessibility_assert_atspi_bus_connectable",
+      "toNode": "n_backends_accessibility_get_accessibility_desktop",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_accessibility_assert_atspi_bus_connectable_runtimeerror",
+      "fromNode": "n_backends_accessibility_assert_atspi_bus_connectable",
+      "toNode": "n_runtimeerror",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_backends_accessibility_assert_atspi_bus_connectable_tests_test_accessibility_test_assert_atspi_bus_connectable_reports_blocked_socket",
+      "fromNode": "n_backends_accessibility_assert_atspi_bus_connectable",
+      "toNode": "n_tests_test_accessibility_test_assert_atspi_bus_connectable_reports_blocked_socket",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_backends_accessibility_get_accessibility_desktop_backends_accessibility_snapshot_accessibility_tree",
+      "fromNode": "n_backends_accessibility_get_accessibility_desktop",
+      "toNode": "n_backends_accessibility_snapshot_accessibility_tree",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_accessibility_get_accessibility_desktop_runtimeerror",
+      "fromNode": "n_backends_accessibility_get_accessibility_desktop",
+      "toNode": "n_runtimeerror",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_backends_accessibility_get_accessibility_desktop_tests_test_accessibility_test_accessibility_desktop_uses_gi_atspi_when_pyatspi_missing",
+      "fromNode": "n_backends_accessibility_get_accessibility_desktop",
+      "toNode": "n_tests_test_accessibility_test_accessibility_desktop_uses_gi_atspi_when_pyatspi_missing",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_backends_accessibility_get_accessibility_desktop_tests_test_accessibility_test_accessibility_desktop_errors_when_no_binding",
+      "fromNode": "n_backends_accessibility_get_accessibility_desktop",
+      "toNode": "n_tests_test_accessibility_test_accessibility_desktop_errors_when_no_binding",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_backends_accessibility_child_count_backends_accessibility_snapshot_accessibility_tree",
+      "fromNode": "n_backends_accessibility_child_count",
+      "toNode": "n_backends_accessibility_snapshot_accessibility_tree",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_accessibility_child_at_backends_accessibility_snapshot_accessibility_tree",
+      "fromNode": "n_backends_accessibility_child_at",
+      "toNode": "n_backends_accessibility_snapshot_accessibility_tree",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_accessibility_name_backends_accessibility_snapshot_accessibility_tree",
+      "fromNode": "n_backends_accessibility_name",
+      "toNode": "n_backends_accessibility_snapshot_accessibility_tree",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_accessibility_role_backends_accessibility_snapshot_accessibility_tree",
+      "fromNode": "n_backends_accessibility_role",
+      "toNode": "n_backends_accessibility_snapshot_accessibility_tree",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_init_py_backends_init_rationale_1",
+      "fromNode": "n_peekaboo_linux_backends_init_py",
+      "toNode": "n_backends_init_rationale_1",
+      "label": "rationale_for [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_capture_py_backends_capture_captureerror",
+      "fromNode": "n_peekaboo_linux_backends_capture_py",
+      "toNode": "n_backends_capture_captureerror",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_capture_py_backends_capture_capturebackend",
+      "fromNode": "n_peekaboo_linux_backends_capture_py",
+      "toNode": "n_backends_capture_capturebackend",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_capture_py_backends_capture_grimbackend",
+      "fromNode": "n_peekaboo_linux_backends_capture_py",
+      "toNode": "n_backends_capture_grimbackend",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_capture_py_backends_capture_cosmicscreenshotbackend",
+      "fromNode": "n_peekaboo_linux_backends_capture_py",
+      "toNode": "n_backends_capture_cosmicscreenshotbackend",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_capture_py_backends_capture_xdgportalbackend",
+      "fromNode": "n_peekaboo_linux_backends_capture_py",
+      "toNode": "n_backends_capture_xdgportalbackend",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_capture_py_backends_capture_capturemanager",
+      "fromNode": "n_peekaboo_linux_backends_capture_py",
+      "toNode": "n_backends_capture_capturemanager",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_capture_py_backends_capture_auto",
+      "fromNode": "n_peekaboo_linux_backends_capture_py",
+      "toNode": "n_backends_capture_auto",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_capture_captureerror_runtimeerror",
+      "fromNode": "n_backends_capture_captureerror",
+      "toNode": "n_runtimeerror",
+      "label": "inherits [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_capture_captureerror_backends_capture_cosmicscreenshotbackend_command_for",
+      "fromNode": "n_backends_capture_captureerror",
+      "toNode": "n_backends_capture_cosmicscreenshotbackend_command_for",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_capture_captureerror_backends_capture_cosmicscreenshotbackend_capture",
+      "fromNode": "n_backends_capture_captureerror",
+      "toNode": "n_backends_capture_cosmicscreenshotbackend_capture",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_capture_captureerror_backends_capture_xdgportalbackend_command_for",
+      "fromNode": "n_backends_capture_captureerror",
+      "toNode": "n_backends_capture_xdgportalbackend_command_for",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_capture_captureerror_backends_capture_capturemanager_capture",
+      "fromNode": "n_backends_capture_captureerror",
+      "toNode": "n_backends_capture_capturemanager_capture",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_capture_capturebackend_backends_capture_capturebackend_command_for",
+      "fromNode": "n_backends_capture_capturebackend",
+      "toNode": "n_backends_capture_capturebackend_command_for",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_capture_capturebackend_backends_capture_capturebackend_capture",
+      "fromNode": "n_backends_capture_capturebackend",
+      "toNode": "n_backends_capture_capturebackend_capture",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_capture_capturebackend_backends_capture_grimbackend",
+      "fromNode": "n_backends_capture_capturebackend",
+      "toNode": "n_backends_capture_grimbackend",
+      "label": "inherits [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_capture_capturebackend_backends_capture_cosmicscreenshotbackend",
+      "fromNode": "n_backends_capture_capturebackend",
+      "toNode": "n_backends_capture_cosmicscreenshotbackend",
+      "label": "inherits [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_capture_capturebackend_backends_capture_xdgportalbackend",
+      "fromNode": "n_backends_capture_capturebackend",
+      "toNode": "n_backends_capture_xdgportalbackend",
+      "label": "inherits [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_capture_capturebackend_capture_backends_capture_xdgportalbackend_command_for",
+      "fromNode": "n_backends_capture_capturebackend_capture",
+      "toNode": "n_backends_capture_xdgportalbackend_command_for",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_capture_grimbackend_backends_capture_grimbackend_command_for",
+      "fromNode": "n_backends_capture_grimbackend",
+      "toNode": "n_backends_capture_grimbackend_command_for",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_capture_grimbackend_backends_capture_auto",
+      "fromNode": "n_backends_capture_grimbackend",
+      "toNode": "n_backends_capture_auto",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_capture_grimbackend_tests_test_capture_test_grim_screen_command_stdout",
+      "fromNode": "n_backends_capture_grimbackend",
+      "toNode": "n_tests_test_capture_test_grim_screen_command_stdout",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_backends_capture_grimbackend_tests_test_capture_test_grim_area_capture_crops_geometry",
+      "fromNode": "n_backends_capture_grimbackend",
+      "toNode": "n_tests_test_capture_test_grim_area_capture_crops_geometry",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_backends_capture_cosmicscreenshotbackend_backends_capture_cosmicscreenshotbackend_command_for",
+      "fromNode": "n_backends_capture_cosmicscreenshotbackend",
+      "toNode": "n_backends_capture_cosmicscreenshotbackend_command_for",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_capture_cosmicscreenshotbackend_backends_capture_cosmicscreenshotbackend_capture",
+      "fromNode": "n_backends_capture_cosmicscreenshotbackend",
+      "toNode": "n_backends_capture_cosmicscreenshotbackend_capture",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_capture_cosmicscreenshotbackend_backends_capture_auto",
+      "fromNode": "n_backends_capture_cosmicscreenshotbackend",
+      "toNode": "n_backends_capture_auto",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_capture_cosmicscreenshotbackend_tests_test_capture_test_cosmic_screenshot_command_writes_path",
+      "fromNode": "n_backends_capture_cosmicscreenshotbackend",
+      "toNode": "n_tests_test_capture_test_cosmic_screenshot_command_writes_path",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_backends_capture_cosmicscreenshotbackend_tests_test_capture_test_cosmic_screenshot_suppresses_helper_stdout",
+      "fromNode": "n_backends_capture_cosmicscreenshotbackend",
+      "toNode": "n_tests_test_capture_test_cosmic_screenshot_suppresses_helper_stdout",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_backends_capture_cosmicscreenshotbackend_tests_test_capture_test_capture_manager_skips_cosmic_for_stdout",
+      "fromNode": "n_backends_capture_cosmicscreenshotbackend",
+      "toNode": "n_tests_test_capture_test_capture_manager_skips_cosmic_for_stdout",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_backends_capture_cosmicscreenshotbackend_capture_backends_capture_xdgportalbackend_command_for",
+      "fromNode": "n_backends_capture_cosmicscreenshotbackend_capture",
+      "toNode": "n_backends_capture_xdgportalbackend_command_for",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_capture_xdgportalbackend_backends_capture_xdgportalbackend_command_for",
+      "fromNode": "n_backends_capture_xdgportalbackend",
+      "toNode": "n_backends_capture_xdgportalbackend_command_for",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_capture_xdgportalbackend_backends_capture_auto",
+      "fromNode": "n_backends_capture_xdgportalbackend",
+      "toNode": "n_backends_capture_auto",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_capture_capturemanager_backends_capture_capturemanager_capture",
+      "fromNode": "n_backends_capture_capturemanager",
+      "toNode": "n_backends_capture_capturemanager_capture",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_capture_capturemanager_tests_test_capture_test_capture_manager_skips_cosmic_for_stdout",
+      "fromNode": "n_backends_capture_capturemanager",
+      "toNode": "n_tests_test_capture_test_capture_manager_skips_cosmic_for_stdout",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_windows_py_backends_windows_list_apps",
+      "fromNode": "n_peekaboo_linux_backends_windows_py",
+      "toNode": "n_backends_windows_list_apps",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_windows_py_backends_windows_list_windows",
+      "fromNode": "n_peekaboo_linux_backends_windows_py",
+      "toNode": "n_backends_windows_list_windows",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_screen_py_backends_screen_parse_cosmic_randr",
+      "fromNode": "n_peekaboo_linux_backends_screen_py",
+      "toNode": "n_backends_screen_parse_cosmic_randr",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_screen_py_backends_screen_cosmicrandrscreenbackend",
+      "fromNode": "n_peekaboo_linux_backends_screen_py",
+      "toNode": "n_backends_screen_cosmicrandrscreenbackend",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_screen_py_backends_screen_auto",
+      "fromNode": "n_peekaboo_linux_backends_screen_py",
+      "toNode": "n_backends_screen_auto",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_screen_parse_cosmic_randr_backends_screen_cosmicrandrscreenbackend_list_screens",
+      "fromNode": "n_backends_screen_parse_cosmic_randr",
+      "toNode": "n_backends_screen_cosmicrandrscreenbackend_list_screens",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_screen_parse_cosmic_randr_tests_test_screen_test_parse_cosmic_randr_outputs",
+      "fromNode": "n_backends_screen_parse_cosmic_randr",
+      "toNode": "n_tests_test_screen_test_parse_cosmic_randr_outputs",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_backends_screen_cosmicrandrscreenbackend_backends_screen_cosmicrandrscreenbackend_list_screens",
+      "fromNode": "n_backends_screen_cosmicrandrscreenbackend",
+      "toNode": "n_backends_screen_cosmicrandrscreenbackend_list_screens",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_screen_cosmicrandrscreenbackend_tests_test_screen_test_cosmic_randr_backend_invokes_list",
+      "fromNode": "n_backends_screen_cosmicrandrscreenbackend",
+      "toNode": "n_tests_test_screen_test_cosmic_randr_backend_invokes_list",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_input_py_backends_input_readiness",
+      "fromNode": "n_peekaboo_linux_backends_input_py",
+      "toNode": "n_backends_input_readiness",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_input_py_backends_input_ydotoolinputbackend",
+      "fromNode": "n_peekaboo_linux_backends_input_py",
+      "toNode": "n_backends_input_ydotoolinputbackend",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_peekaboo_linux_backends_input_py_backends_input_auto",
+      "fromNode": "n_peekaboo_linux_backends_input_py",
+      "toNode": "n_backends_input_auto",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_input_readiness_backends_input_ydotoolinputbackend_ready",
+      "fromNode": "n_backends_input_readiness",
+      "toNode": "n_backends_input_ydotoolinputbackend_ready",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_input_ydotoolinputbackend_backends_input_ydotoolinputbackend_ready",
+      "fromNode": "n_backends_input_ydotoolinputbackend",
+      "toNode": "n_backends_input_ydotoolinputbackend_ready",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_input_ydotoolinputbackend_backends_input_ydotoolinputbackend_click_commands",
+      "fromNode": "n_backends_input_ydotoolinputbackend",
+      "toNode": "n_backends_input_ydotoolinputbackend_click_commands",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_input_ydotoolinputbackend_backends_input_ydotoolinputbackend_click",
+      "fromNode": "n_backends_input_ydotoolinputbackend",
+      "toNode": "n_backends_input_ydotoolinputbackend_click",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_input_ydotoolinputbackend_backends_input_ydotoolinputbackend_type_command",
+      "fromNode": "n_backends_input_ydotoolinputbackend",
+      "toNode": "n_backends_input_ydotoolinputbackend_type_command",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_input_ydotoolinputbackend_backends_input_ydotoolinputbackend_hotkey_command",
+      "fromNode": "n_backends_input_ydotoolinputbackend",
+      "toNode": "n_backends_input_ydotoolinputbackend_hotkey_command",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_input_ydotoolinputbackend_backends_input_ydotoolinputbackend_scroll_command",
+      "fromNode": "n_backends_input_ydotoolinputbackend",
+      "toNode": "n_backends_input_ydotoolinputbackend_scroll_command",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_input_ydotoolinputbackend_backends_input_ydotoolinputbackend_run",
+      "fromNode": "n_backends_input_ydotoolinputbackend",
+      "toNode": "n_backends_input_ydotoolinputbackend_run",
+      "label": "method [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_input_ydotoolinputbackend_tests_test_input_test_ydotool_click_command",
+      "fromNode": "n_backends_input_ydotoolinputbackend",
+      "toNode": "n_tests_test_input_test_ydotool_click_command",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_backends_input_ydotoolinputbackend_tests_test_input_test_ydotool_click_runs_move_then_click",
+      "fromNode": "n_backends_input_ydotoolinputbackend",
+      "toNode": "n_tests_test_input_test_ydotool_click_runs_move_then_click",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_backends_input_ydotoolinputbackend_tests_test_input_test_ydotool_type_command",
+      "fromNode": "n_backends_input_ydotoolinputbackend",
+      "toNode": "n_tests_test_input_test_ydotool_type_command",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_backends_input_ydotoolinputbackend_tests_test_input_test_ydotool_hotkey_command_uses_legacy_key_surface",
+      "fromNode": "n_backends_input_ydotoolinputbackend",
+      "toNode": "n_tests_test_input_test_ydotool_hotkey_command_uses_legacy_key_surface",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_backends_input_ydotoolinputbackend_tests_test_input_test_ydotool_hotkey_supports_browser_address_shortcut",
+      "fromNode": "n_backends_input_ydotoolinputbackend",
+      "toNode": "n_tests_test_input_test_ydotool_hotkey_supports_browser_address_shortcut",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_backends_input_ydotoolinputbackend_tests_test_input_test_ydotool_hotkey_normalizes_return_to_enter",
+      "fromNode": "n_backends_input_ydotoolinputbackend",
+      "toNode": "n_tests_test_input_test_ydotool_hotkey_normalizes_return_to_enter",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_backends_input_ydotoolinputbackend_tests_test_input_test_ydotool_hotkey_invalid_key_raises_error",
+      "fromNode": "n_backends_input_ydotoolinputbackend",
+      "toNode": "n_tests_test_input_test_ydotool_hotkey_invalid_key_raises_error",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_backends_input_ydotoolinputbackend_tests_test_input_test_ydotool_scroll_command",
+      "fromNode": "n_backends_input_ydotoolinputbackend",
+      "toNode": "n_tests_test_input_test_ydotool_scroll_command",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_backends_input_ydotoolinputbackend_tests_test_input_test_ydotool_click_smoke",
+      "fromNode": "n_backends_input_ydotoolinputbackend",
+      "toNode": "n_tests_test_input_test_ydotool_click_smoke",
+      "label": "calls [INFERRED]"
+    },
+    {
+      "id": "e_backends_input_ydotoolinputbackend_click_commands_backends_input_ydotoolinputbackend_click",
+      "fromNode": "n_backends_input_ydotoolinputbackend_click_commands",
+      "toNode": "n_backends_input_ydotoolinputbackend_click",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_backends_input_ydotoolinputbackend_click_backends_input_ydotoolinputbackend_run",
+      "fromNode": "n_backends_input_ydotoolinputbackend_click",
+      "toNode": "n_backends_input_ydotoolinputbackend_run",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_mcp_server_js_mcp_tools_js",
+      "fromNode": "n_mcp_server_js",
+      "toNode": "n_mcp_tools_js",
+      "label": "imports_from [EXTRACTED]"
+    },
+    {
+      "id": "e_mcp_server_js_mcp_tools_runpeekabootool",
+      "fromNode": "n_mcp_server_js",
+      "toNode": "n_mcp_tools_runpeekabootool",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_mcp_server_js_mcp_tools_tooldefinitions",
+      "fromNode": "n_mcp_server_js",
+      "toNode": "n_mcp_tools_tooldefinitions",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_mcp_server_js_mcp_server_server",
+      "fromNode": "n_mcp_server_js",
+      "toNode": "n_mcp_server_server",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_mcp_server_js_mcp_server_transport",
+      "fromNode": "n_mcp_server_js",
+      "toNode": "n_mcp_server_transport",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_mcp_tools_js_mcp_tools_basecommand",
+      "fromNode": "n_mcp_tools_js",
+      "toNode": "n_mcp_tools_basecommand",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_mcp_tools_js_mcp_tools_tooldefinitions",
+      "fromNode": "n_mcp_tools_js",
+      "toNode": "n_mcp_tools_tooldefinitions",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_mcp_tools_js_mcp_tools_buildpeekaboocommand",
+      "fromNode": "n_mcp_tools_js",
+      "toNode": "n_mcp_tools_buildpeekaboocommand",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_mcp_tools_js_mcp_tools_discoverwaylanddisplay",
+      "fromNode": "n_mcp_tools_js",
+      "toNode": "n_mcp_tools_discoverwaylanddisplay",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_mcp_tools_js_mcp_tools_buildpeekabooenv",
+      "fromNode": "n_mcp_tools_js",
+      "toNode": "n_mcp_tools_buildpeekabooenv",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_mcp_tools_js_mcp_tools_runpeekabootool",
+      "fromNode": "n_mcp_tools_js",
+      "toNode": "n_mcp_tools_runpeekabootool",
+      "label": "contains [EXTRACTED]"
+    },
+    {
+      "id": "e_mcp_tools_js_tests_test_mcp_tools_mjs",
+      "fromNode": "n_mcp_tools_js",
+      "toNode": "n_tests_test_mcp_tools_mjs",
+      "label": "imports_from [EXTRACTED]"
+    },
+    {
+      "id": "e_mcp_tools_tooldefinitions_tests_test_mcp_tools_mjs",
+      "fromNode": "n_mcp_tools_tooldefinitions",
+      "toNode": "n_tests_test_mcp_tools_mjs",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_mcp_tools_buildpeekaboocommand_mcp_tools_runpeekabootool",
+      "fromNode": "n_mcp_tools_buildpeekaboocommand",
+      "toNode": "n_mcp_tools_runpeekabootool",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_mcp_tools_buildpeekaboocommand_tests_test_mcp_tools_mjs",
+      "fromNode": "n_mcp_tools_buildpeekaboocommand",
+      "toNode": "n_tests_test_mcp_tools_mjs",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_mcp_tools_discoverwaylanddisplay_mcp_tools_buildpeekabooenv",
+      "fromNode": "n_mcp_tools_discoverwaylanddisplay",
+      "toNode": "n_mcp_tools_buildpeekabooenv",
+      "label": "calls [EXTRACTED]"
+    },
+    {
+      "id": "e_mcp_tools_buildpeekabooenv_tests_test_mcp_tools_mjs",
+      "fromNode": "n_mcp_tools_buildpeekabooenv",
+      "toNode": "n_tests_test_mcp_tools_mjs",
+      "label": "imports [EXTRACTED]"
+    },
+    {
+      "id": "e_tests_test_models_py_tests_test_models_test_json_envelope_success",
+      "fromNode": "n_tests_test_models_py",
+      "toNode": "n_tests_test_models_test_json_envelope_success",
+      "label": "contains [EXTRACTED]"
+    }
+  ]
+}

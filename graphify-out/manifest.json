@@ -1,0 +1,132 @@
+{
+  "/home/agent/devel/peekaboo-linux/peekaboo-mcp.js": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "1bf3813eb993f5009c35aa857a233005",
+    "semantic_hash": "1bf3813eb993f5009c35aa857a233005"
+  },
+  "/home/agent/devel/peekaboo-linux/package.json": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "3cf689acde70aad04e4f3460b153180d",
+    "semantic_hash": "3cf689acde70aad04e4f3460b153180d"
+  },
+  "/home/agent/devel/peekaboo-linux/peekaboo_linux/cli.py": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "13b5ba2c524204c2d1f605ecdcac8bf2",
+    "semantic_hash": "13b5ba2c524204c2d1f605ecdcac8bf2"
+  },
+  "/home/agent/devel/peekaboo-linux/peekaboo_linux/models.py": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "09ce6ab2da52ca581ad443e79f3e6426",
+    "semantic_hash": "09ce6ab2da52ca581ad443e79f3e6426"
+  },
+  "/home/agent/devel/peekaboo-linux/peekaboo_linux/__init__.py": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "3c2e8066f7db88deed128db6c77152e7",
+    "semantic_hash": "3c2e8066f7db88deed128db6c77152e7"
+  },
+  "/home/agent/devel/peekaboo-linux/peekaboo_linux/result.py": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "3a08595b0dbc0e14e42304997f49c9f8",
+    "semantic_hash": "3a08595b0dbc0e14e42304997f49c9f8"
+  },
+  "/home/agent/devel/peekaboo-linux/peekaboo_linux/permissions.py": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "a90286d0d635bdf698e7008ff2666102",
+    "semantic_hash": "a90286d0d635bdf698e7008ff2666102"
+  },
+  "/home/agent/devel/peekaboo-linux/peekaboo_linux/snapshot.py": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "7fb1ea63e6977f981e5a5279d544a91f",
+    "semantic_hash": "7fb1ea63e6977f981e5a5279d544a91f"
+  },
+  "/home/agent/devel/peekaboo-linux/peekaboo_linux/backends/accessibility.py": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "7881b9be99fa88cf118fff6124f4399c",
+    "semantic_hash": "7881b9be99fa88cf118fff6124f4399c"
+  },
+  "/home/agent/devel/peekaboo-linux/peekaboo_linux/backends/__init__.py": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "f5f9aa71e0639ad8a95f19ec6c70e969",
+    "semantic_hash": "f5f9aa71e0639ad8a95f19ec6c70e969"
+  },
+  "/home/agent/devel/peekaboo-linux/peekaboo_linux/backends/capture.py": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "711b3141b5294cd581d4e9ff0cef7cf4",
+    "semantic_hash": "711b3141b5294cd581d4e9ff0cef7cf4"
+  },
+  "/home/agent/devel/peekaboo-linux/peekaboo_linux/backends/windows.py": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "b720943c8e780009e76bd0f2e97baeb1",
+    "semantic_hash": "b720943c8e780009e76bd0f2e97baeb1"
+  },
+  "/home/agent/devel/peekaboo-linux/peekaboo_linux/backends/screen.py": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "6ae46558083ada49d82dcd0a338abe44",
+    "semantic_hash": "6ae46558083ada49d82dcd0a338abe44"
+  },
+  "/home/agent/devel/peekaboo-linux/peekaboo_linux/backends/input.py": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "fb1a0ec097ba79f928290ebfd5fc9ccd",
+    "semantic_hash": "fb1a0ec097ba79f928290ebfd5fc9ccd"
+  },
+  "/home/agent/devel/peekaboo-linux/mcp/server.js": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "00507084196f1382442f6b8432218bc0",
+    "semantic_hash": "00507084196f1382442f6b8432218bc0"
+  },
+  "/home/agent/devel/peekaboo-linux/mcp/tools.js": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "fef190834bced51b6fa5ad832cf081dc",
+    "semantic_hash": "fef190834bced51b6fa5ad832cf081dc"
+  },
+  "/home/agent/devel/peekaboo-linux/tests/test_models.py": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "aaff8fedb27a62d395839b0ec278c1c3",
+    "semantic_hash": "aaff8fedb27a62d395839b0ec278c1c3"
+  },
+  "/home/agent/devel/peekaboo-linux/tests/test_cli.py": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "bd9e698b62c39b2d10a3c6ef965aa37e",
+    "semantic_hash": "bd9e698b62c39b2d10a3c6ef965aa37e"
+  },
+  "/home/agent/devel/peekaboo-linux/tests/test_input.py": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "3e536a1c61f378fc57e7548323a54f76",
+    "semantic_hash": "3e536a1c61f378fc57e7548323a54f76"
+  },
+  "/home/agent/devel/peekaboo-linux/tests/test_permissions.py": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "79b9199b4e325ffbed2eae726563ac96",
+    "semantic_hash": "79b9199b4e325ffbed2eae726563ac96"
+  },
+  "/home/agent/devel/peekaboo-linux/tests/test_mcp_tools.mjs": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "adfd233e45e6457c474eba104fb221e4",
+    "semantic_hash": "adfd233e45e6457c474eba104fb221e4"
+  },
+  "/home/agent/devel/peekaboo-linux/tests/test_snapshot.py": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "7b566189cc28e36aa3f91d5813147565",
+    "semantic_hash": "7b566189cc28e36aa3f91d5813147565"
+  },
+  "/home/agent/devel/peekaboo-linux/tests/test_accessibility.py": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "1d4d309162f86ba21444fc7e868d9218",
+    "semantic_hash": "1d4d309162f86ba21444fc7e868d9218"
+  },
+  "/home/agent/devel/peekaboo-linux/tests/test_capture.py": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "6553044008a9b916c72a51fcfc6c9ec1",
+    "semantic_hash": "6553044008a9b916c72a51fcfc6c9ec1"
+  },
+  "/home/agent/devel/peekaboo-linux/tests/test_screen.py": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "08a0b08db2d53a43957e7214068f9741",
+    "semantic_hash": "08a0b08db2d53a43957e7214068f9741"
+  },
+  "/home/agent/devel/peekaboo-linux/README.md": {
+    "mtime": 1779250247.0186641,
+    "ast_hash": "06ac081c06b5d5d59b9109421ef7ffa6",
+    "semantic_hash": "06ac081c06b5d5d59b9109421ef7ffa6"
+  }
+}

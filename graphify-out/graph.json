@@ -1,0 +1,4387 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {
+    "hyperedges": [
+      {
+        "id": "readme_mvp_command_surface",
+        "label": "MVP Command Surface",
+        "nodes": [
+          "readme_visual_perception",
+          "readme_input_control",
+          "readme_state_listing"
+        ],
+        "relation": "form",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "README.md"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "label": "peekaboo-mcp.js",
+      "file_type": "code",
+      "source_file": "peekaboo-mcp.js",
+      "source_location": "L1",
+      "id": "peekaboo_mcp_js",
+      "community": 5,
+      "norm_label": "peekaboo-mcp.js"
+    },
+    {
+      "label": "root",
+      "file_type": "code",
+      "source_file": "peekaboo-mcp.js",
+      "source_location": "L6",
+      "id": "peekaboo_linux_peekaboo_mcp_root",
+      "community": 5,
+      "norm_label": "root"
+    },
+    {
+      "label": "serverPath",
+      "file_type": "code",
+      "source_file": "peekaboo-mcp.js",
+      "source_location": "L7",
+      "id": "peekaboo_linux_peekaboo_mcp_serverpath",
+      "community": 5,
+      "norm_label": "serverpath"
+    },
+    {
+      "label": "start()",
+      "file_type": "code",
+      "source_file": "peekaboo-mcp.js",
+      "source_location": "L9",
+      "id": "peekaboo_linux_peekaboo_mcp_start",
+      "community": 5,
+      "norm_label": "start()"
+    },
+    {
+      "label": "package.json",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L1",
+      "id": "package_json",
+      "community": 7,
+      "norm_label": "package.json"
+    },
+    {
+      "label": "name",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L2",
+      "id": "peekaboo_linux_package_name",
+      "community": 7,
+      "norm_label": "name"
+    },
+    {
+      "label": "version",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L3",
+      "id": "peekaboo_linux_package_version",
+      "community": 7,
+      "norm_label": "version"
+    },
+    {
+      "label": "type",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L4",
+      "id": "peekaboo_linux_package_type",
+      "community": 7,
+      "norm_label": "type"
+    },
+    {
+      "label": "bin",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L5",
+      "id": "peekaboo_linux_package_bin",
+      "community": 7,
+      "norm_label": "bin"
+    },
+    {
+      "label": "peekaboo-linux-mcp",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L6",
+      "id": "peekaboo_linux_package_bin_peekaboo_linux_mcp",
+      "community": 7,
+      "norm_label": "peekaboo-linux-mcp"
+    },
+    {
+      "label": "scripts",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L8",
+      "id": "peekaboo_linux_package_scripts",
+      "community": 7,
+      "norm_label": "scripts"
+    },
+    {
+      "label": "test",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L9",
+      "id": "peekaboo_linux_package_scripts_test",
+      "community": 7,
+      "norm_label": "test"
+    },
+    {
+      "label": "engines",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L11",
+      "id": "peekaboo_linux_package_engines",
+      "community": 7,
+      "norm_label": "engines"
+    },
+    {
+      "label": "node",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L12",
+      "id": "peekaboo_linux_package_engines_node",
+      "community": 7,
+      "norm_label": "node"
+    },
+    {
+      "label": "dependencies",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L14",
+      "id": "peekaboo_linux_package_dependencies",
+      "community": 7,
+      "norm_label": "dependencies"
+    },
+    {
+      "label": "@modelcontextprotocol/sdk",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L15",
+      "id": "peekaboo_linux_package_dependencies_modelcontextprotocol_sdk",
+      "community": 7,
+      "norm_label": "@modelcontextprotocol/sdk"
+    },
+    {
+      "label": "cli.py",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/cli.py",
+      "source_location": "L1",
+      "id": "peekaboo_linux_cli_py",
+      "community": 4,
+      "norm_label": "cli.py"
+    },
+    {
+      "label": "_print()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/cli.py",
+      "source_location": "L18",
+      "id": "peekaboo_linux_cli_print",
+      "community": 4,
+      "norm_label": "_print()"
+    },
+    {
+      "label": "build_parser()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/cli.py",
+      "source_location": "L25",
+      "id": "peekaboo_linux_cli_build_parser",
+      "community": 4,
+      "norm_label": "build_parser()"
+    },
+    {
+      "label": "main()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/cli.py",
+      "source_location": "L71",
+      "id": "peekaboo_linux_cli_main",
+      "community": 4,
+      "norm_label": "main()"
+    },
+    {
+      "label": "models.py",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L1",
+      "id": "peekaboo_linux_models_py",
+      "community": 1,
+      "norm_label": "models.py"
+    },
+    {
+      "label": "Bounds",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L8",
+      "id": "peekaboo_linux_models_bounds",
+      "community": 0,
+      "norm_label": "bounds"
+    },
+    {
+      "label": ".center()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L14",
+      "id": "peekaboo_linux_models_bounds_center",
+      "community": 0,
+      "norm_label": ".center()"
+    },
+    {
+      "label": ".to_dict()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L17",
+      "id": "peekaboo_linux_models_bounds_to_dict",
+      "community": 0,
+      "norm_label": ".to_dict()"
+    },
+    {
+      "label": "from_dict()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L21",
+      "id": "peekaboo_linux_models_from_dict",
+      "community": 1,
+      "norm_label": "from_dict()"
+    },
+    {
+      "label": "ScreenInfo",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L26",
+      "id": "peekaboo_linux_models_screeninfo",
+      "community": 1,
+      "norm_label": "screeninfo"
+    },
+    {
+      "label": ".to_dict()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L32",
+      "id": "peekaboo_linux_models_screeninfo_to_dict",
+      "community": 1,
+      "norm_label": ".to_dict()"
+    },
+    {
+      "label": "CaptureResult",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L37",
+      "id": "peekaboo_linux_models_captureresult",
+      "community": 0,
+      "norm_label": "captureresult"
+    },
+    {
+      "label": ".to_dict()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L42",
+      "id": "peekaboo_linux_models_captureresult_to_dict",
+      "community": 0,
+      "norm_label": ".to_dict()"
+    },
+    {
+      "label": "UIElement",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L47",
+      "id": "peekaboo_linux_models_uielement",
+      "community": 1,
+      "norm_label": "uielement"
+    },
+    {
+      "label": ".to_dict()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L56",
+      "id": "peekaboo_linux_models_uielement_to_dict",
+      "community": 1,
+      "norm_label": ".to_dict()"
+    },
+    {
+      "label": "Snapshot",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L81",
+      "id": "peekaboo_linux_models_snapshot",
+      "community": 1,
+      "norm_label": "snapshot"
+    },
+    {
+      "label": ".to_dict()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L86",
+      "id": "peekaboo_linux_models_snapshot_to_dict",
+      "community": 1,
+      "norm_label": ".to_dict()"
+    },
+    {
+      "label": "AppInfo",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L99",
+      "id": "peekaboo_linux_models_appinfo",
+      "community": 1,
+      "norm_label": "appinfo"
+    },
+    {
+      "label": ".to_dict()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L104",
+      "id": "peekaboo_linux_models_appinfo_to_dict",
+      "community": 1,
+      "norm_label": ".to_dict()"
+    },
+    {
+      "label": "WindowInfo",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L109",
+      "id": "peekaboo_linux_models_windowinfo",
+      "community": 4,
+      "norm_label": "windowinfo"
+    },
+    {
+      "label": ".to_dict()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L115",
+      "id": "peekaboo_linux_models_windowinfo_to_dict",
+      "community": 1,
+      "norm_label": ".to_dict()"
+    },
+    {
+      "label": "__init__.py",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/__init__.py",
+      "source_location": "L1",
+      "id": "peekaboo_linux_init_py",
+      "community": 12,
+      "norm_label": "__init__.py"
+    },
+    {
+      "label": "Peekaboo Linux automation package.",
+      "file_type": "rationale",
+      "source_file": "peekaboo_linux/__init__.py",
+      "source_location": "L1",
+      "id": "peekaboo_linux_init_rationale_1",
+      "community": 12,
+      "norm_label": "peekaboo linux automation package."
+    },
+    {
+      "label": "result.py",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/result.py",
+      "source_location": "L1",
+      "id": "peekaboo_linux_result_py",
+      "community": 4,
+      "norm_label": "result.py"
+    },
+    {
+      "label": "ok()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/result.py",
+      "source_location": "L6",
+      "id": "peekaboo_linux_result_ok",
+      "community": 4,
+      "norm_label": "ok()"
+    },
+    {
+      "label": "error()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/result.py",
+      "source_location": "L10",
+      "id": "peekaboo_linux_result_error",
+      "community": 4,
+      "norm_label": "error()"
+    },
+    {
+      "label": "permissions.py",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/permissions.py",
+      "source_location": "L1",
+      "id": "peekaboo_linux_permissions_py",
+      "community": 8,
+      "norm_label": "permissions.py"
+    },
+    {
+      "label": "_check()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/permissions.py",
+      "source_location": "L8",
+      "id": "peekaboo_linux_permissions_check",
+      "community": 8,
+      "norm_label": "_check()"
+    },
+    {
+      "label": "_gi_atspi_importable()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/permissions.py",
+      "source_location": "L12",
+      "id": "peekaboo_linux_permissions_gi_atspi_importable",
+      "community": 8,
+      "norm_label": "_gi_atspi_importable()"
+    },
+    {
+      "label": "detect_atspi_binding()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/permissions.py",
+      "source_location": "L23",
+      "id": "peekaboo_linux_permissions_detect_atspi_binding",
+      "community": 8,
+      "norm_label": "detect_atspi_binding()"
+    },
+    {
+      "label": "collect_permissions()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/permissions.py",
+      "source_location": "L31",
+      "id": "peekaboo_linux_permissions_collect_permissions",
+      "community": 8,
+      "norm_label": "collect_permissions()"
+    },
+    {
+      "label": "snapshot.py",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/snapshot.py",
+      "source_location": "L1",
+      "id": "peekaboo_linux_snapshot_py",
+      "community": 1,
+      "norm_label": "snapshot.py"
+    },
+    {
+      "label": "default_snapshot_root()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/snapshot.py",
+      "source_location": "L10",
+      "id": "peekaboo_linux_snapshot_default_snapshot_root",
+      "community": 1,
+      "norm_label": "default_snapshot_root()"
+    },
+    {
+      "label": "SnapshotStore",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/snapshot.py",
+      "source_location": "L15",
+      "id": "peekaboo_linux_snapshot_snapshotstore",
+      "community": 1,
+      "norm_label": "snapshotstore"
+    },
+    {
+      "label": ".__init__()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/snapshot.py",
+      "source_location": "L18",
+      "id": "peekaboo_linux_snapshot_snapshotstore_init",
+      "community": 1,
+      "norm_label": ".__init__()"
+    },
+    {
+      "label": ".save()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/snapshot.py",
+      "source_location": "L21",
+      "id": "peekaboo_linux_snapshot_snapshotstore_save",
+      "community": 1,
+      "norm_label": ".save()"
+    },
+    {
+      "label": ".load()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/snapshot.py",
+      "source_location": "L28",
+      "id": "peekaboo_linux_snapshot_snapshotstore_load",
+      "community": 1,
+      "norm_label": ".load()"
+    },
+    {
+      "label": "_flatten()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/snapshot.py",
+      "source_location": "L33",
+      "id": "peekaboo_linux_snapshot_flatten",
+      "community": 1,
+      "norm_label": "_flatten()"
+    },
+    {
+      "label": "resolve_element()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/snapshot.py",
+      "source_location": "L41",
+      "id": "peekaboo_linux_snapshot_resolve_element",
+      "community": 1,
+      "norm_label": "resolve_element()"
+    },
+    {
+      "label": "accessibility.py",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L1",
+      "id": "peekaboo_linux_backends_accessibility_py",
+      "community": 3,
+      "norm_label": "accessibility.py"
+    },
+    {
+      "label": "suppress_native_stderr()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L14",
+      "id": "backends_accessibility_suppress_native_stderr",
+      "community": 3,
+      "norm_label": "suppress_native_stderr()"
+    },
+    {
+      "label": "discover_atspi_bus_address()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L25",
+      "id": "backends_accessibility_discover_atspi_bus_address",
+      "community": 3,
+      "norm_label": "discover_atspi_bus_address()"
+    },
+    {
+      "label": "ensure_atspi_bus_address()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L36",
+      "id": "backends_accessibility_ensure_atspi_bus_address",
+      "community": 3,
+      "norm_label": "ensure_atspi_bus_address()"
+    },
+    {
+      "label": "assert_atspi_bus_connectable()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L46",
+      "id": "backends_accessibility_assert_atspi_bus_connectable",
+      "community": 3,
+      "norm_label": "assert_atspi_bus_connectable()"
+    },
+    {
+      "label": "get_accessibility_desktop()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L57",
+      "id": "backends_accessibility_get_accessibility_desktop",
+      "community": 3,
+      "norm_label": "get_accessibility_desktop()"
+    },
+    {
+      "label": "_child_count()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L79",
+      "id": "backends_accessibility_child_count",
+      "community": 3,
+      "norm_label": "_child_count()"
+    },
+    {
+      "label": "_child_at()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L87",
+      "id": "backends_accessibility_child_at",
+      "community": 3,
+      "norm_label": "_child_at()"
+    },
+    {
+      "label": "_name()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L95",
+      "id": "backends_accessibility_name",
+      "community": 3,
+      "norm_label": "_name()"
+    },
+    {
+      "label": "_role()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L103",
+      "id": "backends_accessibility_role",
+      "community": 3,
+      "norm_label": "_role()"
+    },
+    {
+      "label": "snapshot_accessibility_tree()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L111",
+      "id": "backends_accessibility_snapshot_accessibility_tree",
+      "community": 3,
+      "norm_label": "snapshot_accessibility_tree()"
+    },
+    {
+      "label": "__init__.py",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/__init__.py",
+      "source_location": "L1",
+      "id": "peekaboo_linux_backends_init_py",
+      "community": 11,
+      "norm_label": "__init__.py"
+    },
+    {
+      "label": "Backend implementations for capture, screen, accessibility, input, and windows.",
+      "file_type": "rationale",
+      "source_file": "peekaboo_linux/backends/__init__.py",
+      "source_location": "L1",
+      "id": "backends_init_rationale_1",
+      "community": 11,
+      "norm_label": "backend implementations for capture, screen, accessibility, input, and windows."
+    },
+    {
+      "label": "capture.py",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L1",
+      "id": "peekaboo_linux_backends_capture_py",
+      "community": 0,
+      "norm_label": "capture.py"
+    },
+    {
+      "label": "CaptureError",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L12",
+      "id": "backends_capture_captureerror",
+      "community": 0,
+      "norm_label": "captureerror"
+    },
+    {
+      "label": "RuntimeError",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "id": "runtimeerror",
+      "community": 3,
+      "norm_label": "runtimeerror"
+    },
+    {
+      "label": "CaptureBackend",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L17",
+      "id": "backends_capture_capturebackend",
+      "community": 0,
+      "norm_label": "capturebackend"
+    },
+    {
+      "label": ".command_for()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L21",
+      "id": "backends_capture_capturebackend_command_for",
+      "community": 0,
+      "norm_label": ".command_for()"
+    },
+    {
+      "label": ".capture()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L24",
+      "id": "backends_capture_capturebackend_capture",
+      "community": 0,
+      "norm_label": ".capture()"
+    },
+    {
+      "label": "GrimBackend",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L31",
+      "id": "backends_capture_grimbackend",
+      "community": 0,
+      "norm_label": "grimbackend"
+    },
+    {
+      "label": ".command_for()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L35",
+      "id": "backends_capture_grimbackend_command_for",
+      "community": 0,
+      "norm_label": ".command_for()"
+    },
+    {
+      "label": "CosmicScreenshotBackend",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L44",
+      "id": "backends_capture_cosmicscreenshotbackend",
+      "community": 0,
+      "norm_label": "cosmicscreenshotbackend"
+    },
+    {
+      "label": ".command_for()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L48",
+      "id": "backends_capture_cosmicscreenshotbackend_command_for",
+      "community": 0,
+      "norm_label": ".command_for()"
+    },
+    {
+      "label": ".capture()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L55",
+      "id": "backends_capture_cosmicscreenshotbackend_capture",
+      "community": 0,
+      "norm_label": ".capture()"
+    },
+    {
+      "label": "XdgPortalBackend",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L71",
+      "id": "backends_capture_xdgportalbackend",
+      "community": 0,
+      "norm_label": "xdgportalbackend"
+    },
+    {
+      "label": ".command_for()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L75",
+      "id": "backends_capture_xdgportalbackend_command_for",
+      "community": 0,
+      "norm_label": ".command_for()"
+    },
+    {
+      "label": "CaptureManager",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L80",
+      "id": "backends_capture_capturemanager",
+      "community": 0,
+      "norm_label": "capturemanager"
+    },
+    {
+      "label": "auto()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L84",
+      "id": "backends_capture_auto",
+      "community": 0,
+      "norm_label": "auto()"
+    },
+    {
+      "label": ".capture()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L94",
+      "id": "backends_capture_capturemanager_capture",
+      "community": 0,
+      "norm_label": ".capture()"
+    },
+    {
+      "label": "windows.py",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/windows.py",
+      "source_location": "L1",
+      "id": "peekaboo_linux_backends_windows_py",
+      "community": 4,
+      "norm_label": "windows.py"
+    },
+    {
+      "label": "list_apps()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/windows.py",
+      "source_location": "L8",
+      "id": "backends_windows_list_apps",
+      "community": 4,
+      "norm_label": "list_apps()"
+    },
+    {
+      "label": "list_windows()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/windows.py",
+      "source_location": "L12",
+      "id": "backends_windows_list_windows",
+      "community": 4,
+      "norm_label": "list_windows()"
+    },
+    {
+      "label": "screen.py",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/screen.py",
+      "source_location": "L1",
+      "id": "peekaboo_linux_backends_screen_py",
+      "community": 9,
+      "norm_label": "screen.py"
+    },
+    {
+      "label": "parse_cosmic_randr()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/screen.py",
+      "source_location": "L11",
+      "id": "backends_screen_parse_cosmic_randr",
+      "community": 9,
+      "norm_label": "parse_cosmic_randr()"
+    },
+    {
+      "label": "CosmicRandrScreenBackend",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/screen.py",
+      "source_location": "L44",
+      "id": "backends_screen_cosmicrandrscreenbackend",
+      "community": 9,
+      "norm_label": "cosmicrandrscreenbackend"
+    },
+    {
+      "label": "auto()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/screen.py",
+      "source_location": "L48",
+      "id": "backends_screen_auto",
+      "community": 9,
+      "norm_label": "auto()"
+    },
+    {
+      "label": ".list_screens()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/screen.py",
+      "source_location": "L52",
+      "id": "backends_screen_cosmicrandrscreenbackend_list_screens",
+      "community": 9,
+      "norm_label": ".list_screens()"
+    },
+    {
+      "label": "input.py",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/input.py",
+      "source_location": "L1",
+      "id": "peekaboo_linux_backends_input_py",
+      "community": 2,
+      "norm_label": "input.py"
+    },
+    {
+      "label": "Readiness",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/input.py",
+      "source_location": "L24",
+      "id": "backends_input_readiness",
+      "community": 2,
+      "norm_label": "readiness"
+    },
+    {
+      "label": "YdotoolInputBackend",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/input.py",
+      "source_location": "L30",
+      "id": "backends_input_ydotoolinputbackend",
+      "community": 2,
+      "norm_label": "ydotoolinputbackend"
+    },
+    {
+      "label": "auto()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/input.py",
+      "source_location": "L34",
+      "id": "backends_input_auto",
+      "community": 2,
+      "norm_label": "auto()"
+    },
+    {
+      "label": ".ready()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/input.py",
+      "source_location": "L37",
+      "id": "backends_input_ydotoolinputbackend_ready",
+      "community": 2,
+      "norm_label": ".ready()"
+    },
+    {
+      "label": ".click_commands()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/input.py",
+      "source_location": "L42",
+      "id": "backends_input_ydotoolinputbackend_click_commands",
+      "community": 2,
+      "norm_label": ".click_commands()"
+    },
+    {
+      "label": ".click()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/input.py",
+      "source_location": "L48",
+      "id": "backends_input_ydotoolinputbackend_click",
+      "community": 2,
+      "norm_label": ".click()"
+    },
+    {
+      "label": ".type_command()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/input.py",
+      "source_location": "L52",
+      "id": "backends_input_ydotoolinputbackend_type_command",
+      "community": 2,
+      "norm_label": ".type_command()"
+    },
+    {
+      "label": ".hotkey_command()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/input.py",
+      "source_location": "L55",
+      "id": "backends_input_ydotoolinputbackend_hotkey_command",
+      "community": 2,
+      "norm_label": ".hotkey_command()"
+    },
+    {
+      "label": ".scroll_command()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/input.py",
+      "source_location": "L65",
+      "id": "backends_input_ydotoolinputbackend_scroll_command",
+      "community": 2,
+      "norm_label": ".scroll_command()"
+    },
+    {
+      "label": ".run()",
+      "file_type": "code",
+      "source_file": "peekaboo_linux/backends/input.py",
+      "source_location": "L75",
+      "id": "backends_input_ydotoolinputbackend_run",
+      "community": 2,
+      "norm_label": ".run()"
+    },
+    {
+      "label": "server.js",
+      "file_type": "code",
+      "source_file": "mcp/server.js",
+      "source_location": "L1",
+      "id": "mcp_server_js",
+      "community": 6,
+      "norm_label": "server.js"
+    },
+    {
+      "label": "server",
+      "file_type": "code",
+      "source_file": "mcp/server.js",
+      "source_location": "L6",
+      "id": "mcp_server_server",
+      "community": 6,
+      "norm_label": "server"
+    },
+    {
+      "label": "transport",
+      "file_type": "code",
+      "source_file": "mcp/server.js",
+      "source_location": "L20",
+      "id": "mcp_server_transport",
+      "community": 6,
+      "norm_label": "transport"
+    },
+    {
+      "label": "tools.js",
+      "file_type": "code",
+      "source_file": "mcp/tools.js",
+      "source_location": "L1",
+      "id": "mcp_tools_js",
+      "community": 6,
+      "norm_label": "tools.js"
+    },
+    {
+      "label": "baseCommand",
+      "file_type": "code",
+      "source_file": "mcp/tools.js",
+      "source_location": "L4",
+      "id": "mcp_tools_basecommand",
+      "community": 6,
+      "norm_label": "basecommand"
+    },
+    {
+      "label": "toolDefinitions",
+      "file_type": "code",
+      "source_file": "mcp/tools.js",
+      "source_location": "L6",
+      "id": "mcp_tools_tooldefinitions",
+      "community": 6,
+      "norm_label": "tooldefinitions"
+    },
+    {
+      "label": "buildPeekabooCommand()",
+      "file_type": "code",
+      "source_file": "mcp/tools.js",
+      "source_location": "L80",
+      "id": "mcp_tools_buildpeekaboocommand",
+      "community": 6,
+      "norm_label": "buildpeekaboocommand()"
+    },
+    {
+      "label": "discoverWaylandDisplay()",
+      "file_type": "code",
+      "source_file": "mcp/tools.js",
+      "source_location": "L113",
+      "id": "mcp_tools_discoverwaylanddisplay",
+      "community": 6,
+      "norm_label": "discoverwaylanddisplay()"
+    },
+    {
+      "label": "buildPeekabooEnv()",
+      "file_type": "code",
+      "source_file": "mcp/tools.js",
+      "source_location": "L124",
+      "id": "mcp_tools_buildpeekabooenv",
+      "community": 6,
+      "norm_label": "buildpeekabooenv()"
+    },
+    {
+      "label": "runPeekabooTool()",
+      "file_type": "code",
+      "source_file": "mcp/tools.js",
+      "source_location": "L143",
+      "id": "mcp_tools_runpeekabootool",
+      "community": 6,
+      "norm_label": "runpeekabootool()"
+    },
+    {
+      "label": "test_models.py",
+      "file_type": "code",
+      "source_file": "tests/test_models.py",
+      "source_location": "L1",
+      "id": "tests_test_models_py",
+      "community": 4,
+      "norm_label": "test_models.py"
+    },
+    {
+      "label": "test_json_envelope_success()",
+      "file_type": "code",
+      "source_file": "tests/test_models.py",
+      "source_location": "L5",
+      "id": "tests_test_models_test_json_envelope_success",
+      "community": 4,
+      "norm_label": "test_json_envelope_success()"
+    },
+    {
+      "label": "test_json_envelope_error()",
+      "file_type": "code",
+      "source_file": "tests/test_models.py",
+      "source_location": "L9",
+      "id": "tests_test_models_test_json_envelope_error",
+      "community": 4,
+      "norm_label": "test_json_envelope_error()"
+    },
+    {
+      "label": "test_bounds_center_and_element_serialization()",
+      "file_type": "code",
+      "source_file": "tests/test_models.py",
+      "source_location": "L17",
+      "id": "tests_test_models_test_bounds_center_and_element_serialization",
+      "community": 4,
+      "norm_label": "test_bounds_center_and_element_serialization()"
+    },
+    {
+      "label": "test_cli.py",
+      "file_type": "code",
+      "source_file": "tests/test_cli.py",
+      "source_location": "L1",
+      "id": "tests_test_cli_py",
+      "community": 10,
+      "norm_label": "test_cli.py"
+    },
+    {
+      "label": "test_permissions_status_json_outputs_envelope()",
+      "file_type": "code",
+      "source_file": "tests/test_cli.py",
+      "source_location": "L7",
+      "id": "tests_test_cli_test_permissions_status_json_outputs_envelope",
+      "community": 10,
+      "norm_label": "test_permissions_status_json_outputs_envelope()"
+    },
+    {
+      "label": "test_type_invokes_input_backend()",
+      "file_type": "code",
+      "source_file": "tests/test_cli.py",
+      "source_location": "L16",
+      "id": "tests_test_cli_test_type_invokes_input_backend",
+      "community": 10,
+      "norm_label": "test_type_invokes_input_backend()"
+    },
+    {
+      "label": "test_click_invokes_absolute_coordinates()",
+      "file_type": "code",
+      "source_file": "tests/test_cli.py",
+      "source_location": "L33",
+      "id": "tests_test_cli_test_click_invokes_absolute_coordinates",
+      "community": 10,
+      "norm_label": "test_click_invokes_absolute_coordinates()"
+    },
+    {
+      "label": "test_input.py",
+      "file_type": "code",
+      "source_file": "tests/test_input.py",
+      "source_location": "L1",
+      "id": "tests_test_input_py",
+      "community": 2,
+      "norm_label": "test_input.py"
+    },
+    {
+      "label": "test_ydotool_click_command()",
+      "file_type": "code",
+      "source_file": "tests/test_input.py",
+      "source_location": "L9",
+      "id": "tests_test_input_test_ydotool_click_command",
+      "community": 2,
+      "norm_label": "test_ydotool_click_command()"
+    },
+    {
+      "label": "test_ydotool_click_runs_move_then_click()",
+      "file_type": "code",
+      "source_file": "tests/test_input.py",
+      "source_location": "L18",
+      "id": "tests_test_input_test_ydotool_click_runs_move_then_click",
+      "community": 2,
+      "norm_label": "test_ydotool_click_runs_move_then_click()"
+    },
+    {
+      "label": "test_ydotool_type_command()",
+      "file_type": "code",
+      "source_file": "tests/test_input.py",
+      "source_location": "L35",
+      "id": "tests_test_input_test_ydotool_type_command",
+      "community": 2,
+      "norm_label": "test_ydotool_type_command()"
+    },
+    {
+      "label": "test_ydotool_hotkey_command_uses_legacy_key_surface()",
+      "file_type": "code",
+      "source_file": "tests/test_input.py",
+      "source_location": "L41",
+      "id": "tests_test_input_test_ydotool_hotkey_command_uses_legacy_key_surface",
+      "community": 2,
+      "norm_label": "test_ydotool_hotkey_command_uses_legacy_key_surface()"
+    },
+    {
+      "label": "test_ydotool_hotkey_supports_browser_address_shortcut()",
+      "file_type": "code",
+      "source_file": "tests/test_input.py",
+      "source_location": "L47",
+      "id": "tests_test_input_test_ydotool_hotkey_supports_browser_address_shortcut",
+      "community": 2,
+      "norm_label": "test_ydotool_hotkey_supports_browser_address_shortcut()"
+    },
+    {
+      "label": "test_ydotool_hotkey_normalizes_return_to_enter()",
+      "file_type": "code",
+      "source_file": "tests/test_input.py",
+      "source_location": "L53",
+      "id": "tests_test_input_test_ydotool_hotkey_normalizes_return_to_enter",
+      "community": 2,
+      "norm_label": "test_ydotool_hotkey_normalizes_return_to_enter()"
+    },
+    {
+      "label": "test_ydotool_hotkey_invalid_key_raises_error()",
+      "file_type": "code",
+      "source_file": "tests/test_input.py",
+      "source_location": "L59",
+      "id": "tests_test_input_test_ydotool_hotkey_invalid_key_raises_error",
+      "community": 2,
+      "norm_label": "test_ydotool_hotkey_invalid_key_raises_error()"
+    },
+    {
+      "label": "test_ydotool_scroll_command()",
+      "file_type": "code",
+      "source_file": "tests/test_input.py",
+      "source_location": "L66",
+      "id": "tests_test_input_test_ydotool_scroll_command",
+      "community": 2,
+      "norm_label": "test_ydotool_scroll_command()"
+    },
+    {
+      "label": "test_ydotool_click_smoke()",
+      "file_type": "code",
+      "source_file": "tests/test_input.py",
+      "source_location": "L73",
+      "id": "tests_test_input_test_ydotool_click_smoke",
+      "community": 2,
+      "norm_label": "test_ydotool_click_smoke()"
+    },
+    {
+      "label": "test_input_readiness_reports_missing_binary()",
+      "file_type": "code",
+      "source_file": "tests/test_input.py",
+      "source_location": "L85",
+      "id": "tests_test_input_test_input_readiness_reports_missing_binary",
+      "community": 2,
+      "norm_label": "test_input_readiness_reports_missing_binary()"
+    },
+    {
+      "label": "test_permissions.py",
+      "file_type": "code",
+      "source_file": "tests/test_permissions.py",
+      "source_location": "L1",
+      "id": "tests_test_permissions_py",
+      "community": 8,
+      "norm_label": "test_permissions.py"
+    },
+    {
+      "label": "test_permissions_status_contains_required_checks()",
+      "file_type": "code",
+      "source_file": "tests/test_permissions.py",
+      "source_location": "L6",
+      "id": "tests_test_permissions_test_permissions_status_contains_required_checks",
+      "community": 8,
+      "norm_label": "test_permissions_status_contains_required_checks()"
+    },
+    {
+      "label": "test_detect_atspi_binding_accepts_gi_fallback()",
+      "file_type": "code",
+      "source_file": "tests/test_permissions.py",
+      "source_location": "L15",
+      "id": "tests_test_permissions_test_detect_atspi_binding_accepts_gi_fallback",
+      "community": 8,
+      "norm_label": "test_detect_atspi_binding_accepts_gi_fallback()"
+    },
+    {
+      "label": "test_permissions_reports_gi_atspi_when_pyatspi_missing()",
+      "file_type": "code",
+      "source_file": "tests/test_permissions.py",
+      "source_location": "L28",
+      "id": "tests_test_permissions_test_permissions_reports_gi_atspi_when_pyatspi_missing",
+      "community": 8,
+      "norm_label": "test_permissions_reports_gi_atspi_when_pyatspi_missing()"
+    },
+    {
+      "label": "test_mcp_tools.mjs",
+      "file_type": "code",
+      "source_file": "tests/test_mcp_tools.mjs",
+      "source_location": "L1",
+      "id": "tests_test_mcp_tools_mjs",
+      "community": 6,
+      "norm_label": "test_mcp_tools.mjs"
+    },
+    {
+      "label": "names",
+      "file_type": "code",
+      "source_file": "tests/test_mcp_tools.mjs",
+      "source_location": "L6",
+      "id": "tests_test_mcp_tools_names",
+      "community": 6,
+      "norm_label": "names"
+    },
+    {
+      "label": "env",
+      "file_type": "code",
+      "source_file": "tests/test_mcp_tools.mjs",
+      "source_location": "L62",
+      "id": "tests_test_mcp_tools_env",
+      "community": 6,
+      "norm_label": "env"
+    },
+    {
+      "label": "test_snapshot.py",
+      "file_type": "code",
+      "source_file": "tests/test_snapshot.py",
+      "source_location": "L1",
+      "id": "tests_test_snapshot_py",
+      "community": 1,
+      "norm_label": "test_snapshot.py"
+    },
+    {
+      "label": "_snapshot()",
+      "file_type": "code",
+      "source_file": "tests/test_snapshot.py",
+      "source_location": "L5",
+      "id": "tests_test_snapshot_snapshot",
+      "community": 1,
+      "norm_label": "_snapshot()"
+    },
+    {
+      "label": "test_snapshot_store_round_trips_json()",
+      "file_type": "code",
+      "source_file": "tests/test_snapshot.py",
+      "source_location": "L16",
+      "id": "tests_test_snapshot_test_snapshot_store_round_trips_json",
+      "community": 1,
+      "norm_label": "test_snapshot_store_round_trips_json()"
+    },
+    {
+      "label": "test_resolve_element_prefers_id_then_unique_label()",
+      "file_type": "code",
+      "source_file": "tests/test_snapshot.py",
+      "source_location": "L26",
+      "id": "tests_test_snapshot_test_resolve_element_prefers_id_then_unique_label",
+      "community": 1,
+      "norm_label": "test_resolve_element_prefers_id_then_unique_label()"
+    },
+    {
+      "label": "test_resolve_element_rejects_ambiguous_label()",
+      "file_type": "code",
+      "source_file": "tests/test_snapshot.py",
+      "source_location": "L33",
+      "id": "tests_test_snapshot_test_resolve_element_rejects_ambiguous_label",
+      "community": 1,
+      "norm_label": "test_resolve_element_rejects_ambiguous_label()"
+    },
+    {
+      "label": "test_accessibility.py",
+      "file_type": "code",
+      "source_file": "tests/test_accessibility.py",
+      "source_location": "L1",
+      "id": "tests_test_accessibility_py",
+      "community": 3,
+      "norm_label": "test_accessibility.py"
+    },
+    {
+      "label": "test_accessibility_desktop_uses_gi_atspi_when_pyatspi_missing()",
+      "file_type": "code",
+      "source_file": "tests/test_accessibility.py",
+      "source_location": "L17",
+      "id": "tests_test_accessibility_test_accessibility_desktop_uses_gi_atspi_when_pyatspi_missing",
+      "community": 3,
+      "norm_label": "test_accessibility_desktop_uses_gi_atspi_when_pyatspi_missing()"
+    },
+    {
+      "label": "test_accessibility_desktop_errors_when_no_binding()",
+      "file_type": "code",
+      "source_file": "tests/test_accessibility.py",
+      "source_location": "L42",
+      "id": "tests_test_accessibility_test_accessibility_desktop_errors_when_no_binding",
+      "community": 3,
+      "norm_label": "test_accessibility_desktop_errors_when_no_binding()"
+    },
+    {
+      "label": "test_discover_atspi_bus_address_finds_runtime_socket()",
+      "file_type": "code",
+      "source_file": "tests/test_accessibility.py",
+      "source_location": "L57",
+      "id": "tests_test_accessibility_test_discover_atspi_bus_address_finds_runtime_socket",
+      "community": 3,
+      "norm_label": "test_discover_atspi_bus_address_finds_runtime_socket()"
+    },
+    {
+      "label": "test_ensure_atspi_bus_address_sets_missing_env()",
+      "file_type": "code",
+      "source_file": "tests/test_accessibility.py",
+      "source_location": "L65",
+      "id": "tests_test_accessibility_test_ensure_atspi_bus_address_sets_missing_env",
+      "community": 3,
+      "norm_label": "test_ensure_atspi_bus_address_sets_missing_env()"
+    },
+    {
+      "label": "test_assert_atspi_bus_connectable_reports_blocked_socket()",
+      "file_type": "code",
+      "source_file": "tests/test_accessibility.py",
+      "source_location": "L76",
+      "id": "tests_test_accessibility_test_assert_atspi_bus_connectable_reports_blocked_socket",
+      "community": 3,
+      "norm_label": "test_assert_atspi_bus_connectable_reports_blocked_socket()"
+    },
+    {
+      "label": "test_suppress_native_stderr_hides_fd_level_noise()",
+      "file_type": "code",
+      "source_file": "tests/test_accessibility.py",
+      "source_location": "L93",
+      "id": "tests_test_accessibility_test_suppress_native_stderr_hides_fd_level_noise",
+      "community": 3,
+      "norm_label": "test_suppress_native_stderr_hides_fd_level_noise()"
+    },
+    {
+      "label": "test_capture.py",
+      "file_type": "code",
+      "source_file": "tests/test_capture.py",
+      "source_location": "L1",
+      "id": "tests_test_capture_py",
+      "community": 0,
+      "norm_label": "test_capture.py"
+    },
+    {
+      "label": "test_capture_auto_order_prefers_cosmic_on_cosmic()",
+      "file_type": "code",
+      "source_file": "tests/test_capture.py",
+      "source_location": "L8",
+      "id": "tests_test_capture_test_capture_auto_order_prefers_cosmic_on_cosmic",
+      "community": 0,
+      "norm_label": "test_capture_auto_order_prefers_cosmic_on_cosmic()"
+    },
+    {
+      "label": "test_capture_auto_order_uses_grim_when_not_cosmic()",
+      "file_type": "code",
+      "source_file": "tests/test_capture.py",
+      "source_location": "L17",
+      "id": "tests_test_capture_test_capture_auto_order_uses_grim_when_not_cosmic",
+      "community": 0,
+      "norm_label": "test_capture_auto_order_uses_grim_when_not_cosmic()"
+    },
+    {
+      "label": "test_grim_screen_command_stdout()",
+      "file_type": "code",
+      "source_file": "tests/test_capture.py",
+      "source_location": "L26",
+      "id": "tests_test_capture_test_grim_screen_command_stdout",
+      "community": 0,
+      "norm_label": "test_grim_screen_command_stdout()"
+    },
+    {
+      "label": "test_grim_area_capture_crops_geometry()",
+      "file_type": "code",
+      "source_file": "tests/test_capture.py",
+      "source_location": "L32",
+      "id": "tests_test_capture_test_grim_area_capture_crops_geometry",
+      "community": 0,
+      "norm_label": "test_grim_area_capture_crops_geometry()"
+    },
+    {
+      "label": "test_cosmic_screenshot_command_writes_path()",
+      "file_type": "code",
+      "source_file": "tests/test_capture.py",
+      "source_location": "L43",
+      "id": "tests_test_capture_test_cosmic_screenshot_command_writes_path",
+      "community": 0,
+      "norm_label": "test_cosmic_screenshot_command_writes_path()"
+    },
+    {
+      "label": "test_cosmic_screenshot_suppresses_helper_stdout()",
+      "file_type": "code",
+      "source_file": "tests/test_capture.py",
+      "source_location": "L55",
+      "id": "tests_test_capture_test_cosmic_screenshot_suppresses_helper_stdout",
+      "community": 0,
+      "norm_label": "test_cosmic_screenshot_suppresses_helper_stdout()"
+    },
+    {
+      "label": "test_capture_manager_skips_cosmic_for_stdout()",
+      "file_type": "code",
+      "source_file": "tests/test_capture.py",
+      "source_location": "L74",
+      "id": "tests_test_capture_test_capture_manager_skips_cosmic_for_stdout",
+      "community": 0,
+      "norm_label": "test_capture_manager_skips_cosmic_for_stdout()"
+    },
+    {
+      "label": "test_screen.py",
+      "file_type": "code",
+      "source_file": "tests/test_screen.py",
+      "source_location": "L1",
+      "id": "tests_test_screen_py",
+      "community": 9,
+      "norm_label": "test_screen.py"
+    },
+    {
+      "label": "test_parse_cosmic_randr_outputs()",
+      "file_type": "code",
+      "source_file": "tests/test_screen.py",
+      "source_location": "L18",
+      "id": "tests_test_screen_test_parse_cosmic_randr_outputs",
+      "community": 9,
+      "norm_label": "test_parse_cosmic_randr_outputs()"
+    },
+    {
+      "label": "test_cosmic_randr_backend_invokes_list()",
+      "file_type": "code",
+      "source_file": "tests/test_screen.py",
+      "source_location": "L25",
+      "id": "tests_test_screen_test_cosmic_randr_backend_invokes_list",
+      "community": 9,
+      "norm_label": "test_cosmic_randr_backend_invokes_list()"
+    },
+    {
+      "label": "Peekaboo Linux",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "readme_peekaboo_linux",
+      "community": 5,
+      "norm_label": "peekaboo linux"
+    },
+    {
+      "label": "Python 3.12 CLI",
+      "file_type": "rationale",
+      "source_file": "README.md",
+      "source_location": "L3",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "readme_python_cli",
+      "community": 5,
+      "norm_label": "python 3.12 cli"
+    },
+    {
+      "label": "Node 22 MCP Adapter",
+      "file_type": "rationale",
+      "source_file": "README.md",
+      "source_location": "L3",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "readme_node_mcp_adapter",
+      "community": 5,
+      "norm_label": "node 22 mcp adapter"
+    },
+    {
+      "label": "Linux Desktop Automation",
+      "file_type": "rationale",
+      "source_file": "README.md",
+      "source_location": "L3",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "readme_linux_desktop_automation",
+      "community": 5,
+      "norm_label": "linux desktop automation"
+    },
+    {
+      "label": "COSMIC Wayland Target",
+      "file_type": "rationale",
+      "source_file": "README.md",
+      "source_location": "L3",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "readme_cosmic_wayland_target",
+      "community": 5,
+      "norm_label": "cosmic wayland target"
+    },
+    {
+      "label": "MVP Commands",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L5",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "readme_mvp_commands",
+      "community": 5,
+      "norm_label": "mvp commands"
+    },
+    {
+      "label": "Visual Perception Commands",
+      "file_type": "rationale",
+      "source_file": "README.md",
+      "source_location": "L7-L8",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "readme_visual_perception",
+      "community": 5,
+      "norm_label": "visual perception commands"
+    },
+    {
+      "label": "Input Control Commands",
+      "file_type": "rationale",
+      "source_file": "README.md",
+      "source_location": "L9-L12",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "readme_input_control",
+      "community": 5,
+      "norm_label": "input control commands"
+    },
+    {
+      "label": "State Listing Commands",
+      "file_type": "rationale",
+      "source_file": "README.md",
+      "source_location": "L13-L15",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "readme_state_listing",
+      "community": 5,
+      "norm_label": "state listing commands"
+    },
+    {
+      "label": "Development Checks",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L17-L22",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "readme_development_checks",
+      "community": 5,
+      "norm_label": "development checks"
+    }
+  ],
+  "links": [
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo-mcp.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "peekaboo_mcp_js",
+      "target": "peekaboo_linux_peekaboo_mcp_root",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo-mcp.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "peekaboo_mcp_js",
+      "target": "peekaboo_linux_peekaboo_mcp_serverpath",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo-mcp.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "peekaboo_mcp_js",
+      "target": "peekaboo_linux_peekaboo_mcp_start",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "README.md",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "readme_node_mcp_adapter",
+      "target": "peekaboo_mcp_js"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "package_json",
+      "target": "peekaboo_linux_package_name",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "package_json",
+      "target": "peekaboo_linux_package_version",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "package_json",
+      "target": "peekaboo_linux_package_type",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "package_json",
+      "target": "peekaboo_linux_package_bin",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "package_json",
+      "target": "peekaboo_linux_package_scripts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "package_json",
+      "target": "peekaboo_linux_package_engines",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "package_json",
+      "target": "peekaboo_linux_package_dependencies",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "README.md",
+      "source_location": "L20-L22",
+      "weight": 1.0,
+      "source": "readme_development_checks",
+      "target": "package_json"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "peekaboo_linux_package_bin",
+      "target": "peekaboo_linux_package_bin_peekaboo_linux_mcp",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "peekaboo_linux_package_scripts",
+      "target": "peekaboo_linux_package_scripts_test",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "peekaboo_linux_package_engines",
+      "target": "peekaboo_linux_package_engines_node",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "peekaboo_linux_package_dependencies",
+      "target": "peekaboo_linux_package_dependencies_modelcontextprotocol_sdk",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/cli.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "peekaboo_linux_cli_py",
+      "target": "peekaboo_linux_cli_print",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/cli.py",
+      "source_location": "L25",
+      "weight": 1.0,
+      "source": "peekaboo_linux_cli_py",
+      "target": "peekaboo_linux_cli_build_parser",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/cli.py",
+      "source_location": "L71",
+      "weight": 1.0,
+      "source": "peekaboo_linux_cli_py",
+      "target": "peekaboo_linux_cli_main",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "README.md",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "readme_python_cli",
+      "target": "peekaboo_linux_cli_py"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/cli.py",
+      "source_location": "L76",
+      "weight": 1.0,
+      "source": "peekaboo_linux_cli_main",
+      "target": "peekaboo_linux_cli_print",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/cli.py",
+      "source_location": "L72",
+      "weight": 1.0,
+      "source": "peekaboo_linux_cli_main",
+      "target": "peekaboo_linux_cli_build_parser",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "peekaboo_linux/cli.py",
+      "source_location": "L76",
+      "weight": 1.0,
+      "source": "peekaboo_linux_cli_main",
+      "target": "peekaboo_linux_result_ok"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "peekaboo_linux/cli.py",
+      "source_location": "L76",
+      "weight": 1.0,
+      "source": "peekaboo_linux_cli_main",
+      "target": "peekaboo_linux_permissions_collect_permissions"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "peekaboo_linux/cli.py",
+      "source_location": "L88",
+      "weight": 1.0,
+      "source": "peekaboo_linux_cli_main",
+      "target": "backends_accessibility_snapshot_accessibility_tree"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "peekaboo_linux/cli.py",
+      "source_location": "L89",
+      "weight": 1.0,
+      "source": "peekaboo_linux_cli_main",
+      "target": "peekaboo_linux_snapshot_snapshotstore"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "peekaboo_linux/cli.py",
+      "source_location": "L96",
+      "weight": 1.0,
+      "source": "peekaboo_linux_cli_main",
+      "target": "peekaboo_linux_result_error"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "peekaboo_linux/cli.py",
+      "source_location": "L102",
+      "weight": 1.0,
+      "source": "peekaboo_linux_cli_main",
+      "target": "peekaboo_linux_snapshot_resolve_element"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "peekaboo_linux/cli.py",
+      "source_location": "L126",
+      "weight": 1.0,
+      "source": "peekaboo_linux_cli_main",
+      "target": "backends_windows_list_apps"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "peekaboo_linux/cli.py",
+      "source_location": "L129",
+      "weight": 1.0,
+      "source": "peekaboo_linux_cli_main",
+      "target": "backends_windows_list_windows"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "peekaboo_linux_models_py",
+      "target": "peekaboo_linux_models_bounds",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L90",
+      "weight": 1.0,
+      "source": "peekaboo_linux_models_py",
+      "target": "peekaboo_linux_models_from_dict",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "peekaboo_linux_models_py",
+      "target": "peekaboo_linux_models_screeninfo",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "source": "peekaboo_linux_models_py",
+      "target": "peekaboo_linux_models_captureresult",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L47",
+      "weight": 1.0,
+      "source": "peekaboo_linux_models_py",
+      "target": "peekaboo_linux_models_uielement",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L81",
+      "weight": 1.0,
+      "source": "peekaboo_linux_models_py",
+      "target": "peekaboo_linux_models_snapshot",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L99",
+      "weight": 1.0,
+      "source": "peekaboo_linux_models_py",
+      "target": "peekaboo_linux_models_appinfo",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L109",
+      "weight": 1.0,
+      "source": "peekaboo_linux_models_py",
+      "target": "peekaboo_linux_models_windowinfo",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "peekaboo_linux_models_bounds",
+      "target": "peekaboo_linux_models_bounds_center",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "peekaboo_linux_models_bounds",
+      "target": "peekaboo_linux_models_bounds_to_dict",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L9",
+      "weight": 0.8,
+      "source": "backends_capture_captureerror",
+      "target": "peekaboo_linux_models_bounds",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L9",
+      "weight": 0.8,
+      "source": "backends_capture_capturebackend",
+      "target": "peekaboo_linux_models_bounds",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L9",
+      "weight": 0.8,
+      "source": "backends_capture_grimbackend",
+      "target": "peekaboo_linux_models_bounds",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L9",
+      "weight": 0.8,
+      "source": "backends_capture_cosmicscreenshotbackend",
+      "target": "peekaboo_linux_models_bounds",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L9",
+      "weight": 0.8,
+      "source": "backends_capture_xdgportalbackend",
+      "target": "peekaboo_linux_models_bounds",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L9",
+      "weight": 0.8,
+      "source": "backends_capture_capturemanager",
+      "target": "peekaboo_linux_models_bounds",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "peekaboo_linux/backends/screen.py",
+      "source_location": "L8",
+      "weight": 0.8,
+      "source": "backends_screen_cosmicrandrscreenbackend",
+      "target": "peekaboo_linux_models_bounds",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_models.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "source": "tests_test_models_test_bounds_center_and_element_serialization",
+      "target": "peekaboo_linux_models_bounds"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_snapshot.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "tests_test_snapshot_snapshot",
+      "target": "peekaboo_linux_models_bounds"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_snapshot.py",
+      "source_location": "L38",
+      "weight": 1.0,
+      "source": "tests_test_snapshot_test_resolve_element_rejects_ambiguous_label",
+      "target": "peekaboo_linux_models_bounds"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_capture.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "source": "tests_test_capture_test_grim_area_capture_crops_geometry",
+      "target": "peekaboo_linux_models_bounds"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L32",
+      "weight": 1.0,
+      "source": "peekaboo_linux_models_screeninfo",
+      "target": "peekaboo_linux_models_screeninfo_to_dict",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "peekaboo_linux/backends/screen.py",
+      "source_location": "L8",
+      "weight": 0.8,
+      "source": "backends_screen_cosmicrandrscreenbackend",
+      "target": "peekaboo_linux_models_screeninfo",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L33",
+      "weight": 1.0,
+      "source": "peekaboo_linux_models_screeninfo_to_dict",
+      "target": "peekaboo_linux_models_windowinfo_to_dict",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "source": "peekaboo_linux_models_captureresult",
+      "target": "peekaboo_linux_models_captureresult_to_dict",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L9",
+      "weight": 0.8,
+      "source": "backends_capture_captureerror",
+      "target": "peekaboo_linux_models_captureresult",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L9",
+      "weight": 0.8,
+      "source": "backends_capture_capturebackend",
+      "target": "peekaboo_linux_models_captureresult",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L9",
+      "weight": 0.8,
+      "source": "backends_capture_grimbackend",
+      "target": "peekaboo_linux_models_captureresult",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L9",
+      "weight": 0.8,
+      "source": "backends_capture_cosmicscreenshotbackend",
+      "target": "peekaboo_linux_models_captureresult",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L9",
+      "weight": 0.8,
+      "source": "backends_capture_xdgportalbackend",
+      "target": "peekaboo_linux_models_captureresult",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L9",
+      "weight": 0.8,
+      "source": "backends_capture_capturemanager",
+      "target": "peekaboo_linux_models_captureresult",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L27",
+      "weight": 1.0,
+      "source": "backends_capture_capturebackend_capture",
+      "target": "peekaboo_linux_models_captureresult"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L67",
+      "weight": 1.0,
+      "source": "backends_capture_cosmicscreenshotbackend_capture",
+      "target": "peekaboo_linux_models_captureresult"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "source": "peekaboo_linux_models_uielement",
+      "target": "peekaboo_linux_models_uielement_to_dict",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "peekaboo_linux/snapshot.py",
+      "source_location": "L7",
+      "weight": 0.8,
+      "source": "peekaboo_linux_snapshot_snapshotstore",
+      "target": "peekaboo_linux_models_uielement",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_models.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "tests_test_models_test_bounds_center_and_element_serialization",
+      "target": "peekaboo_linux_models_uielement"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_snapshot.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "tests_test_snapshot_snapshot",
+      "target": "peekaboo_linux_models_uielement"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_snapshot.py",
+      "source_location": "L38",
+      "weight": 1.0,
+      "source": "tests_test_snapshot_test_resolve_element_rejects_ambiguous_label",
+      "target": "peekaboo_linux_models_uielement"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L61",
+      "weight": 1.0,
+      "source": "peekaboo_linux_models_uielement_to_dict",
+      "target": "peekaboo_linux_models_windowinfo_to_dict",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L86",
+      "weight": 1.0,
+      "source": "peekaboo_linux_models_snapshot",
+      "target": "peekaboo_linux_models_snapshot_to_dict",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "peekaboo_linux/snapshot.py",
+      "source_location": "L7",
+      "weight": 0.8,
+      "source": "peekaboo_linux_snapshot_snapshotstore",
+      "target": "peekaboo_linux_models_snapshot",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L122",
+      "weight": 1.0,
+      "source": "backends_accessibility_snapshot_accessibility_tree",
+      "target": "peekaboo_linux_models_snapshot"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_snapshot.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "tests_test_snapshot_snapshot",
+      "target": "peekaboo_linux_models_snapshot"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_snapshot.py",
+      "source_location": "L34",
+      "weight": 1.0,
+      "source": "tests_test_snapshot_test_resolve_element_rejects_ambiguous_label",
+      "target": "peekaboo_linux_models_snapshot"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L87",
+      "weight": 1.0,
+      "source": "peekaboo_linux_models_snapshot_to_dict",
+      "target": "peekaboo_linux_models_windowinfo_to_dict",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L104",
+      "weight": 1.0,
+      "source": "peekaboo_linux_models_appinfo",
+      "target": "peekaboo_linux_models_appinfo_to_dict",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/models.py",
+      "source_location": "L115",
+      "weight": 1.0,
+      "source": "peekaboo_linux_models_windowinfo",
+      "target": "peekaboo_linux_models_windowinfo_to_dict",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "peekaboo_linux/backends/windows.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "backends_windows_list_windows",
+      "target": "peekaboo_linux_models_windowinfo"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/__init__.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "peekaboo_linux_init_rationale_1",
+      "target": "peekaboo_linux_init_py",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/result.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "peekaboo_linux_result_py",
+      "target": "peekaboo_linux_result_ok",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/result.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "peekaboo_linux_result_py",
+      "target": "peekaboo_linux_result_error",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_models.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "tests_test_models_test_json_envelope_success",
+      "target": "peekaboo_linux_result_ok"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_models.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "tests_test_models_test_json_envelope_error",
+      "target": "peekaboo_linux_result_error"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/permissions.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "peekaboo_linux_permissions_py",
+      "target": "peekaboo_linux_permissions_check",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/permissions.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "peekaboo_linux_permissions_py",
+      "target": "peekaboo_linux_permissions_gi_atspi_importable",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/permissions.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "source": "peekaboo_linux_permissions_py",
+      "target": "peekaboo_linux_permissions_detect_atspi_binding",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/permissions.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "source": "peekaboo_linux_permissions_py",
+      "target": "peekaboo_linux_permissions_collect_permissions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/permissions.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "source": "peekaboo_linux_permissions_collect_permissions",
+      "target": "peekaboo_linux_permissions_check",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/permissions.py",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "peekaboo_linux_permissions_detect_atspi_binding",
+      "target": "peekaboo_linux_permissions_gi_atspi_importable",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/permissions.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "source": "peekaboo_linux_permissions_collect_permissions",
+      "target": "peekaboo_linux_permissions_detect_atspi_binding",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_permissions.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "source": "tests_test_permissions_test_detect_atspi_binding_accepts_gi_fallback",
+      "target": "peekaboo_linux_permissions_detect_atspi_binding"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_permissions.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "tests_test_permissions_test_permissions_status_contains_required_checks",
+      "target": "peekaboo_linux_permissions_collect_permissions"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_permissions.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "source": "tests_test_permissions_test_permissions_reports_gi_atspi_when_pyatspi_missing",
+      "target": "peekaboo_linux_permissions_collect_permissions"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/snapshot.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "peekaboo_linux_snapshot_py",
+      "target": "peekaboo_linux_snapshot_default_snapshot_root",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/snapshot.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "peekaboo_linux_snapshot_py",
+      "target": "peekaboo_linux_snapshot_snapshotstore",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/snapshot.py",
+      "source_location": "L33",
+      "weight": 1.0,
+      "source": "peekaboo_linux_snapshot_py",
+      "target": "peekaboo_linux_snapshot_flatten",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/snapshot.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "source": "peekaboo_linux_snapshot_py",
+      "target": "peekaboo_linux_snapshot_resolve_element",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/snapshot.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "source": "peekaboo_linux_snapshot_snapshotstore_init",
+      "target": "peekaboo_linux_snapshot_default_snapshot_root",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/snapshot.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "peekaboo_linux_snapshot_snapshotstore",
+      "target": "peekaboo_linux_snapshot_snapshotstore_init",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/snapshot.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "peekaboo_linux_snapshot_snapshotstore",
+      "target": "peekaboo_linux_snapshot_snapshotstore_save",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/snapshot.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "source": "peekaboo_linux_snapshot_snapshotstore",
+      "target": "peekaboo_linux_snapshot_snapshotstore_load",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_snapshot.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "tests_test_snapshot_test_snapshot_store_round_trips_json",
+      "target": "peekaboo_linux_snapshot_snapshotstore"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/snapshot.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "source": "peekaboo_linux_snapshot_resolve_element",
+      "target": "peekaboo_linux_snapshot_flatten",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_snapshot.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "source": "tests_test_snapshot_test_resolve_element_prefers_id_then_unique_label",
+      "target": "peekaboo_linux_snapshot_resolve_element"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_snapshot.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "source": "tests_test_snapshot_test_resolve_element_rejects_ambiguous_label",
+      "target": "peekaboo_linux_snapshot_resolve_element"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "peekaboo_linux_backends_accessibility_py",
+      "target": "backends_accessibility_suppress_native_stderr",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L25",
+      "weight": 1.0,
+      "source": "peekaboo_linux_backends_accessibility_py",
+      "target": "backends_accessibility_discover_atspi_bus_address",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "source": "peekaboo_linux_backends_accessibility_py",
+      "target": "backends_accessibility_ensure_atspi_bus_address",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L46",
+      "weight": 1.0,
+      "source": "peekaboo_linux_backends_accessibility_py",
+      "target": "backends_accessibility_assert_atspi_bus_connectable",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L57",
+      "weight": 1.0,
+      "source": "peekaboo_linux_backends_accessibility_py",
+      "target": "backends_accessibility_get_accessibility_desktop",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L79",
+      "weight": 1.0,
+      "source": "peekaboo_linux_backends_accessibility_py",
+      "target": "backends_accessibility_child_count",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L87",
+      "weight": 1.0,
+      "source": "peekaboo_linux_backends_accessibility_py",
+      "target": "backends_accessibility_child_at",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L95",
+      "weight": 1.0,
+      "source": "peekaboo_linux_backends_accessibility_py",
+      "target": "backends_accessibility_name",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L103",
+      "weight": 1.0,
+      "source": "peekaboo_linux_backends_accessibility_py",
+      "target": "backends_accessibility_role",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L111",
+      "weight": 1.0,
+      "source": "peekaboo_linux_backends_accessibility_py",
+      "target": "backends_accessibility_snapshot_accessibility_tree",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L62",
+      "weight": 1.0,
+      "source": "backends_accessibility_get_accessibility_desktop",
+      "target": "backends_accessibility_suppress_native_stderr",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L113",
+      "weight": 1.0,
+      "source": "backends_accessibility_snapshot_accessibility_tree",
+      "target": "backends_accessibility_suppress_native_stderr",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_accessibility.py",
+      "source_location": "L94",
+      "weight": 1.0,
+      "source": "tests_test_accessibility_test_suppress_native_stderr_hides_fd_level_noise",
+      "target": "backends_accessibility_suppress_native_stderr"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L40",
+      "weight": 1.0,
+      "source": "backends_accessibility_ensure_atspi_bus_address",
+      "target": "backends_accessibility_discover_atspi_bus_address",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_accessibility.py",
+      "source_location": "L62",
+      "weight": 1.0,
+      "source": "tests_test_accessibility_test_discover_atspi_bus_address_finds_runtime_socket",
+      "target": "backends_accessibility_discover_atspi_bus_address"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L58",
+      "weight": 1.0,
+      "source": "backends_accessibility_get_accessibility_desktop",
+      "target": "backends_accessibility_ensure_atspi_bus_address",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_accessibility.py",
+      "source_location": "L72",
+      "weight": 1.0,
+      "source": "tests_test_accessibility_test_ensure_atspi_bus_address_sets_missing_env",
+      "target": "backends_accessibility_ensure_atspi_bus_address"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L58",
+      "weight": 1.0,
+      "source": "backends_accessibility_get_accessibility_desktop",
+      "target": "backends_accessibility_assert_atspi_bus_connectable",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L54",
+      "weight": 1.0,
+      "source": "backends_accessibility_assert_atspi_bus_connectable",
+      "target": "runtimeerror"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_accessibility.py",
+      "source_location": "L90",
+      "weight": 1.0,
+      "source": "tests_test_accessibility_test_assert_atspi_bus_connectable_reports_blocked_socket",
+      "target": "backends_accessibility_assert_atspi_bus_connectable"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L114",
+      "weight": 1.0,
+      "source": "backends_accessibility_snapshot_accessibility_tree",
+      "target": "backends_accessibility_get_accessibility_desktop",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L76",
+      "weight": 1.0,
+      "source": "backends_accessibility_get_accessibility_desktop",
+      "target": "runtimeerror"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_accessibility.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "source": "tests_test_accessibility_test_accessibility_desktop_uses_gi_atspi_when_pyatspi_missing",
+      "target": "backends_accessibility_get_accessibility_desktop"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_accessibility.py",
+      "source_location": "L54",
+      "weight": 1.0,
+      "source": "tests_test_accessibility_test_accessibility_desktop_errors_when_no_binding",
+      "target": "backends_accessibility_get_accessibility_desktop"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L115",
+      "weight": 1.0,
+      "source": "backends_accessibility_snapshot_accessibility_tree",
+      "target": "backends_accessibility_child_count",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L116",
+      "weight": 1.0,
+      "source": "backends_accessibility_snapshot_accessibility_tree",
+      "target": "backends_accessibility_child_at",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L119",
+      "weight": 1.0,
+      "source": "backends_accessibility_snapshot_accessibility_tree",
+      "target": "backends_accessibility_name",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/accessibility.py",
+      "source_location": "L119",
+      "weight": 1.0,
+      "source": "backends_accessibility_snapshot_accessibility_tree",
+      "target": "backends_accessibility_role",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/__init__.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "backends_init_rationale_1",
+      "target": "peekaboo_linux_backends_init_py",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "peekaboo_linux_backends_capture_py",
+      "target": "backends_capture_captureerror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "peekaboo_linux_backends_capture_py",
+      "target": "backends_capture_capturebackend",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "source": "peekaboo_linux_backends_capture_py",
+      "target": "backends_capture_grimbackend",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L44",
+      "weight": 1.0,
+      "source": "peekaboo_linux_backends_capture_py",
+      "target": "backends_capture_cosmicscreenshotbackend",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L71",
+      "weight": 1.0,
+      "source": "peekaboo_linux_backends_capture_py",
+      "target": "backends_capture_xdgportalbackend",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L80",
+      "weight": 1.0,
+      "source": "peekaboo_linux_backends_capture_py",
+      "target": "backends_capture_capturemanager",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L84",
+      "weight": 1.0,
+      "source": "peekaboo_linux_backends_capture_py",
+      "target": "backends_capture_auto",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "backends_capture_captureerror",
+      "target": "runtimeerror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L50",
+      "weight": 1.0,
+      "source": "backends_capture_cosmicscreenshotbackend_command_for",
+      "target": "backends_capture_captureerror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L65",
+      "weight": 1.0,
+      "source": "backends_capture_cosmicscreenshotbackend_capture",
+      "target": "backends_capture_captureerror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L76",
+      "weight": 1.0,
+      "source": "backends_capture_xdgportalbackend_command_for",
+      "target": "backends_capture_captureerror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L103",
+      "weight": 1.0,
+      "source": "backends_capture_capturemanager_capture",
+      "target": "backends_capture_captureerror",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "backends_capture_capturebackend",
+      "target": "backends_capture_capturebackend_command_for",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "source": "backends_capture_capturebackend",
+      "target": "backends_capture_capturebackend_capture",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "source": "backends_capture_grimbackend",
+      "target": "backends_capture_capturebackend",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L44",
+      "weight": 1.0,
+      "source": "backends_capture_cosmicscreenshotbackend",
+      "target": "backends_capture_capturebackend",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L71",
+      "weight": 1.0,
+      "source": "backends_capture_xdgportalbackend",
+      "target": "backends_capture_capturebackend",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L25",
+      "weight": 1.0,
+      "source": "backends_capture_capturebackend_capture",
+      "target": "backends_capture_xdgportalbackend_command_for",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "source": "backends_capture_grimbackend",
+      "target": "backends_capture_grimbackend_command_for",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L90",
+      "weight": 1.0,
+      "source": "backends_capture_auto",
+      "target": "backends_capture_grimbackend",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_capture.py",
+      "source_location": "L27",
+      "weight": 1.0,
+      "source": "tests_test_capture_test_grim_screen_command_stdout",
+      "target": "backends_capture_grimbackend"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_capture.py",
+      "source_location": "L33",
+      "weight": 1.0,
+      "source": "tests_test_capture_test_grim_area_capture_crops_geometry",
+      "target": "backends_capture_grimbackend"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "source": "backends_capture_cosmicscreenshotbackend",
+      "target": "backends_capture_cosmicscreenshotbackend_command_for",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L55",
+      "weight": 1.0,
+      "source": "backends_capture_cosmicscreenshotbackend",
+      "target": "backends_capture_cosmicscreenshotbackend_capture",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L88",
+      "weight": 1.0,
+      "source": "backends_capture_auto",
+      "target": "backends_capture_cosmicscreenshotbackend",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_capture.py",
+      "source_location": "L44",
+      "weight": 1.0,
+      "source": "tests_test_capture_test_cosmic_screenshot_command_writes_path",
+      "target": "backends_capture_cosmicscreenshotbackend"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_capture.py",
+      "source_location": "L67",
+      "weight": 1.0,
+      "source": "tests_test_capture_test_cosmic_screenshot_suppresses_helper_stdout",
+      "target": "backends_capture_cosmicscreenshotbackend"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_capture.py",
+      "source_location": "L85",
+      "weight": 1.0,
+      "source": "tests_test_capture_test_capture_manager_skips_cosmic_for_stdout",
+      "target": "backends_capture_cosmicscreenshotbackend"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L58",
+      "weight": 1.0,
+      "source": "backends_capture_cosmicscreenshotbackend_capture",
+      "target": "backends_capture_xdgportalbackend_command_for",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L75",
+      "weight": 1.0,
+      "source": "backends_capture_xdgportalbackend",
+      "target": "backends_capture_xdgportalbackend_command_for",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L91",
+      "weight": 1.0,
+      "source": "backends_capture_auto",
+      "target": "backends_capture_xdgportalbackend",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/capture.py",
+      "source_location": "L94",
+      "weight": 1.0,
+      "source": "backends_capture_capturemanager",
+      "target": "backends_capture_capturemanager_capture",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_capture.py",
+      "source_location": "L85",
+      "weight": 1.0,
+      "source": "tests_test_capture_test_capture_manager_skips_cosmic_for_stdout",
+      "target": "backends_capture_capturemanager"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/windows.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "peekaboo_linux_backends_windows_py",
+      "target": "backends_windows_list_apps",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/windows.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "peekaboo_linux_backends_windows_py",
+      "target": "backends_windows_list_windows",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/screen.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "peekaboo_linux_backends_screen_py",
+      "target": "backends_screen_parse_cosmic_randr",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/screen.py",
+      "source_location": "L44",
+      "weight": 1.0,
+      "source": "peekaboo_linux_backends_screen_py",
+      "target": "backends_screen_cosmicrandrscreenbackend",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/screen.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "source": "peekaboo_linux_backends_screen_py",
+      "target": "backends_screen_auto",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/screen.py",
+      "source_location": "L54",
+      "weight": 1.0,
+      "source": "backends_screen_cosmicrandrscreenbackend_list_screens",
+      "target": "backends_screen_parse_cosmic_randr",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_screen.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "source": "tests_test_screen_test_parse_cosmic_randr_outputs",
+      "target": "backends_screen_parse_cosmic_randr"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/screen.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "source": "backends_screen_cosmicrandrscreenbackend",
+      "target": "backends_screen_cosmicrandrscreenbackend_list_screens",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_screen.py",
+      "source_location": "L34",
+      "weight": 1.0,
+      "source": "tests_test_screen_test_cosmic_randr_backend_invokes_list",
+      "target": "backends_screen_cosmicrandrscreenbackend"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/input.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "source": "peekaboo_linux_backends_input_py",
+      "target": "backends_input_readiness",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/input.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "source": "peekaboo_linux_backends_input_py",
+      "target": "backends_input_ydotoolinputbackend",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/input.py",
+      "source_location": "L34",
+      "weight": 1.0,
+      "source": "peekaboo_linux_backends_input_py",
+      "target": "backends_input_auto",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/input.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "source": "backends_input_ydotoolinputbackend_ready",
+      "target": "backends_input_readiness",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/input.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "source": "backends_input_ydotoolinputbackend",
+      "target": "backends_input_ydotoolinputbackend_ready",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/input.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "source": "backends_input_ydotoolinputbackend",
+      "target": "backends_input_ydotoolinputbackend_click_commands",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/input.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "source": "backends_input_ydotoolinputbackend",
+      "target": "backends_input_ydotoolinputbackend_click",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/input.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "source": "backends_input_ydotoolinputbackend",
+      "target": "backends_input_ydotoolinputbackend_type_command",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/input.py",
+      "source_location": "L55",
+      "weight": 1.0,
+      "source": "backends_input_ydotoolinputbackend",
+      "target": "backends_input_ydotoolinputbackend_hotkey_command",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/input.py",
+      "source_location": "L65",
+      "weight": 1.0,
+      "source": "backends_input_ydotoolinputbackend",
+      "target": "backends_input_ydotoolinputbackend_scroll_command",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/input.py",
+      "source_location": "L75",
+      "weight": 1.0,
+      "source": "backends_input_ydotoolinputbackend",
+      "target": "backends_input_ydotoolinputbackend_run",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_input.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "tests_test_input_test_ydotool_click_command",
+      "target": "backends_input_ydotoolinputbackend"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_input.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "tests_test_input_test_ydotool_click_runs_move_then_click",
+      "target": "backends_input_ydotoolinputbackend"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_input.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "source": "tests_test_input_test_ydotool_type_command",
+      "target": "backends_input_ydotoolinputbackend"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_input.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "source": "tests_test_input_test_ydotool_hotkey_command_uses_legacy_key_surface",
+      "target": "backends_input_ydotoolinputbackend"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_input.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "source": "tests_test_input_test_ydotool_hotkey_supports_browser_address_shortcut",
+      "target": "backends_input_ydotoolinputbackend"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_input.py",
+      "source_location": "L54",
+      "weight": 1.0,
+      "source": "tests_test_input_test_ydotool_hotkey_normalizes_return_to_enter",
+      "target": "backends_input_ydotoolinputbackend"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_input.py",
+      "source_location": "L60",
+      "weight": 1.0,
+      "source": "tests_test_input_test_ydotool_hotkey_invalid_key_raises_error",
+      "target": "backends_input_ydotoolinputbackend"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_input.py",
+      "source_location": "L67",
+      "weight": 1.0,
+      "source": "tests_test_input_test_ydotool_scroll_command",
+      "target": "backends_input_ydotoolinputbackend"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "tests/test_input.py",
+      "source_location": "L74",
+      "weight": 1.0,
+      "source": "tests_test_input_test_ydotool_click_smoke",
+      "target": "backends_input_ydotoolinputbackend"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/input.py",
+      "source_location": "L49",
+      "weight": 1.0,
+      "source": "backends_input_ydotoolinputbackend_click",
+      "target": "backends_input_ydotoolinputbackend_click_commands",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "peekaboo_linux/backends/input.py",
+      "source_location": "L50",
+      "weight": 1.0,
+      "source": "backends_input_ydotoolinputbackend_click",
+      "target": "backends_input_ydotoolinputbackend_run",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "mcp/server.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "mcp_server_js",
+      "target": "mcp_tools_js",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "mcp/server.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "mcp_server_js",
+      "target": "mcp_tools_runpeekabootool",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "mcp/server.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "mcp_server_js",
+      "target": "mcp_tools_tooldefinitions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "mcp/server.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "mcp_server_js",
+      "target": "mcp_server_server",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "mcp/server.js",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "mcp_server_js",
+      "target": "mcp_server_transport",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "mcp/tools.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "mcp_tools_js",
+      "target": "mcp_tools_basecommand",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "mcp/tools.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "mcp_tools_js",
+      "target": "mcp_tools_tooldefinitions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "mcp/tools.js",
+      "source_location": "L80",
+      "weight": 1.0,
+      "source": "mcp_tools_js",
+      "target": "mcp_tools_buildpeekaboocommand",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "mcp/tools.js",
+      "source_location": "L113",
+      "weight": 1.0,
+      "source": "mcp_tools_js",
+      "target": "mcp_tools_discoverwaylanddisplay",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "mcp/tools.js",
+      "source_location": "L124",
+      "weight": 1.0,
+      "source": "mcp_tools_js",
+      "target": "mcp_tools_buildpeekabooenv",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "mcp/tools.js",
+      "source_location": "L143",
+      "weight": 1.0,
+      "source": "mcp_tools_js",
+      "target": "mcp_tools_runpeekabootool",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_mcp_tools.mjs",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "tests_test_mcp_tools_mjs",
+      "target": "mcp_tools_js",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_mcp_tools.mjs",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "tests_test_mcp_tools_mjs",
+      "target": "mcp_tools_tooldefinitions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "mcp/tools.js",
+      "source_location": "L144",
+      "weight": 1.0,
+      "source": "mcp_tools_runpeekabootool",
+      "target": "mcp_tools_buildpeekaboocommand",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_mcp_tools.mjs",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "tests_test_mcp_tools_mjs",
+      "target": "mcp_tools_buildpeekaboocommand",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "mcp/tools.js",
+      "source_location": "L132",
+      "weight": 1.0,
+      "source": "mcp_tools_buildpeekabooenv",
+      "target": "mcp_tools_discoverwaylanddisplay",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_mcp_tools.mjs",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "tests_test_mcp_tools_mjs",
+      "target": "mcp_tools_buildpeekabooenv",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_models.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "tests_test_models_py",
+      "target": "tests_test_models_test_json_envelope_success",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_models.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "tests_test_models_py",
+      "target": "tests_test_models_test_json_envelope_error",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_models.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "tests_test_models_py",
+      "target": "tests_test_models_test_bounds_center_and_element_serialization",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_cli.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "tests_test_cli_py",
+      "target": "tests_test_cli_test_permissions_status_json_outputs_envelope",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_cli.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "tests_test_cli_py",
+      "target": "tests_test_cli_test_type_invokes_input_backend",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_cli.py",
+      "source_location": "L33",
+      "weight": 1.0,
+      "source": "tests_test_cli_py",
+      "target": "tests_test_cli_test_click_invokes_absolute_coordinates",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_input.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "tests_test_input_py",
+      "target": "tests_test_input_test_ydotool_click_command",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_input.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "tests_test_input_py",
+      "target": "tests_test_input_test_ydotool_click_runs_move_then_click",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_input.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "source": "tests_test_input_py",
+      "target": "tests_test_input_test_ydotool_type_command",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_input.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "source": "tests_test_input_py",
+      "target": "tests_test_input_test_ydotool_hotkey_command_uses_legacy_key_surface",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_input.py",
+      "source_location": "L47",
+      "weight": 1.0,
+      "source": "tests_test_input_py",
+      "target": "tests_test_input_test_ydotool_hotkey_supports_browser_address_shortcut",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_input.py",
+      "source_location": "L53",
+      "weight": 1.0,
+      "source": "tests_test_input_py",
+      "target": "tests_test_input_test_ydotool_hotkey_normalizes_return_to_enter",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_input.py",
+      "source_location": "L59",
+      "weight": 1.0,
+      "source": "tests_test_input_py",
+      "target": "tests_test_input_test_ydotool_hotkey_invalid_key_raises_error",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_input.py",
+      "source_location": "L66",
+      "weight": 1.0,
+      "source": "tests_test_input_py",
+      "target": "tests_test_input_test_ydotool_scroll_command",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_input.py",
+      "source_location": "L73",
+      "weight": 1.0,
+      "source": "tests_test_input_py",
+      "target": "tests_test_input_test_ydotool_click_smoke",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_input.py",
+      "source_location": "L85",
+      "weight": 1.0,
+      "source": "tests_test_input_py",
+      "target": "tests_test_input_test_input_readiness_reports_missing_binary",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_permissions.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "tests_test_permissions_py",
+      "target": "tests_test_permissions_test_permissions_status_contains_required_checks",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_permissions.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "tests_test_permissions_py",
+      "target": "tests_test_permissions_test_detect_atspi_binding_accepts_gi_fallback",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_permissions.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "source": "tests_test_permissions_py",
+      "target": "tests_test_permissions_test_permissions_reports_gi_atspi_when_pyatspi_missing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_mcp_tools.mjs",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "tests_test_mcp_tools_mjs",
+      "target": "tests_test_mcp_tools_names",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_mcp_tools.mjs",
+      "source_location": "L62",
+      "weight": 1.0,
+      "source": "tests_test_mcp_tools_mjs",
+      "target": "tests_test_mcp_tools_env",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_snapshot.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "tests_test_snapshot_py",
+      "target": "tests_test_snapshot_snapshot",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_snapshot.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "tests_test_snapshot_py",
+      "target": "tests_test_snapshot_test_snapshot_store_round_trips_json",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_snapshot.py",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "tests_test_snapshot_py",
+      "target": "tests_test_snapshot_test_resolve_element_prefers_id_then_unique_label",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_snapshot.py",
+      "source_location": "L33",
+      "weight": 1.0,
+      "source": "tests_test_snapshot_py",
+      "target": "tests_test_snapshot_test_resolve_element_rejects_ambiguous_label",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_snapshot.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "tests_test_snapshot_test_snapshot_store_round_trips_json",
+      "target": "tests_test_snapshot_snapshot",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_snapshot.py",
+      "source_location": "L27",
+      "weight": 1.0,
+      "source": "tests_test_snapshot_test_resolve_element_prefers_id_then_unique_label",
+      "target": "tests_test_snapshot_snapshot",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_accessibility.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "tests_test_accessibility_py",
+      "target": "tests_test_accessibility_test_accessibility_desktop_uses_gi_atspi_when_pyatspi_missing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_accessibility.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "source": "tests_test_accessibility_py",
+      "target": "tests_test_accessibility_test_accessibility_desktop_errors_when_no_binding",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_accessibility.py",
+      "source_location": "L57",
+      "weight": 1.0,
+      "source": "tests_test_accessibility_py",
+      "target": "tests_test_accessibility_test_discover_atspi_bus_address_finds_runtime_socket",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_accessibility.py",
+      "source_location": "L65",
+      "weight": 1.0,
+      "source": "tests_test_accessibility_py",
+      "target": "tests_test_accessibility_test_ensure_atspi_bus_address_sets_missing_env",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_accessibility.py",
+      "source_location": "L76",
+      "weight": 1.0,
+      "source": "tests_test_accessibility_py",
+      "target": "tests_test_accessibility_test_assert_atspi_bus_connectable_reports_blocked_socket",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_accessibility.py",
+      "source_location": "L93",
+      "weight": 1.0,
+      "source": "tests_test_accessibility_py",
+      "target": "tests_test_accessibility_test_suppress_native_stderr_hides_fd_level_noise",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_capture.py",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "tests_test_capture_py",
+      "target": "tests_test_capture_test_capture_auto_order_prefers_cosmic_on_cosmic",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_capture.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "tests_test_capture_py",
+      "target": "tests_test_capture_test_capture_auto_order_uses_grim_when_not_cosmic",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_capture.py",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "tests_test_capture_py",
+      "target": "tests_test_capture_test_grim_screen_command_stdout",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_capture.py",
+      "source_location": "L32",
+      "weight": 1.0,
+      "source": "tests_test_capture_py",
+      "target": "tests_test_capture_test_grim_area_capture_crops_geometry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_capture.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "source": "tests_test_capture_py",
+      "target": "tests_test_capture_test_cosmic_screenshot_command_writes_path",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_capture.py",
+      "source_location": "L55",
+      "weight": 1.0,
+      "source": "tests_test_capture_py",
+      "target": "tests_test_capture_test_cosmic_screenshot_suppresses_helper_stdout",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_capture.py",
+      "source_location": "L74",
+      "weight": 1.0,
+      "source": "tests_test_capture_py",
+      "target": "tests_test_capture_test_capture_manager_skips_cosmic_for_stdout",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_screen.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "tests_test_screen_py",
+      "target": "tests_test_screen_test_parse_cosmic_randr_outputs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_screen.py",
+      "source_location": "L25",
+      "weight": 1.0,
+      "source": "tests_test_screen_py",
+      "target": "tests_test_screen_test_cosmic_randr_backend_invokes_list",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "readme_peekaboo_linux",
+      "target": "readme_python_cli"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "readme_peekaboo_linux",
+      "target": "readme_node_mcp_adapter"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "readme_peekaboo_linux",
+      "target": "readme_linux_desktop_automation"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "readme_peekaboo_linux",
+      "target": "readme_cosmic_wayland_target"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "readme_peekaboo_linux",
+      "target": "readme_mvp_commands"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": "L17-L22",
+      "weight": 1.0,
+      "source": "readme_peekaboo_linux",
+      "target": "readme_development_checks"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": "L7-L8",
+      "weight": 1.0,
+      "source": "readme_mvp_commands",
+      "target": "readme_visual_perception"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": "L9-L12",
+      "weight": 1.0,
+      "source": "readme_mvp_commands",
+      "target": "readme_input_control"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": "L13-L15",
+      "weight": 1.0,
+      "source": "readme_mvp_commands",
+      "target": "readme_state_listing"
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "readme_mvp_command_surface",
+      "label": "MVP Command Surface",
+      "nodes": [
+        "readme_visual_perception",
+        "readme_input_control",
+        "readme_state_listing"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md"
+    }
+  ],
+  "built_at_commit": "2ac940652ccab1a7ed018500e61fc9172d2f61b6"
+}
